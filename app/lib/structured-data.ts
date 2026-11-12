@@ -74,10 +74,12 @@ export function getEventStructuredData(gig: Gig) {
       priceCurrency: "EUR",
       availability: "https://schema.org/InStock",
     },
-    organizer: {
-      "@type": "Organization",
-      name: gig.organizer,
-    },
+    ...(gig.organizer ? {
+      organizer: {
+        "@type": "Organization",
+        name: gig.organizer,
+      },
+    } : {}),
     location: {
       "@type": "Place",
       name: venue.name,

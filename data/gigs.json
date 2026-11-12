@@ -1,5 +1,5 @@
 {
-  "eyebrow": "Live / 2026",
+  "eyebrow": "Live / 2026–2027",
   "title": "Gigs",
   "intro": "Upcoming live shows",
   "events": [
@@ -137,10 +137,10 @@
       "doors": "18:00",
       "start": "19:00",
       "organizer": "Hartkern e.V.",
-      "flyer": "/media/kernige-weihnachten-2026-source.webp",
+      "flyer": "/media/kernige-weihnachten-2026.jpg",
       "image": "/media/kernige-weihnachten-2026.webp",
       "imageWidth": 1000,
-      "imageHeight": 1000,
+      "imageHeight": 1250,
       "ticket": "https://stagedates.com/events/kernige-weihnacht-fzw-20261217-MYivc",
       "venueId": "fzw-dortmund",
       "presalePrice": 9,
@@ -194,6 +194,38 @@
         }
       ],
       "website": "https://stagedates.com/events/kernige-weihnacht-fzw-20261217-MYivc"
+    },
+    {
+      "startDate": "2027-01-02T19:30:00+01:00",
+      "endDate": null,
+      "title": "Masuria / DYSTEKT / Tau",
+      "doors": "19:00",
+      "start": "19:30",
+      "organizer": null,
+      "flyer": "/media/mtc-cologne-2027-01-02.jpg",
+      "image": "/media/mtc-cologne-2027-01-02.webp",
+      "imageWidth": 1000,
+      "imageHeight": 1413,
+      "ticket": null,
+      "venueId": "mtc-cologne",
+      "presalePrice": 15,
+      "doorPrice": 19,
+      "info": null,
+      "bands": [
+        {
+          "name": "Masuria",
+          "instagram": "https://www.instagram.com/masuriacologne/"
+        },
+        {
+          "name": "DYSTEKT",
+          "instagram": "https://www.instagram.com/dystektofficial"
+        },
+        {
+          "name": "Tau",
+          "instagram": "https://www.instagram.com/tau_musik"
+        }
+      ],
+      "website": null
     }
   ],
   "venues": [
@@ -219,6 +251,14 @@
       "street": "Ritterstr. 20",
       "postalCode": "44137",
       "city": "Dortmund",
+      "country": "DE"
+    },
+    {
+      "id": "mtc-cologne",
+      "name": "MTC",
+      "street": "Zülpicher Str. 10",
+      "postalCode": "50674",
+      "city": "Köln",
       "country": "DE"
     }
   ]

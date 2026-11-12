@@ -5,6 +5,8 @@ import { SiteHeader } from "../components/SiteHeader";
 
 const instagramUrl = "https://www.instagram.com/dystektofficial/";
 const posts = [
+  "https://www.instagram.com/p/Dfp3uOzviot/embed/captioned/",
+  "https://www.instagram.com/p/DfXNiYgsX4v/embed/captioned/",
   "https://www.instagram.com/p/De4JL2ENBMu/embed/captioned/",
   "https://www.instagram.com/p/DeSFrtUI5iS/embed/captioned/",
   "https://www.instagram.com/p/DeH9NkIxbas/embed/captioned/",

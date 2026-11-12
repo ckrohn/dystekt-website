@@ -97,7 +97,7 @@ test("exports every public page as static HTML", async () => {
     assert.equal(eventData.offers.url, gig.ticket ?? `https://dystekt.band/gigs/${iso}`);
     assert.equal(eventData.sameAs, gig.website ?? undefined);
     if (gig.website) assert.ok(gigsHtml.includes(gig.website));
-    assert.equal(eventData.organizer.name, gig.organizer);
+    assert.equal(eventData.organizer?.name, gig.organizer ?? undefined);
     assert.equal(eventData.location.name, venue.name);
     assert.equal(eventData.location.address.addressCountry, venue.country);
     assert.deepEqual(eventData.performer.map((band) => band.name), gig.bands.map((band) => band.name));
@@ -268,11 +268,11 @@ test("past gig cards omit ticket sales and all cards omit view-flyer links", asy
   assert.doesNotMatch(gigs, /View flyer/);
   const pastSection = gigs.match(/<section[^>]*aria-labelledby="past-gigs-title"[\s\S]*?<\/section>/)?.[0];
   if (pastSection) {
-    assert.doesNotMatch(pastSection, /Presale tickets|Door tickets · no presale listed/);
+    assert.doesNotMatch(pastSection, /Presale tickets|Presale link coming soon|Door tickets · no presale listed/);
   }
   const upcomingSection = gigs.match(/<section[^>]*aria-labelledby="upcoming-gigs-title"[\s\S]*?<\/section>/)?.[0];
   if (upcomingSection) {
-    assert.match(upcomingSection, /Presale tickets|Door tickets · no presale listed/);
+    assert.match(upcomingSection, /Presale tickets|Presale link coming soon|Door tickets · no presale listed/);
   }
 });
 

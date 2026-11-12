@@ -85,7 +85,9 @@ export function GigCard({
               Presale tickets
             </a>
           ) : (
-            <span className="door-note">Door tickets · no presale listed</span>
+            <span className="door-note">
+              {gig.presalePrice !== null ? "Presale link coming soon" : "Door tickets · no presale listed"}
+            </span>
           )}
           {gig.website ? (
             <a className="text-link dark-link" href={gig.website} target="_blank" rel="noreferrer">
