@@ -1,6 +1,7 @@
-import { getGigIso, getOfferPrice, getVenue, type Gig } from "./gigs";
+import { members } from "../../data/lineup.json";
+import { getGigDateParts, getGigIso, getOfferPrice, getVenue, isPastGig, type Gig } from "./gigs";
+import { siteUrl } from "./metadata";
 
-const siteUrl = "https://dystekt.band";
 export const bandId = `${siteUrl}/#band`;
 
 export const bandStructuredData = {
@@ -25,8 +26,14 @@ export const bandStructuredData = {
     "@type": "City",
     name: "Cologne",
     alternateName: "Köln",
-    addressCountry: "DE",
+    containedInPlace: { "@type": "Country", name: "Germany" },
   },
+  member: members.map(({ name, handle, photo }) => ({
+    "@type": "Person",
+    name,
+    image: `${siteUrl}/media/${photo}.webp`,
+    ...(handle ? { sameAs: `https://www.instagram.com/${handle}` } : {}),
+  })),
   image: `${siteUrl}/media/dystekt-band-1440.webp`,
   logo: `${siteUrl}/media/dystekt-logo.svg`,
   sameAs: [
@@ -50,6 +57,15 @@ export const websiteStructuredData = {
   },
 };
 
+export function getEventDescription(gig: Gig) {
+  const venue = getVenue(gig);
+  const others = gig.bands.map(band => band.name).filter(name => name.toLowerCase() !== "dystekt");
+  const show = `Dystekt live at ${venue.name} in ${venue.city} on ${getGigDateParts(gig).label}`;
+  if (!others.length) return `${show}.`;
+  const lineup = new Intl.ListFormat("en-GB").format(others);
+  return isPastGig(gig) ? `${show}, billed with ${lineup}.` : `${show} with ${lineup}.`;
+}
+
 export function getEventStructuredData(gig: Gig) {
   const venue = getVenue(gig);
   const eventUrl = `${siteUrl}/gigs/${getGigIso(gig)}`;
@@ -59,10 +75,10 @@ export function getEventStructuredData(gig: Gig) {
     "@type": "Event",
     "@id": `${eventUrl}#event`,
     name: gig.title,
-    description: `${gig.title} at ${venue.name} in ${venue.city}, featuring Dystekt. Doors at ${gig.doors}; show starts at ${gig.start}.`,
+    description: `${getEventDescription(gig)} Doors at ${gig.doors}. Show starts at ${gig.start}.`,
     startDate: gig.startDate,
     ...(gig.endDate ? { endDate: gig.endDate } : {}),
-    eventStatus: "https://schema.org/EventScheduled",
+    ...(!isPastGig(gig) ? { eventStatus: "https://schema.org/EventScheduled" } : {}),
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     url: eventUrl,
     image: [`${siteUrl}${gig.image}`],
@@ -73,7 +89,6 @@ export function getEventStructuredData(gig: Gig) {
       url: gig.ticket ?? eventUrl,
       price: getOfferPrice(gig),
       priceCurrency: "EUR",
-      availability: "https://schema.org/InStock",
     },
     ...(gig.organizer ? {
       organizer: {

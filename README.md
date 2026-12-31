@@ -4,7 +4,7 @@ Official website for Dystekt, a melodic death metal band from Cologne, Germany.
 
 ## Pages
 
-- `/` — band introduction, live line-up gallery and social links
+- `/` — band introduction, live line-up photos and social links
 - `/gigs` — upcoming dates, details, and flyers
 - `/music` — the current sneak peek player and lossless download
 - `/videos` — live recordings and links back to gig details
@@ -32,13 +32,18 @@ WebP variants for the band photo, line-up and every event flyer before exporting
 `data/lineup.json` pairs each member with a live photograph and an optional Instagram handle.
 For each `photo`, keep the uncropped 2160 × 1620 WebP in `public/media/` using the
 specified filename plus `.webp`. The `position` percentage sets the horizontal focus
-of the homepage crop. The gallery always shows the whole frame.
+of the homepage crop. A portrait links to the member's Instagram profile when
+`handle` is set. Use `null` for an unlinked portrait.
 
 The first entry in `data/music.json` supplies the homepage player and keeps playing
 while visitors browse. The press kit and technical rider use the IDs `press-kit`
 and `tech-rider` to pair the files with their contact options. If the stage layout
 changes, update `public/media/stage-plot.png` from the rider's stage diagram.
-Add captioned embed URLs to `app/instagram/page.tsx` to update the Posts page.
+Add Instagram posts to `data/instagram.json` in newest-first order. Use the public
+post or reel URL ending in `/` and a brief descriptive `title`. Set `gig` to the
+show date (YYYY-MM-DD) when a post covers a gig. Posts link to the event, and
+the event links back to its newest related post. The site builds captioned
+embeds locally from these URLs without fetching Instagram at build time.
 
 ## Local development
 
@@ -58,10 +63,20 @@ includes `CNAME` for `dystekt.band` and a `.nojekyll` marker.
 
 Run the production build and static-output checks together with `npm test`.
 
-## SEO deployment checklist
+## Search indexing
 
-- Verify `https://dystekt.band` in Google Search Console and Bing Webmaster Tools.
-- Submit `https://dystekt.band/sitemap.xml` in both services.
+The canonical host is `https://dystekt.band`. Use paths without a trailing slash
+in page metadata, internal links, and the sitemap. GitHub Pages serves the
+canonical route from its flat HTML file. The postbuild script adds a small
+`index.html` inside each matching directory with an immediate HTML redirect
+for older links such as `/music/`. Both imprint variants use `noindex, follow`.
+Keep the imprint, redirects and error pages out of the sitemap.
+
+- After publishing, check that `/gigs/` and `/gigs/2026-10-23/` land on the
+  same paths without the final slash. Check a fresh page load on both URLs.
+- In Google Search Console, validate the fixed 404 group and use URL Inspection
+  on the canonical URLs for important pages still awaiting a crawl.
+- Check `https://dystekt.band/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
 - Inspect the generated event URLs with Google's Rich Results Test after deployment.
 - Confirm that `https://www.dystekt.band` continues to redirect to the apex domain over HTTPS.
 

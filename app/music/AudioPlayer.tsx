@@ -109,9 +109,12 @@ function Transport({ player, compact = false }: { player: Playback; compact?: bo
       </button>
       {compact && <Link className="record-link" aria-label={`Hear the ${track.name}`} href="/music">{track.name}</Link>}
       <div className="wave" style={{ "--pos": `${duration ? elapsed / duration * 100 : 0}%` } as CSSProperties}>
-        <input type="range" min={0} max={duration} step={0.1} value={elapsed} disabled={!duration}
-          aria-label={`Seek through ${track.name}`} aria-valuetext={clock(elapsed)}
-          onChange={event => seek(event.currentTarget.valueAsNumber)} />
+        {/* Keep the waveform visible, but only mount the slider once audio metadata is available. */}
+        {duration > 0 && (
+          <input type="range" min={0} max={duration} step={0.1} value={elapsed}
+            aria-label={`Seek through ${track.name}`} aria-valuetext={clock(elapsed)}
+            onChange={event => seek(event.currentTarget.valueAsNumber)} />
+        )}
       </div>
       {compact && <span className="clock">{duration ? clock(elapsed || duration) : "–:––"}</span>}
     </div>

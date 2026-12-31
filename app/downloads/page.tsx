@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import { DownloadLink } from "../components/DownloadLink";
 import { fileSize } from "../lib/files";
 import downloads from "../../data/downloads.json";
@@ -9,13 +9,11 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
-export const metadata: Metadata = {
-  title: "Downloads",
-  description: "Download the Dystekt press kit and technical rider.",
-  alternates: {
-    canonical: "/downloads",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/downloads",
+  title: "Press Kit & Technical Rider — Dystekt",
+  description: "Download Dystekt’s press kit with band photos and promotional material, or get the technical rider and stage plot for live shows.",
+});
 
 export default function DownloadsPage() {
   return (

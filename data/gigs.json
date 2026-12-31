@@ -81,7 +81,14 @@
       "venueId": "valhalla-metal-pub",
       "presalePrice": 12,
       "doorPrice": 15,
-      "info": null,
+      "info": [
+        {
+          "heading": "A last-minute call from Demonology",
+          "paragraphs": [
+            "Three weeks after sharing the stage with Martyrion at Cologne Cataclysm, we played together again at Valhalla Metal Pub. Demonology invited us to step in for Flammenmeer at short notice. Mindreaper completed the bill for a night of melodic death metal in Cologne on 3 October 2026."
+          ]
+        }
+      ],
       "bands": [
         {
           "name": "Martyrion",

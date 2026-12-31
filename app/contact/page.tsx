@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import downloads from "../../data/downloads.json";
 import { DownloadLink } from "../components/DownloadLink";
 import { BandPhoto } from "../components/BandPhoto";
@@ -8,26 +8,12 @@ import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
-export const metadata: Metadata = {
-  title: "Contact & Booking",
-  description:
-    "Contact Dystekt for concert bookings, press enquiries and production information.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
-    title: "Contact & Booking - Dystekt",
-    description:
-      "Book Dystekt for concerts, festivals and support shows, or contact the band for press enquiries.",
-    url: "/contact",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact & Booking - Dystekt",
-    description:
-      "Book Dystekt for concerts, festivals and support shows, or contact the band for press enquiries.",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/contact",
+  title: "Contact & Booking — Dystekt",
+  socialTitle: "Contact & Booking - Dystekt",
+  description: "Contact Dystekt for concert bookings, festival slots, support shows and press enquiries. Get the press kit and technical rider for your venue.",
+});
 
 const email = "contact@dystekt.band";
 

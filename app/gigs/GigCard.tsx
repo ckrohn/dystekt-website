@@ -14,9 +14,10 @@ type GigCardProps = {
   archived: boolean;
   eager: boolean;
   detail?: boolean;
+  postId?: string;
 };
 
-export function GigCard({ gig, archived, eager, detail = false }: GigCardProps) {
+export function GigCard({ gig, archived, eager, detail = false, postId }: GigCardProps) {
   const venue = getVenue(gig);
   const iso = getGigIso(gig);
   const href = `/gigs/${iso}`;
@@ -82,6 +83,11 @@ export function GigCard({ gig, archived, eager, detail = false }: GigCardProps) 
             <a className="action" href={gig.website} target="_blank" rel="noreferrer">
               Event website <Icon name="arrow-up-right" />
             </a>
+          )}
+          {postId && (
+            <Link className="action" href={`/instagram#${postId}`}>
+              Instagram post <Icon name="arrow-right" />
+            </Link>
           )}
           {!detail && <Link className="action" href={href}>Event details <Icon name="arrow-right" /></Link>}
           {detail && archived && <span className="archive">Past show</span>}

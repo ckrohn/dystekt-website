@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/PageHeader";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -7,33 +7,12 @@ import { SiteHeader } from "../components/SiteHeader";
 import { InstagramGrid } from "./InstagramGrid";
 
 const instagramUrl = "https://www.instagram.com/dystektofficial/";
-const posts = [
-  "https://www.instagram.com/p/DhQGk8alQss/embed/captioned/",
-  "https://www.instagram.com/reel/DhFrW2JPRDL/embed/captioned/",
-  "https://www.instagram.com/p/Dfp3uOzviot/embed/captioned/",
-  "https://www.instagram.com/p/De4JL2ENBMu/embed/captioned/",
-  "https://www.instagram.com/reel/DeSFrtUI5iS/embed/captioned/",
-  "https://www.instagram.com/p/DeH9NkIxbas/embed/captioned/",
-  "https://www.instagram.com/p/DeEi0siDtVO/embed/captioned/",
-  "https://www.instagram.com/p/DeEdpgcjTHr/embed/captioned/",
-  "https://www.instagram.com/reel/DeDC1auKgEb/embed/captioned/",
-  "https://www.instagram.com/p/DeBpqHjunAU/embed/captioned/",
-  "https://www.instagram.com/p/DdzeMXURUfB/embed/captioned/",
-  "https://www.instagram.com/reel/DdcO3yrj_H_/embed/captioned/",
-  "https://www.instagram.com/p/DdOYBLVjSrL/embed/captioned/",
-  "https://www.instagram.com/reel/DdBn0O5k4ua/embed/captioned/",
-  "https://www.instagram.com/p/DcyzjMbiH1f/embed/captioned/",
-  "https://www.instagram.com/reel/Dcv7Z_uG2n-/embed/captioned/",
-  "https://www.instagram.com/reel/DcQ-WewlQje/embed/captioned/",
-  "https://www.instagram.com/reel/Db-323uiEQE/embed/captioned/",
-  "https://www.instagram.com/p/DbqXjGvNzEb/embed/captioned/",
-];
 
-export const metadata: Metadata = {
-  title: "Posts",
-  description: "The latest posts from Dystekt on Instagram.",
-  alternates: { canonical: "/instagram" },
-};
+export const metadata = pageMetadata({
+  path: "/instagram",
+  title: "Instagram Posts & Reels — Dystekt",
+  description: "See Dystekt’s live photos, concert announcements and reels from Cologne and Dortmund, including Demonology at Valhalla and Cologne Cataclysm.",
+});
 
 export default function InstagramPage() {
   return (
@@ -41,9 +20,9 @@ export default function InstagramPage() {
       <SiteHeader />
       <main className="instagram">
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Posts", href: "/instagram" }]} showNavigation={false} />
-        <PageHeader title="Posts" intro="Posts, reels and moments from the band." />
+        <PageHeader title="Posts" intro="Live photos, show announcements and reels from Dystekt on Instagram." />
         <section className="feed wrap" aria-labelledby="instagram-feed-title">
-          <InstagramGrid posts={posts} profileUrl={instagramUrl} />
+          <InstagramGrid profileUrl={instagramUrl} />
           <p>
             <a className="action" href={instagramUrl} target="_blank" rel="noreferrer">
               View all posts on Instagram <Icon name="arrow-up-right" />

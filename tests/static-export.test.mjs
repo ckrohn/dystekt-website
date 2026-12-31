@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import test from "node:test";
 
 const output = new URL("../out/", import.meta.url);
@@ -238,11 +238,73 @@ test("exports a helpful 404 page that returns visitors home after five seconds",
   assert.match(notFound, /href="\/">Go home now</);
 });
 
-test("links directly to canonical pages without relying on redirects", async () => {
+test("music and line-up structured data match the public tracks and profiles", async () => {
+  const [home, music, lineup, trackList] = await Promise.all([
+    html(), html("music"),
+    readFile(new URL("../data/lineup.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/music.json", import.meta.url), "utf8").then(JSON.parse),
+  ]);
+  const group = jsonLd(home).find(item => item["@type"] === "MusicGroup");
+  assert.deepEqual(group.member.map(item => item.name), lineup.members.map(member => member.name));
+  for (const [i, member] of lineup.members.entries()) {
+    const url = member.handle ? `https://www.instagram.com/${member.handle}` : undefined;
+    assert.equal(group.member[i].sameAs, url);
+    assert.equal(group.member[i].image, `https://dystekt.band/media/${member.photo}.webp`);
+  }
+  const tracks = jsonLd(music).flat().filter(item => item["@type"] === "MusicRecording");
+  assert.equal(tracks.length, trackList.tracks.length);
+  for (const [i, track] of trackList.tracks.entries()) {
+    assert.equal(tracks[i].byArtist["@id"], group["@id"]);
+    assert.equal(tracks[i].name, track.name);
+    assert.equal(tracks[i].audio.contentUrl, `https://dystekt.band${track.file}`);
+    assert.equal(tracks[i].audio.encodingFormat, track.mimeType);
+  }
+});
+
+test("the sitemap covers exactly the crawlable pages and all their images exist", async () => {
+  const sitemap = await readFile(new URL("sitemap.xml", output), "utf8");
+  const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
+  const files = (await readdir(output, { recursive: true }))
+    .map(file => file.replaceAll("\\", "/"))
+    .filter(file => file.endsWith(".html") && !file.endsWith("/index.html") &&
+      !["404.html", "_not-found.html", "imprint.html"].includes(file));
+  const expected = files.map(file =>
+    file === "index.html" ? "https://dystekt.band" : `https://dystekt.band/${file.slice(0, -5)}`);
+  assert.deepEqual(urls.sort(), expected.sort());
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const url of urls) {
+    const page = await html(new URL(url).pathname.slice(1));
+    const head = page.split("</head>")[0];
+    assert.doesNotMatch(head, /noindex|http-equiv="refresh"/i, url);
+    assert.equal(head.match(/rel="canonical"/g)?.length, 1, url);
+    assert.ok(head.includes(`rel="canonical" href="${url}"`), url);
+    assert.ok(head.includes(`property="og:url" content="${url}"`), url);
+    assert.match(head, /property="og:image" content="https:\/\/dystekt\.band\/media\//, url);
+    const title = head.match(/<title>(.+?)<\/title>/)?.[1];
+    const description = head.match(/name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && description, url);
+    assert.ok(!titles.has(title) && !descriptions.has(description), url);
+    titles.add(title);
+    descriptions.add(description);
+    assert.equal(page.match(/<h1[ >]/g)?.length, 1, url);
+  }
+  const images = [...sitemap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(match => match[1]);
+  assert.ok(images.includes("https://dystekt.band/media/dystekt-band-1920.webp"));
+  const gigs = JSON.parse(await readFile(new URL("../data/gigs.json", import.meta.url), "utf8"));
+  for (const gig of gigs.events) assert.ok(images.includes(`https://dystekt.band${gig.image}`));
+  for (const image of images) {
+    assert.equal(new URL(image).origin, "https://dystekt.band");
+    await access(new URL(new URL(image).pathname.slice(1), output));
+  }
+});
+
+test("links directly to canonical pages and redirects the old slash URLs to their exact targets", async () => {
   const pages = [
     "",
     "gigs",
     "music",
+    "videos",
     "instagram",
     "downloads",
     "contact",
@@ -252,12 +314,22 @@ test("links directly to canonical pages without relying on redirects", async () 
   ];
 
   for (const page of pages) {
-    const links = internalPageLinks(await html(page));
+    const content = await html(page);
+    const links = internalPageLinks(content);
     assert.ok(
       links.every((href) => href === "/" || !href.endsWith("/")),
       `${page || "home"} contains a non-canonical internal page link: ${links.join(", ")}`,
     );
+    if (!page) continue;
+    const alias = await html(`${page}/index`);
+    for (const version of [alias, content]) {
+      assert.ok(version.includes(`rel="canonical" href="https://dystekt.band/${page}"`), page);
+      assert.equal(version.includes('content="noindex, follow"'), page === "imprint", page);
+    }
+    assert.ok(alias.includes(`http-equiv="refresh" content="0; url=/${page}"`), page);
+    assert.ok(alias.includes(`<a href="/${page}">`), page);
   }
+  await assert.rejects(access(new URL("404/index.html", output)), { code: "ENOENT" });
 });
 
 test("uses only the dependencies needed for this static site", async () => {
@@ -307,10 +379,11 @@ test("renders captioned Instagram teasers without a load button, with matching f
   assert.match(page, /role="group" aria-label="Instagram post type"/);
   assert.match(page, /aria-pressed="true">All/);
   assert.match(page, /aria-pressed="false">Reels/);
-  const entries = [...page.matchAll(/<article class="instagram-post">([\s\S]*?)<\/article>/g)];
+  const entries = [...page.matchAll(/<article id="post-[\w-]+" class="instagram-post">([\s\S]*?)<\/article>/g)];
   assert.ok(entries.length >= 19);
   const shortcodes = new Set();
   for (const [index, [, entry]] of entries.entries()) {
+    assert.match(entry, /<h3>[^<]+<\/h3>/);
     const url = entry.match(/<iframe [^>]*src="(https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/)embed\/captioned\/"/)?.[1];
     assert.ok(url, `Missing teaser ${index + 1}`);
     assert.ok(entry.includes(`href="${url}"`));
@@ -321,13 +394,27 @@ test("renders captioned Instagram teasers without a load button, with matching f
   for (const id of ["DhQGk8alQss", "DhFrW2JPRDL", "DdcO3yrj_H_", "DcQ-WewlQje", "Db-323uiEQE"]) {
     assert.ok(shortcodes.has(id), `Missing Instagram teaser ${id}`);
   }
+  assert.ok(page.includes('href="/gigs/2026-10-03"'));
+  const posts = JSON.parse(await readFile(new URL("../data/instagram.json", import.meta.url), "utf8"));
+  assert.equal(posts.length, entries.length);
+  for (const [i, post] of posts.entries()) {
+    assert.match(post.url, /^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/$/);
+    assert.ok(entries[i][1].includes(`href="${post.url}"`));
+    if (post.gig) assert.ok(entries[i][1].includes(`href="/gigs/${post.gig}"`));
+  }
+  for (const date of new Set(posts.map(post => post.gig).filter(Boolean))) {
+    const show = await html(`gigs/${date}`);
+    const fragment = show.match(/href="\/instagram#([^"]+)"/)?.[1];
+    assert.ok(fragment && page.includes(`id="${fragment}"`), date);
+  }
 });
 
-test("exports the live line-up with responsive portraits and separate member profiles", async () => {
+test("links line-up portraits to Instagram only for members with a handle", async () => {
   const home = await html();
   const lineup = home.match(/<section id="line-up"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(lineup);
   assert.match(lineup, /<b>Bass<\/b> TBA/);
+  assert.doesNotMatch(lineup, /<dialog|<button|aria-haspopup/);
   assert.ok(home.indexOf('id="intro-title"') < home.indexOf('id="line-up"'));
   assert.ok(home.indexOf('id="line-up"') < home.indexOf('id="connect-title"'));
   const portraits = [...lineup.matchAll(/<li>([\s\S]*?)<\/li>/g)];
@@ -342,18 +429,20 @@ test("exports the live line-up with responsive portraits and separate member pro
     const [name, role, handle] = expected[i];
     assert.ok(portrait.includes(`>${name}</span>`));
     assert.ok(portrait.includes(`>${role}</span>`));
-    assert.match(portrait, /<button [^>]*aria-haspopup="dialog"/);
     assert.match(portrait, /<img [^>]*loading="lazy"/);
-    assert.doesNotMatch(portrait, /<button [^>]*>[\s\S]*<a [^>]*>[\s\S]*<\/button>/);
-    if (handle) assert.ok(portrait.includes(`href="https://www.instagram.com/${handle}"`));
-    else assert.doesNotMatch(portrait, /<a /);
+    if (handle) {
+      assert.equal(portrait.match(/<a /g)?.length, 1);
+      assert.ok(portrait.includes(`href="https://www.instagram.com/${handle}"`));
+      assert.match(portrait, /<a [^>]*target="_blank"[^>]*>[\s\S]*<img [^>]*>[\s\S]*<h3[\s\S]*<\/a>/);
+    } else {
+      assert.doesNotMatch(portrait, /<a |tabindex|social-icon/);
+    }
     for (const width of [480, 800, 1280, 2160]) {
       const path = `media/dystekt-${name.toLowerCase()}${width === 2160 ? "" : `-${width}`}.webp`;
       assert.ok(portrait.includes(`/${path} ${width}w`));
       await access(new URL(path, output));
     }
   }
-  assert.doesNotMatch(lineup.match(/<dialog[\s\S]*?<\/dialog>/)[0], /<img /);
 });
 
 test("exports a non-interactive home portrait and the original media controls", async () => {
@@ -366,7 +455,9 @@ test("exports a non-interactive home portrait and the original media controls", 
   assert.match(hero, /<div class="portrait"><img /);
   assert.doesNotMatch(hero, /aria-haspopup="dialog"|zoom-icon|<dialog/);
   assert.match(hero, /<button [^>]+aria-label="Play Sneak Peek"/);
-  assert.match(hero, /<input [^>]+aria-label="Seek through Sneak Peek"/);
+  // The waveform reserves its space before hydration. Seeking requires a known duration.
+  assert.match(hero, /<div class="wave"[^>]*><\/div>/);
+  assert.doesNotMatch(hero, /<input [^>]*type="range"/);
   assert.match(hero, /href="\/music">Sneak Peek<\/a>/);
   assert.match(hero, /href="\/gigs">Upcoming shows/);
   const music = await html("music");

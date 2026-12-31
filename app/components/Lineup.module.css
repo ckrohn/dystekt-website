@@ -93,7 +93,7 @@
 
 .name {
   display: block;
-  font: 500 var(--label-size, 32px)/1.05 var(--serif);
+  font: 500 var(--label-size)/1.05 var(--serif);
   letter-spacing: -.03em;
   text-transform: uppercase;
   text-shadow: 0 2px 6px #000b;
@@ -105,6 +105,9 @@
 }
 
 .profile {
+  position: absolute;
+  bottom: calc(var(--bottom) - 12px);
+  right: calc(var(--end) + 1.6vw);
   display: flex;
   gap: 8px;
   align-items: center;
@@ -116,13 +119,6 @@
 .profile svg {
   width: 17px;
   height: 17px;
-}
-
-.strip .profile {
-  position: absolute;
-  bottom: calc(var(--bottom) - 12px);
-  right: calc(var(--cut) / 2 + 1.6vw);
-  z-index: 1;
 }
 
 .strip li:last-child .profile {
@@ -139,37 +135,41 @@
 }
 
 @media (hover: hover) {
-  .shot:hover .name {
+  a.shot:hover .profile {
+    color: var(--fire);
+  }
+
+  a.shot:hover .name {
     color: #ffdcad;
   }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .shot img {
+  a.shot img {
     transition: transform .55s cubic-bezier(.15, .55, .3, 1);
   }
 
-  .shot:hover img {
+  a.shot:hover img {
     transform: scale(1.05);
   }
 }
 
 @media (max-width: 1130px) {
-  .strip .profile span {
+  .profile span {
     display: none;
   }
 
-  .strip .profile {
+  .profile {
     width: 44px;
     justify-content: center;
-    right: calc(var(--cut) / 2 + 4px);
+    right: calc(var(--end) + 4px);
   }
 
   .strip li:last-child .profile {
     right: 10px;
   }
 
-  .strip .profile svg {
+  .profile svg {
     width: 18px;
     height: 18px;
   }
@@ -194,9 +194,9 @@
     --end: 0px;
   }
 
-  .strip .profile {
+  .profile {
     bottom: calc(var(--bottom) - 13px);
-    right: calc(var(--cut) / 2 + 1vw);
+    right: calc(var(--end) + 1vw);
   }
 
   .strip li:nth-child(even) .profile {
@@ -224,164 +224,5 @@
   .strip {
     --label-size: 20px;
     --inset: 4vw;
-  }
-}
-
-/* Uncropped photographs */
-.viewer {
-  padding: 0;
-  margin: 0;
-  border: 0;
-  background: #070707;
-  color: var(--paper);
-  max-width: none;
-  max-height: none;
-  width: 100%;
-  height: 100dvh;
-  overscroll-behavior: contain;
-}
-
-.viewer::backdrop {
-  background: #070707;
-}
-
-.viewer[open] {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.backdrop {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  cursor: zoom-out;
-}
-
-.close {
-  position: absolute;
-  right: max(20px, env(safe-area-inset-right));
-  top: max(18px, env(safe-area-inset-top));
-  z-index: 1;
-  background: #090909c4;
-  width: 48px;
-  height: 48px;
-  display: grid;
-  place-items: center;
-}
-
-.viewer button svg {
-  width: 26px;
-  height: 26px;
-  stroke-width: 1.5;
-}
-
-.viewer figure {
-  position: relative;
-  margin: 0 auto;
-  width: min(94vw, (100dvh - 145px) * 4 / 3, 1500px);
-  max-width: 100%;
-}
-
-.viewer img {
-  object-fit: contain;
-  touch-action: pan-y pinch-zoom;
-}
-
-.viewer figcaption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding-top: 20px;
-}
-
-.details {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 18px;
-}
-
-.details .name {
-  font-size: clamp(24px, 3vw, 38px);
-}
-
-.details .profile {
-  border-left: 1px solid var(--line);
-  padding-left: 20px;
-}
-
-.arrows {
-  display: flex;
-  gap: 6px;
-}
-
-.arrows button {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 46px;
-  color: var(--fire);
-  border: 1px solid #734123;
-}
-
-.arrows button:hover {
-  color: black;
-  background: var(--fire);
-}
-
-@media (max-width: 760px), (max-height: 580px) {
-  .viewer figure {
-    width: min(100vw, (100dvh - 180px) * 4 / 3);
-  }
-
-  .viewer figcaption {
-    padding: 18px 5% 0;
-    align-items: start;
-  }
-
-  /* Keep the navigation still when a member has no profile link. */
-  .details {
-    display: grid;
-    grid-template-rows: auto auto 44px;
-    gap: 7px;
-  }
-
-  .details .profile {
-    border: 0;
-    padding: 0;
-    font-size: 14px;
-  }
-
-  .arrows button {
-    width: 44px;
-    height: 44px;
-  }
-
-  .close {
-    right: 6px;
-    top: 8px;
-  }
-}
-
-@media (max-height: 580px) and (orientation: landscape) {
-  .viewer figure {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .viewer img {
-    width: min(100dvh * 4 / 3, 64vw);
-    min-width: 0;
-  }
-
-  .viewer figcaption {
-    flex: 0 0 calc(152px + 4vw);
-    flex-direction: column;
-    padding: 0 0 0 4vw;
   }
 }

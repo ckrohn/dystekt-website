@@ -6,7 +6,9 @@ import { JsonLd } from "../../components/JsonLd";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getGigDateParts, getGigIso, getToday, getVenue, sortGigsByDate } from "../../lib/gigs";
-import { getEventStructuredData } from "../../lib/structured-data";
+import { instagramPosts } from "../../lib/instagram";
+import { pageMetadata } from "../../lib/metadata";
+import { getEventDescription, getEventStructuredData } from "../../lib/structured-data";
 import { BandLinks } from "../BandLinks";
 import Link from "next/link";
 import { Icon } from "../../components/Icon";
@@ -30,33 +32,19 @@ export async function generateMetadata({ params }: EventPageProps): Promise<Meta
 
   const date = getGigDateParts(gig);
   const venue = getVenue(gig);
-  const description = `${date.label}: Dystekt live at ${venue.name} in ${venue.city}.`;
-  const socialImage = {
-    url: gig.image,
-    width: gig.imageWidth,
-    height: gig.imageHeight,
-    alt: `${gig.title} event flyer`,
-  };
-
-  return {
-    title: gig.title,
-    description,
-    alternates: {
-      canonical: `/gigs/${getGigIso(gig)}`,
+  const name = /\bdystekt\b/i.test(gig.title) ? gig.title : `${gig.title} — Dystekt`;
+  return pageMetadata({
+    path: `/gigs/${iso}`,
+    title: `${name} · ${venue.city}, ${date.label}`,
+    socialTitle: `${gig.title} — Dystekt`,
+    description: getEventDescription(gig),
+    image: {
+      url: gig.image,
+      width: gig.imageWidth,
+      height: gig.imageHeight,
+      alt: `${gig.title} event flyer`,
     },
-    openGraph: {
-      title: `${gig.title} — Dystekt`,
-      description,
-      url: `/gigs/${getGigIso(gig)}`,
-      images: [socialImage],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${gig.title} — Dystekt`,
-      description,
-      images: [gig.image],
-    },
-  };
+  });
 }
 
 export default async function EventPage({ params }: EventPageProps) {
@@ -71,6 +59,7 @@ export default async function EventPage({ params }: EventPageProps) {
   const index = events.findIndex((event) => getGigIso(event) === iso);
   const earlier = events[index - 1];
   const later = events[index + 1];
+  const post = instagramPosts.find(entry => entry.gig === iso);
 
   return (
     <div className="site-shell">
@@ -85,7 +74,7 @@ export default async function EventPage({ params }: EventPageProps) {
           ]}
         />
         <div className="wrap">
-          <GigDetail gig={gig} buildDay={getToday()} />
+          <GigDetail gig={gig} buildDay={getToday()} postId={post?.id} />
           {gig.info && (
             <section className="notes" aria-labelledby="event-info-title">
               <h2 id="event-info-title">About the show</h2>

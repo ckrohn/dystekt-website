@@ -1,27 +1,39 @@
-import type { Metadata } from "next";
+import { pageMetadata, siteUrl } from "../lib/metadata";
 import { Icon } from "../components/Icon";
 import { BandPhoto } from "../components/BandPhoto";
 import { DownloadLink } from "../components/DownloadLink";
 import { fileSize } from "../lib/files";
 import { AudioPlayer } from "./AudioPlayer";
+import { JsonLd } from "../components/JsonLd";
+import { bandId } from "../lib/structured-data";
 import music from "../../data/music.json";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
-export const metadata: Metadata = {
-  title: "Music",
-  description: "Listen to the latest Dystekt sneak peek.",
-  alternates: {
-    canonical: "/music",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/music",
+  title: "Sneak Peek — Dystekt Music",
+  description: "Listen to Sneak Peek, a work in progress from Dystekt’s first EP, or download the lossless FLAC recording.",
+});
 
 export default function MusicPage() {
   return (
     <div className="site-shell">
       <SiteHeader />
       <main className="music">
+        <JsonLd data={music.tracks.map(track => ({
+          "@context": "https://schema.org",
+          "@type": "MusicRecording",
+          name: track.name,
+          byArtist: { "@id": bandId },
+          url: `${siteUrl}/music`,
+          audio: {
+            "@type": "AudioObject",
+            contentUrl: `${siteUrl}${track.file}`,
+            encodingFormat: track.mimeType,
+          },
+        }))} />
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Music", href: "/music" }]} showNavigation={false} />
         <section className="record wrap">
           <BandPhoto logo sizes="(max-width: 760px) 105vw, min(65vw, 1180px)" />

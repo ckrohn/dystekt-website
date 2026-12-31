@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "./lib/metadata";
 import Link from "next/link";
 import { BandPhoto } from "./components/BandPhoto";
 import { Icon } from "./components/Icon";
@@ -10,11 +10,11 @@ import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { SocialLinks } from "./components/SocialLinks";
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/",
-  },
-};
+export const metadata = pageMetadata({
+  path: "/",
+  title: "Dystekt — Melodic Death Metal from Cologne",
+  description: "Meet Dystekt, a melodic death metal band from Cologne, Germany. Hear the first EP preview, see the line-up and find live dates, tickets and concert videos.",
+});
 
 export default function Home() {
   return (

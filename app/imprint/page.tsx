@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/PageHeader";
 import { Breadcrumbs } from "../components/Breadcrumbs";
@@ -6,15 +7,12 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Imprint & Privacy",
-  description: "Legal notice, contact information and privacy information for Dystekt.",
-  alternates: {
-    canonical: "/imprint",
-  },
-  robots: {
-    index: false,
-    follow: true,
-  },
+  ...pageMetadata({
+    path: "/imprint",
+    title: "Imprint & Privacy — Dystekt",
+    description: "Legal notice, contact information and privacy information for Dystekt.",
+  }),
+  robots: { index: false, follow: true },
 };
 
 export default function ImprintPage() {

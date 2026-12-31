@@ -1,12 +1,11 @@
 import Link from "next/link";
+import { siteUrl } from "../lib/metadata";
 import { JsonLd } from "./JsonLd";
 
 type BreadcrumbItem = {
   name: string;
   href: string;
 };
-
-const siteUrl = "https://dystekt.band";
 
 export function Breadcrumbs({
   items,

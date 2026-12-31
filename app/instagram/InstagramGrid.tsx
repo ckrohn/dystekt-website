@@ -1,12 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import gigs from "../../data/gigs.json";
+import { getGigDateParts, getGigIso } from "../lib/gigs";
+import { instagramPosts as posts } from "../lib/instagram";
 import { Icon } from "../components/Icon";
 import { SocialIcon } from "../components/SocialLinks";
 
-export function InstagramGrid({ posts, profileUrl }: { posts: string[]; profileUrl: string }) {
+export function InstagramGrid({ profileUrl }: { profileUrl: string }) {
   const [filter, setFilter] = useState("All");
-  const reels = posts.filter(post => post.includes("/reel/")).length;
+  const reels = posts.filter(post => post.reel).length;
   const counts = { All: posts.length, Posts: posts.length - reels, Reels: reels };
   const grid = useRef<HTMLDivElement>(null);
 
@@ -28,7 +32,15 @@ export function InstagramGrid({ posts, profileUrl }: { posts: string[]; profileU
       }
       const height = message?.details?.height;
       if (message?.type === "MEASURE" && Number.isFinite(height) && height >= 200 && height <= 3000) {
+        // A gig can link straight to a post. Earlier embeds finish loading at
+        // different heights, so keep that post in place while it is at the top.
+        const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+        const top = target?.getBoundingClientRect().top;
         frame.style.height = `${Math.ceil(height)}px`;
+        if (target && top !== undefined && Math.abs(top) < 48) {
+          const shift = target.getBoundingClientRect().top - top;
+          if (shift) window.scrollBy({ top: shift, behavior: "instant" });
+        }
       }
     }
 
@@ -53,22 +65,34 @@ export function InstagramGrid({ posts, profileUrl }: { posts: string[]; profileU
         </h2>
       </div>
       <div ref={grid} className="instagram-post-grid">
-        {posts.map((post, index) => (
-          <article className="instagram-post" key={post}
-            hidden={filter !== "All" && filter !== (post.includes("/reel/") ? "Reels" : "Posts")}>
-            <iframe
-              className="instagram-embed"
-              src={post}
-              title={`Dystekt Instagram post ${index + 1}`}
-              loading={index === 0 ? "eager" : "lazy"}
-              allow="encrypted-media"
-            />
-            <a className="action" href={post.replace("embed/captioned/", "")}
-              target="_blank" rel="noreferrer" aria-label={`Open Instagram post ${index + 1} in a new tab`}>
-              View {post.includes("/reel/") ? "reel" : "post"} on Instagram <Icon name="arrow-up-right" />
-            </a>
-          </article>
-        ))}
+        {posts.map((post, index) => {
+          const gig = gigs.events.find(event => getGigIso(event) === post.gig);
+          const kind = post.reel ? "reel" : "post";
+          return (
+            <article id={post.id} className="instagram-post" key={post.url}
+              hidden={filter !== "All" && filter !== (post.reel ? "Reels" : "Posts")}>
+              <iframe
+                className="instagram-embed"
+                src={`${post.url}embed/captioned/`}
+                title={`Instagram ${kind} — ${post.title}`}
+                loading={index === 0 ? "eager" : "lazy"}
+                allow="encrypted-media"
+              />
+              <div className="post-caption">
+                <h3>{post.title}</h3>
+                {gig && (
+                  <Link href={`/gigs/${post.gig}`}>
+                    {gig.title} · {getGigDateParts(gig).label} <Icon name="arrow-right" />
+                  </Link>
+                )}
+              </div>
+              <a className="action" href={post.url} target="_blank" rel="noreferrer"
+                aria-label={`View ${kind} on Instagram — ${post.title} (opens in a new tab)`}>
+                View {kind} on Instagram <Icon name="arrow-up-right" />
+              </a>
+            </article>
+          );
+        })}
       </div>
     </>
   );
