@@ -8,20 +8,24 @@ import { InstagramGrid } from "./InstagramGrid";
 
 const instagramUrl = "https://www.instagram.com/dystektofficial/";
 const posts = [
+  "https://www.instagram.com/p/DhQGk8alQss/embed/captioned/",
+  "https://www.instagram.com/reel/DhFrW2JPRDL/embed/captioned/",
   "https://www.instagram.com/p/Dfp3uOzviot/embed/captioned/",
-  "https://www.instagram.com/p/DfXNiYgsX4v/embed/captioned/",
   "https://www.instagram.com/p/De4JL2ENBMu/embed/captioned/",
-  "https://www.instagram.com/p/DeSFrtUI5iS/embed/captioned/",
+  "https://www.instagram.com/reel/DeSFrtUI5iS/embed/captioned/",
   "https://www.instagram.com/p/DeH9NkIxbas/embed/captioned/",
   "https://www.instagram.com/p/DeEi0siDtVO/embed/captioned/",
   "https://www.instagram.com/p/DeEdpgcjTHr/embed/captioned/",
   "https://www.instagram.com/reel/DeDC1auKgEb/embed/captioned/",
   "https://www.instagram.com/p/DeBpqHjunAU/embed/captioned/",
   "https://www.instagram.com/p/DdzeMXURUfB/embed/captioned/",
+  "https://www.instagram.com/reel/DdcO3yrj_H_/embed/captioned/",
   "https://www.instagram.com/p/DdOYBLVjSrL/embed/captioned/",
   "https://www.instagram.com/reel/DdBn0O5k4ua/embed/captioned/",
   "https://www.instagram.com/p/DcyzjMbiH1f/embed/captioned/",
   "https://www.instagram.com/reel/Dcv7Z_uG2n-/embed/captioned/",
+  "https://www.instagram.com/reel/DcQ-WewlQje/embed/captioned/",
+  "https://www.instagram.com/reel/Db-323uiEQE/embed/captioned/",
   "https://www.instagram.com/p/DbqXjGvNzEb/embed/captioned/",
 ];
 

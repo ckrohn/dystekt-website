@@ -49,9 +49,10 @@ test("exports every public page as static HTML", async () => {
   assert.ok(jsonLd(home).some((entry) => entry["@type"] === "WebSite" && entry.name === "Dystekt"));
   assert.match(gigsHtml, /Past shows/);
   assert.match(instagramHtml, /instagram\.com\/p\/De4JL2ENBMu\/embed\/captioned/);
-  assert.match(instagramHtml, /instagram\.com\/p\/DeSFrtUI5iS\/embed\/captioned/);
+  assert.match(instagramHtml, /instagram\.com\/reel\/DeSFrtUI5iS\/embed\/captioned/);
   assert.match(instagramHtml, /instagram\.com\/p\/DeH9NkIxbas\/embed\/captioned/);
   assert.doesNotMatch(instagramHtml, /DeASgHbiH7W/);
+  assert.doesNotMatch(instagramHtml, /DfXNiYgsX4v/);
   assert.match(instagramHtml, /instagram\.com\/p\/DdzeMXURUfB\/embed\/captioned/);
   assert.match(instagramHtml, /instagram\.com\/p\/DdOYBLVjSrL\/embed\/captioned/);
   for (const platform of ["Instagram", "Bandcamp", "Linktree", "YouTube"]) {
@@ -294,16 +295,19 @@ test("exports live video cards linking to YouTube in a new tab", async () => {
 test("renders captioned Instagram teasers without a load button, with matching fallback links", async () => {
   const page = await html("instagram");
   const entries = [...page.matchAll(/<article class="instagram-post">([\s\S]*?)<\/article>/g)];
-  assert.ok(entries.length >= 15);
-  const urls = new Set();
+  assert.ok(entries.length >= 19);
+  const shortcodes = new Set();
   for (const [index, [, entry]] of entries.entries()) {
     const url = entry.match(/<iframe [^>]*src="(https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/)embed\/captioned\/"/)?.[1];
     assert.ok(url, `Missing teaser ${index + 1}`);
     assert.ok(entry.includes(`href="${url}"`));
     assert.ok(entry.includes(`loading="${index === 0 ? "eager" : "lazy"}"`));
-    urls.add(url);
+    shortcodes.add(new URL(url).pathname.split("/")[2]);
   }
-  assert.equal(urls.size, entries.length);
+  assert.equal(shortcodes.size, entries.length);
+  for (const id of ["DhQGk8alQss", "DhFrW2JPRDL", "DdcO3yrj_H_", "DcQ-WewlQje", "Db-323uiEQE"]) {
+    assert.ok(shortcodes.has(id), `Missing Instagram teaser ${id}`);
+  }
 });
 
 test("exports a single responsive home portrait and the original media controls", async () => {
