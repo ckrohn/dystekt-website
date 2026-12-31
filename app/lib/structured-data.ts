@@ -69,6 +69,7 @@ export function getEventStructuredData(gig: Gig) {
     ...(gig.website ? { sameAs: gig.website } : {}),
     offers: {
       "@type": "Offer",
+      ...(gig.ticketType ? { name: gig.ticketType } : {}),
       url: gig.ticket ?? eventUrl,
       price: getOfferPrice(gig),
       priceCurrency: "EUR",

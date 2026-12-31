@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { formatGigPrice, formatVenueAddress, getGigDateParts, getGigIso, getResponsiveImageSrcSet, getVenue, isPastGig, type Gig } from "../lib/gigs";
+import { BandLinks } from "./BandLinks";
 
 export function GigCard({
   gig,
@@ -66,18 +67,10 @@ export function GigCard({
           <div><dt>Address</dt><dd>{formatVenueAddress(venue)}</dd></div>
           <div>
             <dt>Line-up</dt>
-            <dd className="gig-bands">
-              {gig.bands.map((band) => band.instagram ? (
-                <a key={band.name} href={band.instagram} target="_blank" rel="noreferrer">
-                  {band.name}<span className="visually-hidden"> on Instagram</span>
-                </a>
-              ) : (
-                <span key={band.name}>{band.name}</span>
-              ))}
-            </dd>
+            <dd className="gig-bands"><BandLinks bands={gig.bands} /></dd>
           </div>
           <div><dt>Doors / Start</dt><dd>{gig.doors} / {gig.start}</dd></div>
-          <div><dt>Entry</dt><dd>{formatGigPrice(gig)}</dd></div>
+          <div><dt>{gig.ticketType ?? "Entry"}</dt><dd>{formatGigPrice(gig)}</dd></div>
         </dl>
         <div className="gig-actions">
           {archived ? null : gig.ticket ? (

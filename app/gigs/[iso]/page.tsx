@@ -7,6 +7,7 @@ import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
 import { getGigDateParts, getGigIso, getVenue } from "../../lib/gigs";
 import { getEventStructuredData } from "../../lib/structured-data";
+import { BandLinks } from "../BandLinks";
 import { GigCard } from "../GigCard";
 
 type EventPageProps = {
@@ -101,6 +102,9 @@ export default async function EventPage({ params }: EventPageProps) {
                     {section.paragraphs.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
+                    {"bands" in section && section.bands ? (
+                      <p className="gig-bands"><BandLinks bands={section.bands} /></p>
+                    ) : null}
                   </section>
                 ))}
               </div>

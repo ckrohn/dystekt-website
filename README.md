@@ -16,10 +16,13 @@ supplies its URL date and every displayed date format, while `venueId` reference
 entry in `venues`. Venue display addresses and structured data are derived from its
 `name`, `street`, `postalCode`, `city`, and `country`. Event structured data also uses
 `endDate`, `presalePrice`, `doorPrice`, `organizer`, `website`, and `ticket`.
-`website` is the official event page, while `ticket` must point directly to the presale page. Each event also has a `bands` array containing the participating bands and their
-Instagram URLs (use `null` when no account is verified). Set `info` to an array of
-heading/paragraph sections to show formatted copy on an event detail page, or to `null`
-to omit it. Music and audio-player entries live in
+Use `ticketType` to label a pass and `earlyBirdPrice` while the reduced price is available.
+`website` is the official event page, while `ticket` must point directly to the presale page.
+Each event's `bands` array lists the acts playing that date. Give each band a `name`
+and an `instagram` URL (use `null` when no account is verified).
+Set `info` to an array of sections with a `heading` and `paragraphs`, or to `null`
+to omit it. A section can include its own `bands` for another day of a festival.
+Music and audio-player entries live in
 `data/music.json`; downloadable resources live in `data/downloads.json`. Add
 the referenced source files under `public/media/`. `npm run build` regenerates responsive
 WebP variants for the band photo and every event flyer before exporting the site.

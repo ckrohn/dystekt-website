@@ -91,7 +91,13 @@ test("exports every public page as static HTML", async () => {
     assert.equal(eventData.name, gig.title);
     assert.equal(eventData.startDate, gig.startDate);
     assert.equal(eventData.endDate, gig.endDate ?? undefined);
-    assert.equal(eventData.offers.price, gig.presalePrice ?? gig.doorPrice);
+    assert.equal(eventData.offers.price, gig.earlyBirdPrice ?? gig.presalePrice ?? gig.doorPrice);
+    assert.equal(eventData.offers.name, gig.ticketType);
+    if (gig.earlyBirdPrice != null) {
+      for (const page of [gigsHtml, eventHtml]) {
+        assert.ok(page.includes(`${gig.earlyBirdPrice} € early bird · ${gig.presalePrice} € advance`));
+      }
+    }
     assert.equal(eventData.offers.priceCurrency, "EUR");
     assert.ok(!("validFrom" in eventData.offers));
     assert.equal(eventData.offers.url, gig.ticket ?? `https://dystekt.band/gigs/${iso}`);
@@ -107,7 +113,7 @@ test("exports every public page as static HTML", async () => {
     );
     for (const band of gig.bands) {
       assert.ok(gigsHtml.includes(band.name));
-      if (band.instagram) assert.ok(gigsHtml.includes(band.instagram));
+      if (band.instagram) assert.ok(gigsHtml.includes(`href="${band.instagram}"`));
       const performer = eventData.performer.find((entry) => entry.name === band.name);
       assert.equal(performer.sameAs, band.instagram ?? undefined);
       if (!band.instagram) {
@@ -149,6 +155,28 @@ test("exports every public page as static HTML", async () => {
   assert.match(imprint, /contact@dystekt\.band/);
   assert.match(imprint, /Herler Str\. 61/);
   assert.match(imprint, /<meta name="robots" content="noindex, follow"/);
+});
+
+test("shows the Shadow weekend pass and keeps Saturday separate from Dystekt's Friday show", async () => {
+  const event = await html("gigs/2027-03-12");
+  const listing = await html("gigs");
+  const data = jsonLd(event).find((entry) => entry["@type"] === "Event");
+  assert.deepEqual(data.performer.map((band) => band.name), [
+    "Acrid Death", "Denomination", "DYSTEKT", "Luzidity",
+  ]);
+  for (const page of [listing, event]) {
+    assert.ok(page.includes("Friedrich-Ebert-Platz 5, 51373 Leverkusen-Wiesdorf"));
+    assert.ok(page.includes("<dt>Two-day pass</dt>"));
+    assert.ok(page.includes("35 € advance · 40 € door"));
+    for (const handle of ["acrid.death/", "denominationmetal/", "dystektofficial", "luzidity_metal/"]) {
+      assert.ok(page.includes(`href="https://www.instagram.com/${handle}"`));
+    }
+  }
+  assert.doesNotMatch(event, /facebook\.com/);
+  const saturday = event.match(/<h3>Saturday, 13 March<\/h3>(.*?)<\/section>/s)?.[1];
+  for (const handle of ["__bfi__official", "human_waste_official", "hereditarymetal", "cock_pit_memegore"]) {
+    assert.ok(saturday?.includes(`href="https://www.instagram.com/${handle}/"`));
+  }
 });
 
 test("copies deployable media and GitHub Pages files", async () => {

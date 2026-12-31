@@ -1,6 +1,9 @@
 import gigs from "../../data/gigs.json";
 
-export type Gig = (typeof gigs.events)[number];
+export type Gig = (typeof gigs.events)[number] & {
+  earlyBirdPrice?: number | null;
+  ticketType?: string;
+};
 export type Venue = (typeof gigs.venues)[number];
 
 const monthNames = [
@@ -64,7 +67,7 @@ export function getVenue(gig: Gig): Venue {
 }
 
 export function getOfferPrice(gig: Gig) {
-  const price = gig.presalePrice ?? gig.doorPrice;
+  const price = gig.earlyBirdPrice ?? gig.presalePrice ?? gig.doorPrice;
 
   if (price === null) {
     throw new Error(`No ticket price configured for "${gig.title}"`);
@@ -74,15 +77,12 @@ export function getOfferPrice(gig: Gig) {
 }
 
 export function formatGigPrice(gig: Gig) {
-  if (gig.presalePrice !== null && gig.doorPrice !== null) {
-    return `${gig.presalePrice} € advance · ${gig.doorPrice} € door`;
-  }
-
-  if (gig.presalePrice !== null) {
-    return `${gig.presalePrice} € advance`;
-  }
-
-  return `${getOfferPrice(gig)} € at the door`;
+  const prices = [];
+  if (gig.earlyBirdPrice != null) prices.push(`${gig.earlyBirdPrice} € early bird`);
+  if (gig.presalePrice !== null) prices.push(`${gig.presalePrice} € advance`);
+  if (!prices.length) return `${getOfferPrice(gig)} € at the door`;
+  if (gig.doorPrice !== null) prices.push(`${gig.doorPrice} € door`);
+  return prices.join(" · ");
 }
 
 export function formatVenueAddress(venue: Venue) {
