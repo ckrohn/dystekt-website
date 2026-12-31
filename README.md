@@ -7,7 +7,9 @@ Official website for Dystekt, a melodic death metal band from Cologne, Germany.
 - `/` — band introduction, live line-up photos and social links
 - `/gigs` — upcoming dates, details, and flyers
 - `/music` — the current sneak peek player and lossless download
+- `/photos` — Media opens the live archive with photos grouped by show and photographer credits
 - `/videos` — live recordings and links back to gig details
+- `/posters` — full-size flyers for past shows, newest first
 - `/instagram` — captioned Instagram posts and reels, with filters and direct links
 - `/downloads` — press kit, tech rider, and future downloadable resources
 - `/contact` — booking, press contact, and production resources
@@ -34,6 +36,17 @@ For each `photo`, keep the uncropped 2160 × 1620 WebP in `public/media/` using 
 specified filename plus `.webp`. The `position` percentage sets the horizontal focus
 of the homepage crop. A portrait links to the member's Instagram profile when
 `handle` is set. Use `null` for an unlinked portrait.
+
+The live archive uses `data/live-photos.json`, keyed by each gig's YYYY-MM-DD date.
+Store the uncropped web copies at `public/media/live/YYYY-MM-DD/<id>.webp`
+(up to 2000 px on the long edge). Keep the camera originals outside the public
+folder. Each photo needs its ID, actual width and height, and alt text. Optional
+`position` sets the focus of the thumbnail. Use the first four entries for the
+large left, upper middle, tall right and lower middle positions in that order.
+The album's optional `credit` is an Instagram handle without the @ sign.
+Run `npm run images` before local development to generate smaller previews.
+Production builds also generate them. The original `live-pics` folders are
+not required to build the site.
 
 The first entry in `data/music.json` supplies the homepage player and keeps playing
 while visitors browse. The press kit and technical rider use the IDs `press-kit`

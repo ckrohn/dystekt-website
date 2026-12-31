@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dystekt · Five site proposals</title>
+<style>
+@font-face{font-family:Source;src:url(../../public/fonts/source-sans-3-latin-wght-normal.woff2)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;font:16px/1.45 Source,Arial,sans-serif;background:#272729;color:#f6f2e9}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh}
+header{display:flex;align-items:center;gap:24px;padding:8px clamp(12px,2.1vw,38px);background:#f6f2e9;color:#241e19;border-bottom:1px solid #222}
+strong{font-size:17px}
+nav,.devices{display:flex;align-items:center;gap:4px}
+button,a,select{font:600 16px/1.2 Source,Arial,sans-serif;color:inherit;background:transparent;border:0;border-radius:4px;cursor:pointer;padding:11px 13px;text-decoration:none}
+button:hover,a:hover,select:hover{background:#0001}
+a[aria-current],button[aria-pressed=true]{background:#27231f;color:#fff4ea}
+.devices{margin-left:auto}
+.devices button{padding:9px}
+svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#brief{border:1px solid #9a8d7e;padding:9px 14px}
+main{min-height:0;display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+iframe{width:100%;height:100%;border:0;background:#0e0e0e}
+main.phone{padding:14px}
+.phone iframe{max-width:390px;box-shadow:0 12px 48px #0005,0 0 0 3px #111;border-radius:14px}
+dialog{background:#f6f2e9;color:#241e19;padding:clamp(22px,4vw,46px);border:0;width:min(560px,93%);max-height:92dvh;font-size:18px}
+dialog::backdrop{background:#000b}
+dialog button{position:absolute;right:10px;top:10px;padding:12px}
+h1{font-size:34px;letter-spacing:-.03em;line-height:1.1;margin:0 0 12px}
+h2{font-size:19px;border-top:1px solid #37231344;padding-top:18px;margin:20px 0 4px;color:#8b3711}
+p,ul{margin:0}ul{padding:0 0 0 1.1em}li+li{margin-top:5px}
+select{display:none;color-scheme:light;max-width:55%}
+@media(max-width:1110px){header{gap:10px}strong{display:none}nav a{padding:10px}}
+@media(max-width:840px){nav{display:none}select{display:block}header{justify-content:space-between}}
+@media(max-width:580px){.devices{display:none}header{padding:8px}select{padding-left:0}#brief{padding:10px}.phone iframe{max-width:none;box-shadow:none;border-radius:0}main.phone{padding:0}}
+</style>
+</head>
+<body>
+<header>
+  <strong>Site proposals</strong>
+  <nav aria-label="Proposals"></nav><select aria-label="Choose a proposal"></select>
+  <div class="devices">
+    <button aria-pressed="true" aria-label="Full width" title="Full width"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="1"/><path d="M12 17v4M7 21h10"/></svg></button>
+    <button aria-pressed="false" aria-label="Phone" title="Phone · 390 pixels"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 19h2"/></svg></button>
+  </div>
+  <button id="brief">What we need</button>
+</header>
+<main><iframe title="Dystekt proposal"></iframe></main>
+<dialog aria-labelledby="name">
+  <button aria-label="Close brief"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <h1 id="name"></h1><p id="reason"></p>
+  <h2>Try it</h2><p id="demo"></p>
+  <h2>What we need from the band</h2><ul></ul>
+  <h2>Where it fits</h2><p id="fit"></p>
+</dialog>
+<script>
+const proposals = {
+ archive: [
+   "Live archive",
+   "Give people a way to see a Dystekt set without opening Instagram. A promoter can go from a photo to a live clip, and a fan can find the bill from a show they went to.",
+   "Open a photo and swipe or use the arrow keys. Switch to Videos or Posters. The four portraits are from the site and have no assumed venue or date. The posters link to the original show pages.",
+   ["Confirm the gig and credit for each existing photo, plus permission to show it full size.",
+    "For the first full gallery, send 6–12 shots from one gig. A wide stage shot, a crowd shot and a few close-ups would work well.",
+    "Optional extras include a setlist in order and a sentence about the night. The posters and two YouTube links are ready."],
+   "Rename Videos to Media in the menu. Keep the existing video URL and add links from past gigs to the matching photos. The 19 Instagram teasers stay on Posts."
+ ],
+ gig: [
+   "Gig tools",
+   "Make the gig page useful on the way to a show. Keep ticket sales and the flyer prominent, with calendar, map and sharing actions right beside the show details.",
+   "Try the calendar file for the MTC gig, copy the show link or open the flyer. The example uses the listed 19:30 show start. No Dystekt stage time or end time is assumed. The ticket link goes to the real seller.",
+   ["No new material needed for calendar, directions or sharing. The existing gig data covers all three.",
+    "If available, send the confirmed Dystekt stage time, venue accessibility link, age policy or last entry time. Only confirmed details should appear."],
+   "Add to upcoming gig pages. The example uses 2 January 2027 as a design snapshot. Past shows would lead to the archive instead."
+ ],
+ play: [
+   "Play along",
+   "Let guitarists and drummers slow down a passage and work it out by ear. This gives Sneak Peek a role beyond the first listen while the EP is in progress.",
+   "Press play to hear the actual FLAC. Choose a speed, drag the two markers or adjust them with the arrow keys, then turn the loop on or off. The opening selection is an example, not a transcription.",
+   ["The existing audio and waveform are enough for a basic version.",
+    "For a musician’s edition, send the riff start and end times, tuning, tempo changes and a short note from Chris, Felix or Dominik.",
+    "Optional files include a PDF tab, Guitar Pro file or a mix without one instrument. Only share material you want people to download."],
+   "Open from the Music page, alongside the normal player. The production version would use the same persistent audio session. This preview plays locally."
+ ],
+ press: [
+   "Press room",
+   "Let a promoter hear the band, copy a short introduction and download the rider from a single link. A German bio helps local venues publish an announcement quickly.",
+   "Switch the bio between English and German, copy it or play the preview. The photo, logo, press kit and rider are real files. The booking link opens an email draft.",
+   ["Approve both draft bios, the photo credit and the logo files cleared for promotional use.",
+    "Confirm the current line-up wording, typical set lengths and which live video you want bookers to see first.",
+    "Optional additions include a named booking contact and one attributed review quote with its source."],
+   "Expand Downloads in place and use Press as the menu label. Retain the existing file URLs and link here from Contact. The current rider and ZIP remain available."
+ ],
+ alerts: [
+   "EP alerts",
+   "Offer listeners who enjoyed the preview a single email with the EP link on release day. This can work even before the artwork and date are public.",
+   "Try the form with an example address. It only demonstrates the confirmation state. No data is sent or saved. The portrait stands in for future cover art.",
+   ["Choose a one-time release notice or ongoing updates. This design assumes a single notice.",
+    "Provide the mailing service and list, approved sender name, reply address and privacy wording. A hosted signup link also works. No passwords needed.",
+    "When ready, send the final cover, EP title, release date and listening links."],
+   "Place the signup after the line-up on Band and under the track on Music. Keep the existing social links. Connect a confirmation email and unsubscribe flow before launch."
+ ]
+}
+const find = s=>document.querySelector(s)
+const menu = find('select')
+const nav = find('nav')
+const brief = find('dialog')
+const frame = find('iframe')
+for(const [id,[label]] of Object.entries(proposals)){
+ const a = document.createElement('a')
+ a.textContent=label
+ a.href='#'+id
+ nav.append(a)
+ menu.add(new Option(label,id))
+}
+function show() {
+ const key=location.hash.slice(1)
+ const id=Object.hasOwn(proposals,key)?key:'archive'
+ const [name,reason,demo,needs,fit]=proposals[id]
+ menu.value=id
+ for(const a of nav.children){
+   if(a.hash==='#'+id)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ }
+ if(brief.open)brief.close()
+ frame.title='Dystekt · '+name
+ frame.contentWindow.location.replace('preview.html?'+id)
+ for(const [key,value] of Object.entries({name,reason,demo,fit}))find('#'+key).textContent=value
+ find('ul').replaceChildren(...needs.map(text=>Object.assign(document.createElement('li'),{textContent:text})))
+}
+menu.onchange=()=>location.hash=menu.value
+window.onhashchange=show
+find('#brief').onclick=()=>brief.showModal()
+find('dialog button').onclick=()=>brief.close()
+brief.onclick=event=>{if(event.target===brief && !brief.matches(':hover'))brief.close()}
+const devices=[...document.querySelectorAll('.devices button')]
+devices.forEach((b,i)=>b.onclick=()=>{
+  devices.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)))
+  find('main').classList.toggle('phone',i===1)
+})
+show()
+</script>
+</body>
+</html>

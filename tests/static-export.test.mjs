@@ -304,7 +304,9 @@ test("links directly to canonical pages and redirects the old slash URLs to thei
     "",
     "gigs",
     "music",
+    "photos",
     "videos",
+    "posters",
     "instagram",
     "downloads",
     "contact",
@@ -365,12 +367,63 @@ test("exports live video cards linking to YouTube in a new tab", async () => {
 });
 
 test("keeps page titles separate from photos, profile links and show navigation", async () => {
-  for (const route of ["gigs", "videos", "instagram", "downloads", "contact", "imprint"]) {
+  for (const route of ["gigs", "photos", "videos", "posters", "instagram", "downloads", "contact", "imprint"]) {
     const page = await html(route);
     const mast = page.match(/<header class="mast">[\s\S]*?<\/header>/)?.[0];
     assert.ok(mast?.includes("<h1>"), route);
-    assert.doesNotMatch(mast, /<img|<a |<button/, route);
+    const archiveTabs = mast.match(/<nav aria-label="Live archive"[^>]*>.*?<\/nav>/)?.[0];
+    if (["photos", "videos", "posters"].includes(route)) {
+      assert.deepEqual(internalPageLinks(archiveTabs), ["/photos", "/videos", "/posters"]);
+      assert.ok(archiveTabs.includes(`aria-current="page" href="/${route}"`));
+      assert.ok(page.includes('href="/photos">Media</a>'));
+    } else {
+      assert.equal(archiveTabs, undefined);
+    }
+    assert.doesNotMatch(mast.replace(archiveTabs ?? "", ""), /<img|<a |<button/, route);
   }
+});
+
+test("the photo archive pairs every image, photographer and gig with the right show", async () => {
+  const [page, gigs, sitemap] = await Promise.all([
+    html("photos"), html("gigs"), readFile(new URL("sitemap.xml", output), "utf8"),
+  ]);
+  const albums = JSON.parse(await readFile(new URL("../data/live-photos.json", import.meta.url), "utf8"));
+  const dates = Object.keys(albums).sort().reverse();
+  const sections = [...page.matchAll(/<section [^>]*id="show-([^"]+)"[^>]*>(.*?)<\/section>/gs)];
+  assert.deepEqual(sections.map(match => match[1]), dates);
+  let total = 0;
+  for (const [, date, section] of sections) {
+    const { photos, credit } = albums[date];
+    const link = `href="/photos#show-${date}"`;
+    assert.ok(gigs.includes(link) && (await html("gigs/" + date)).includes(link));
+    assert.ok(section.includes(`href="/gigs/${date}"`));
+    if (credit) assert.ok(section.includes(`href="https://www.instagram.com/${credit}"`));
+    else assert.doesNotMatch(section, /Photos by/);
+    assert.equal(section.match(/aria-haspopup="dialog"/g).length, photos.length);
+    assert.equal(new Set(photos.map(photo => photo.id)).size, photos.length);
+    for (const { id, width, height, alt } of photos) {
+      const base = `media/live/${date}/${id}`;
+      assert.ok(alt && width > 0 && height > 0);
+      assert.ok(section.includes(`src="/${base}.webp"`));
+      assert.ok(sitemap.includes(`<image:loc>https://dystekt.band/${base}.webp</image:loc>`));
+      for (const size of [480, 960].filter(size => size < width)) {
+        assert.ok(section.includes(`/${base}-${size}.webp ${size}w`));
+        await access(new URL(`${base}-${size}.webp`, output));
+      }
+      total++;
+    }
+  }
+  assert.ok(page.replaceAll("<!-- -->", "").includes(`Photos <span>${total}</span>`));
+});
+
+test("the poster collection matches the past gigs and links back to event details", async () => {
+  const [gigs, posters] = await Promise.all([html("gigs"), html("posters")]);
+  const past = gigs.match(/<section [^>]*id="past"[\s\S]*?<\/section>/)?.[0] ?? "";
+  const shows = content => [...new Set(internalPageLinks(content).filter(url => url.startsWith("/gigs/")))];
+  const expected = shows(past);
+  assert.deepEqual(shows(posters), expected);
+  assert.equal((posters.match(/aria-haspopup="dialog"/g) ?? []).length, expected.length);
+  assert.ok(posters.replaceAll("<!-- -->", "").includes(`Posters <span>${expected.length}</span>`));
 });
 
 test("renders captioned Instagram teasers without a load button, with matching fallback links", async () => {

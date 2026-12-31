@@ -1,8 +1,5 @@
 import { pageMetadata } from "../lib/metadata";
-import { PageHeader } from "../components/PageHeader";
-import { Breadcrumbs } from "../components/Breadcrumbs";
-import { SiteFooter } from "../components/SiteFooter";
-import { SiteHeader } from "../components/SiteHeader";
+import { LiveArchive } from "../archive/LiveArchive";
 import { VideoGallery } from "./VideoGallery";
 
 export const metadata = pageMetadata({
@@ -13,14 +10,8 @@ export const metadata = pageMetadata({
 
 export default function VideosPage() {
   return (
-    <div className="site-shell">
-      <SiteHeader />
-      <main className="videos">
-        <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Videos", href: "/videos" }]} showNavigation={false} />
-        <PageHeader title="Videos" intro="From the stage. Watch our live gigs." />
-        <VideoGallery />
-      </main>
-      <SiteFooter />
-    </div>
+    <LiveArchive section="Videos">
+      <VideoGallery />
+    </LiveArchive>
   );
 }

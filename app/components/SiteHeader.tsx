@@ -10,7 +10,7 @@ const pages = [
   ["/", "Band"],
   ["/gigs", "Gigs"],
   ["/music", "Music"],
-  ["/videos", "Videos"],
+  ["/photos", "Media"],
   ["/instagram", "Posts"],
   ["/downloads", "Downloads"],
   ["/contact", "Contact"],
@@ -44,11 +44,15 @@ export function SiteHeader() {
           <Icon name={menuOpen ? "x" : "menu"} />
         </button>
         <nav id="primary-navigation" aria-label="Primary navigation">
-          {pages.map(([href, label]) => (
-            <Link key={href} onClick={() => setMenuOpen(false)}
-              aria-current={pathname === href ? "page" : pathname.startsWith(href + "/") ? "location" : undefined}
-              href={href}>{label}</Link>
-          ))}
+          {pages.map(([href, label]) => {
+            const inSection = pathname.startsWith(href + "/") ||
+              (href === "/photos" && ["/videos", "/posters"].includes(pathname));
+            return (
+              <Link key={href} onClick={() => setMenuOpen(false)}
+                aria-current={pathname === href ? "page" : inSection ? "location" : undefined}
+                href={href}>{label}</Link>
+            );
+          })}
         </nav>
         <SocialLinks />
       </div>

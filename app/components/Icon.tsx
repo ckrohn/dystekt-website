@@ -1,5 +1,6 @@
 // Lucide v1.98.0. See public/lucide-LICENSE.txt.
 const icons = {
+  "expand": <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />,
   "arrow-down": (
     <>
       <path d="M12 5v14" />

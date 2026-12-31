@@ -8,6 +8,7 @@ import {
 import { BandLinks } from "./BandLinks";
 import { GigDate } from "./GigDate";
 import { videos } from "../lib/videos";
+import { photoAlbums } from "../lib/photos";
 
 type GigCardProps = {
   gig: Gig;
@@ -83,6 +84,11 @@ export function GigCard({ gig, archived, eager, detail = false, postId }: GigCar
             <a className="action" href={gig.website} target="_blank" rel="noreferrer">
               Event website <Icon name="arrow-up-right" />
             </a>
+          )}
+          {photoAlbums[iso] && (
+            <Link className="action" href={`/photos#show-${iso}`}>
+              Live photos <Icon name="arrow-right" />
+            </Link>
           )}
           {postId && (
             <Link className="action" href={`/instagram#${postId}`}>

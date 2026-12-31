@@ -7,6 +7,7 @@ import { getVideoDate, videos } from "../lib/videos";
 export function VideoGallery() {
   return (
     <section className="video-grid wrap" aria-label="Live gig videos">
+      <p className="visually-hidden">From the stage. Watch our live gigs.</p>
       {videos.map((video) => {
         const gig = gigs.events.find((event) => getGigIso(event) === video.date);
         const venue = gig && getVenue(gig);
