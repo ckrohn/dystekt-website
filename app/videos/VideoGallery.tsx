@@ -1,7 +1,7 @@
 import Link from "next/link";
 import gigs from "../../data/gigs.json";
 import { Icon } from "../components/Icon";
-import { getGigIso } from "../lib/gigs";
+import { getGigIso, getVenue } from "../lib/gigs";
 import { getVideoDate, videos } from "../lib/videos";
 
 export function VideoGallery() {
@@ -9,6 +9,7 @@ export function VideoGallery() {
     <section className="video-grid wrap" aria-label="Live gig videos">
       {videos.map((video) => {
         const gig = gigs.events.find((event) => getGigIso(event) === video.date);
+        const venue = gig && getVenue(gig);
         const url = new URL(video.url);
         const videoId = url.searchParams.get("v") ?? url.pathname.split("/").pop();
         return (
@@ -24,11 +25,16 @@ export function VideoGallery() {
                 <time dateTime={video.date}>
                   {new Date(video.date + "T12:00:00").toLocaleDateString("en-GB", { dateStyle: "long" })}
                 </time>
-                <span>Watch on YouTube <Icon name="arrow-up-right" /></span>
               </div>
               <h2>{video.name}</h2>
+              {venue && <p className="venue"><Icon name="map-pin" />{venue.name} · {venue.city}</p>}
             </a>
-            {gig && <Link className="action" href={`/gigs/${video.date}`}>Event details <Icon name="arrow-right" /></Link>}
+            <div className="video-actions">
+              <a className="action" href={video.url} target="_blank" rel="noopener noreferrer">
+                Watch on YouTube <Icon name="arrow-up-right" />
+              </a>
+              {gig && <Link className="action" href={`/gigs/${video.date}`}>Event details <Icon name="arrow-right" /></Link>}
+            </div>
           </article>
         );
       })}

@@ -24,10 +24,7 @@ export default function MusicPage() {
       <main className="music">
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Music", href: "/music" }]} showNavigation={false} />
         <section className="record wrap">
-          <div className="sleeve">
-            <BandPhoto sizes="(max-width: 760px) min(78vw, 375px), min(39vw, 550px)" />
-            <img className="logo" src="/media/dystekt-logo.svg" alt="Dystekt" />
-          </div>
+          <BandPhoto logo sizes="(max-width: 760px) 105vw, min(65vw, 1180px)" />
           <div className="track">
             <h1>{music.title.join(" ")}</h1>
             {music.tracks.map((track) => (

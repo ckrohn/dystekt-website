@@ -54,6 +54,7 @@ export function getGigDateParts(gig: Gig) {
 
   return {
     day,
+    weekday: getLocalDate(getGigIso(gig)).toLocaleDateString("en-GB", { weekday: "long" }),
     month,
     year,
     shortYear: year.slice(-2),

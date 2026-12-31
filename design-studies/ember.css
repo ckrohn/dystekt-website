@@ -1,0 +1,114 @@
+/* Ember. The only photographic layer is the original band portrait. */
+.ember {
+  --bg:#0e0b0a;--paper:#f7ecdb;--text:#d5c9b9;--line:#46342b;--subtle:#c0a99a;
+  --fire:#f9a66c;--oxide:#a93316;--coal:#18110e
+}
+.ember .site-header {background:#100c0a;border-color:#594131}
+.ember.front .site-header {position:absolute;inset:0 0 auto;background:transparent;border:0}
+.ember .bar {width:90%;min-height:76px}
+.ember.front .bar {border-bottom:1px solid #e8bf9442}
+.ember .bar nav a {font-size:17px;letter-spacing:.15em;color:#ffefe2;text-shadow:0 1px 5px #000}
+.ember.front .bar nav {gap:clamp(28px,3.8vw,72px)}
+.ember .bar nav [aria-current],.ember .bar nav a:hover {color:var(--fire)}
+.ember .bar nav [aria-current]:after {background:var(--fire)}
+.ember .bar .social-list {gap:24px}
+.ember .hero {display:block;position:relative;min-height:0;height:54vw;max-height:1190px;background:#0a0807;overflow:hidden}
+.ember .hero:after {background:linear-gradient(to bottom,#090603df,transparent 23%,transparent 60%,#0a0807 100%)}
+.ember .portrait {position:absolute;inset:0;width:100%;height:100%;background:#0b0806}
+.ember .portrait img {width:min(100%,2290px);height:auto;position:absolute;top:-6vw;left:50%;transform:translateX(-50%);filter:grayscale(1) contrast(1.12) sepia(.34) brightness(.93)}
+.ember .portrait:after {
+ background:radial-gradient(ellipse at 50% 30%,transparent 28%,#12080259 62%,#090605 93%),
+ linear-gradient(0deg,#0a0807 0%,#090705be 17%,#0c090852 35%,transparent 49%),
+ linear-gradient(90deg,#2c0d04ca,transparent 28%,transparent 72%,#2c0d04ca)
+}
+.ember .hero .portrait:before {content:"";position:absolute;z-index:1;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 0 60%,#da420c85,transparent 29%),radial-gradient(ellipse at 100% 60%,#db400b78,transparent 28%)}
+.ember .portrait .zoom-icon {bottom:11%;right:5%;border-radius:50%;background:#100b0866;color:#ffead09c}
+.ember .hero-copy {pointer-events:none;position:absolute;inset:0;margin:0;width:auto;padding:0}
+.ember .hero h1 {position:absolute;left:50%;top:49.6%;transform:translateX(-50%);margin:0;width:32.5%;max-width:765px;filter:drop-shadow(0 5px 14px #000e)}
+.ember .hero h1 img {filter:sepia(.26) brightness(.97)}
+.ember .hero-copy :is(a,button,input) {pointer-events:auto}
+.ember .hero .transport {position:absolute;z-index:1;bottom:4.7%;left:50%;transform:translateX(-50%);width:clamp(430px,33vw,655px);gap:20px;color:var(--paper)}
+.ember .hero .wave {height:32px}
+.ember .hero .play {width:52px;height:52px;background:#d9602b;color:#100a05;border:1px solid #ffbd7c;box-shadow:0 0 33px #b4421430}
+.ember .hero .play svg {width:19px;height:19px}
+.ember .hero .record-link {font-size:clamp(21px,1.56vw,32px);white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
+.ember .hero .clock {color:#edd3b6;font-size:16px}
+.ember .live-link {position:absolute;left:5%;bottom:calc(4.7% + 13px);color:var(--paper);font:600 16px var(--narrow);letter-spacing:.12em;text-transform:uppercase}
+.ember .live-link svg {margin-left:7px;color:var(--fire)}
+.ember .next,.ember .follow,.ember .mast.custom {border-color:#51362a;background:radial-gradient(ellipse at 80% 180%,#56200980,transparent 68%),linear-gradient(125deg,#20150e,#120f0c)}
+.ember .next .wrap {padding-block:26px;width:min(90%,1500px)}
+.ember .next .stamp b {color:#e97e41;font-size:clamp(50px,4.7vw,80px)}
+.ember .next .stamp span {font-size:16px}
+.ember .next .next-info {margin-left:1vw}
+.ember .next h2 {font:500 clamp(20px,2vw,33px)/1.2 var(--serif);letter-spacing:.025em}
+.ember .next .action {font-size:16px;gap:8px}
+.ember .tickets {color:#ffdcbb;border:1px solid #da814d}
+.ember .tickets:hover {color:#120d09;background:var(--fire)}
+.ember h1,.ember h2,.ember h3 {font-weight:500;letter-spacing:.01em}
+.ember .mast.custom h1 {font-size:clamp(3rem,6.6vw,7.75rem)}
+.ember .mast.custom {padding-block:clamp(52px,6.7vw,120px);text-align:center;isolation:isolate}
+.ember .mast.custom .page-lede {margin-inline:auto}
+.ember main .mast.custom:before {content:"";background:linear-gradient(0deg,#1d0f09,transparent 88%),url(../public/media/dystekt-band-1440.webp) 50% 36%/cover no-repeat;opacity:.34;filter:sepia(.9)}
+.ember main .mast.custom:after {content:"";mix-blend-mode:normal;background:radial-gradient(ellipse at 0 60%,#cf470825,transparent 38%),radial-gradient(ellipse at 100% 60%,#cb4c0925,transparent 38%)}
+.ember .section-title h2,.ember .band h2,.ember .notes h2 {color:var(--fire)}
+.ember .wave:before {background:linear-gradient(90deg,var(--fire) var(--pos,0%),#dbbe9a var(--pos,0%))}
+.ember .gig-row .stamp b,.ember .venue svg,.ember .next-info p svg {color:var(--fire)}
+.ember .gig-row .stamp:before {background:#ae5d33}
+.ember .action:hover {color:var(--fire)}
+.ember .button {background:#a63817;border-color:#e77542}
+.ember .button:hover {background:#ca4b22}
+.ember .music:before,.ember .event:before,.ember .lost:before {background:radial-gradient(ellipse at 24% -5%,#68311e9c,transparent 62%),linear-gradient(0deg,#0e0b0a,#170e09)}
+.ember .sleeve>img:first-child {filter:sepia(.6) contrast(1.2)}
+.ember .sleeve {outline:1px solid #c6946655;outline-offset:7px}
+@media(min-width:2200px) {
+ .ember .portrait img {top:-140px;mask-image:linear-gradient(90deg,transparent,black 10%,black 90%,transparent)}
+}
+@media(max-width:1180px) {
+ .ember .bar {min-height:68px}
+ .ember .hero {height:57vw}
+ .ember .portrait img {top:-4vw}
+ .ember .hero h1 {top:50%}
+ .ember .hero .transport {width:395px;bottom:4%}
+ .ember .hero .play {width:46px;height:46px}
+ .ember .hero .record-link {font-size:19px}
+ .ember .live-link {bottom:calc(4% + 11px);font-size:14px}
+}
+@media(max-width:1000px) {
+ .ember .hero {height:62vw}
+ .ember .hero h1 {top:49%;width:37%}
+ .ember .portrait img {top:-1vw}
+ .ember .hero .transport {gap:14px;width:354px}
+ .ember .live-link {font-size:13px}
+ .ember .next .wrap .tickets {margin-top:42px}
+}
+@media(max-width:760px) {
+ .ember .bar {min-height:60px}
+ .ember.front .site-header {position:relative;background:#0e0b0a}
+ .ember .hero {height:auto;max-height:none;overflow:visible}
+ .ember .hero:after {display:none}
+ .ember .portrait {position:relative;aspect-ratio:1.48}
+ .ember .portrait img {top:0;width:108%;max-width:none;transform:translateX(-50%)}
+ .ember .portrait:after {background:linear-gradient(0deg,#0a0807 0%,#090807ac 18%,transparent 50%),radial-gradient(ellipse at 50% 38%,transparent 46%,#0a0807a6)}
+ .ember .portrait .zoom-icon {bottom:10%;right:2%}
+ .ember .hero-copy {position:relative;padding:0 6vw 30px}
+ .ember .hero h1 {position:relative;width:min(79vw,380px);margin:-28vw auto 0;left:auto;top:auto;transform:none}
+ .ember .hero .transport {position:relative;bottom:auto;left:auto;transform:none;width:min(100%,460px);margin:15px auto 0;gap:14px}
+ .ember .hero .record-link {font-size:clamp(16px,4.4vw,21px)}
+ .ember .hero .play {width:44px;height:44px}
+ .ember .hero .wave {height:27px}
+ .ember .hero .clock {font-size:14px}
+ .ember .live-link {display:none}
+ .ember .next .wrap {padding-block:26px}
+ .ember .next .stamp b {font-size:40px}
+ .ember .next .stamp span {font-size:14px}
+ .ember .next .next-info {margin:0}
+ .ember .next .wrap .tickets {margin:0}
+ .ember .next h2 {font-size:clamp(18px,4.5vw,25px)}
+ .ember .mast.custom {text-align:left;padding-block:38px}
+ .ember .mast.custom .page-lede {margin-inline:0}
+ .ember .mast.custom h1 {font-size:clamp(35px,10.2vw,64px)}
+}
+@media(max-width:365px){
+ .ember .hero .transport {gap:10px}
+ .ember .hero .record-link {font-size:15px}
+}

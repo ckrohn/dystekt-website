@@ -30,8 +30,8 @@ export function Breadcrumbs({
     <>
       <JsonLd data={structuredData} />
       {showNavigation ? (
-        <nav className="breadcrumb wrap" aria-label="Breadcrumb">
-          <ol>
+        <nav className="breadcrumb" aria-label="Breadcrumb">
+          <ol className="wrap">
           {items.map((item, index) => (
             <li
               aria-current={index === items.length - 1 ? "page" : undefined}

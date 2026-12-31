@@ -1,67 +1,162 @@
 "use client";
 
-import { useCallback, useRef, useState, type CSSProperties } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import {
+  createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState,
+  type CSSProperties, type ReactNode,
+} from "react";
+import music from "../../data/music.json";
 import { Icon } from "../components/Icon";
+
+type Track = (typeof music.tracks)[number];
+const preview = music.tracks[0];
 
 function clock(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
 }
 
-export function AudioPlayer({ track }: {
-  track: { name: string; artist: string; file: string; mimeType: string };
-}) {
-  const audio = useRef<HTMLAudioElement>(null);
+// Keep the media element alive independently of the currently displayed page.
+function usePlayback(track: Track, preload: boolean) {
+  const media = useRef<HTMLAudioElement | null>(null);
+  const getAudio = useCallback(() => media.current ??= new Audio(), []);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [native, setNative] = useState(false);
+  const [failed, setFailed] = useState(false);
 
-  // Metadata may arrive before hydration. Keep native controls until seeking is available.
-  const attach = useCallback((element: HTMLAudioElement | null) => {
-    audio.current = element;
-    if (element && Number.isFinite(element.duration)) {
-      setDuration(element.duration);
-      setElapsed(element.currentTime);
-      setPlaying(!element.paused);
+  useEffect(() => {
+    const audio = getAudio();
+    function sync() {
+      setPlaying(!audio.paused);
+      setElapsed(audio.ended ? 0 : audio.currentTime);
+      setDuration(Number.isFinite(audio.duration) ? audio.duration : 0);
     }
-  }, []);
+    const fail = () => setFailed(true);
+    const events = ["timeupdate", "play", "pause", "durationchange", "loadedmetadata", "ended"];
+    events.forEach(event => audio.addEventListener(event, sync));
+    audio.addEventListener("error", fail);
+    audio.controls = true;
+    audio.setAttribute("aria-label", `${track.artist} – ${track.name}`);
+    audio.textContent = "Your browser does not support this audio format.";
+    audio.preload = "none";
+    audio.src = track.file;
+    return () => {
+      events.forEach(event => audio.removeEventListener(event, sync));
+      audio.removeEventListener("error", fail);
+      audio.pause();
+    };
+  }, [getAudio, track]);
+
+  useEffect(() => {
+    if (preload) getAudio().preload = "metadata";
+  }, [preload, getAudio]);
 
   function toggle() {
-    const element = audio.current;
-    if (!element) return;
-    if (element.paused) element.play().catch(() => setNative(true));
-    else element.pause();
+    const audio = getAudio();
+    if (audio.paused) {
+      audio.play().catch(error => {
+        // A quick second tap can cancel an in-flight play request.
+        if (error.name !== "AbortError") setFailed(true);
+      });
+    } else audio.pause();
   }
+
+  function seek(seconds: number) {
+    getAudio().currentTime = seconds;
+    setElapsed(seconds);
+  }
+
+  return { getAudio, track, playing, elapsed, duration, failed, toggle, seek };
+}
+
+type Playback = ReturnType<typeof usePlayback>;
+const PlaybackContext = createContext<Playback | null>(null);
+
+export function PlaybackProvider({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const inline = path === "/" || path === "/music";
+  const player = usePlayback(preview, inline);
+  const { getAudio } = player;
+  const attach = useCallback((host: HTMLDivElement | null) => {
+    if (host) host.append(getAudio());
+  }, [getAudio]);
+  const docked = !inline && (player.playing || player.elapsed > 0);
+  return (
+    <PlaybackContext.Provider value={player}>
+      <div hidden ref={attach} />
+      {children}
+      {docked && (
+        <aside className="dock" aria-label="Now playing">
+          <CompactPlayer />
+          <button type="button" className="stop" aria-label="Stop and close player"
+            onClick={() => { player.getAudio().pause(); player.seek(0); }}>
+            <Icon name="x" />
+          </button>
+        </aside>
+      )}
+    </PlaybackContext.Provider>
+  );
+}
+
+function Transport({ player, compact = false }: { player: Playback; compact?: boolean }) {
+  const { track, playing, elapsed, duration, seek, toggle } = player;
+  return (
+    <div className="transport">
+      <button type="button" className="play" onClick={toggle}
+        aria-label={`${playing ? "Pause" : "Play"} ${track.name}`}>
+        <Icon name={playing ? "pause" : "play"} />
+      </button>
+      {compact && <Link className="record-link" aria-label={`Hear the ${track.name}`} href="/music">{track.name}</Link>}
+      <div className="wave" style={{ "--pos": `${duration ? elapsed / duration * 100 : 0}%` } as CSSProperties}>
+        <input type="range" min={0} max={duration} step={0.1} value={elapsed} disabled={!duration}
+          aria-label={`Seek through ${track.name}`} aria-valuetext={clock(elapsed)}
+          onChange={event => seek(event.currentTarget.valueAsNumber)} />
+      </div>
+      {compact && <span className="clock">{duration ? clock(elapsed || duration) : "–:––"}</span>}
+    </div>
+  );
+}
+
+export function CompactPlayer() {
+  const player = useContext(PlaybackContext)!;
+  return player.failed
+    ? <div className="transport"><Link className="action" href="/music">Listen or download <Icon name="arrow-right" /></Link></div>
+    : <Transport player={player} compact />;
+}
+
+function TrackPlayer({ player }: { player: Playback }) {
+  const { track, getAudio, duration, elapsed, failed } = player;
+  const [native, setNative] = useState(false);
+  const [host, setHost] = useState<HTMLDivElement | null>(null);
+  const waveform = duration > 0 && !native && !failed;
+
+  // Before hydration the exported HTML provides a working native player. Once
+  // mounted, both control modes operate on the same element and playback time.
+  useLayoutEffect(() => {
+    if (!host) return;
+    const audio = getAudio();
+    const persistentHost = audio.parentElement;
+    host.append(audio);
+    // Disconnecting a playing element from the document pauses it. Return it to
+    // the root layout before React removes the outgoing Music page.
+    return () => {
+      if (persistentHost) persistentHost.append(audio);
+      else audio.remove();
+    };
+  }, [host, getAudio]);
 
   return (
     <div className="audio-player">
-      <audio ref={attach} controls preload="metadata" hidden={duration > 0 && !native}
-        aria-label={`${track.artist} – ${track.name}`}
-        onDurationChange={({ currentTarget }) => setDuration(Number.isFinite(currentTarget.duration) ? currentTarget.duration : 0)}
-        onTimeUpdate={({ currentTarget }) => setElapsed(currentTarget.currentTime)}
-        onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-        onError={() => setNative(true)}>
-        <source src={track.file} type={track.mimeType} />
-        Your browser does not support this audio format.
-      </audio>
-      {duration > 0 && !native && (
-        <div className="player">
-          <button type="button" className="play" onClick={toggle}
-            aria-label={`${playing ? "Pause" : "Play"} ${track.name}`}>
-            <Icon name={playing ? "pause" : "play"} />
-          </button>
-          <div className="wave" style={{ "--pos": `${elapsed / duration * 100}%` } as CSSProperties}>
-            <input type="range" min={0} max={duration} step={0.1} value={elapsed}
-              aria-label={`Seek through ${track.name}`} aria-valuetext={clock(elapsed)}
-              onChange={(event) => {
-                const time = event.currentTarget.valueAsNumber;
-                if (audio.current) audio.current.currentTime = time;
-                setElapsed(time);
-              }} />
-          </div>
-        </div>
+      {!host && (
+        <audio controls preload="none" aria-label={`${track.artist} – ${track.name}`}>
+          <source src={track.file} type={track.mimeType} />
+          Your browser does not support this audio format.
+        </audio>
       )}
-      {duration > 0 && (
+      <div ref={setHost} hidden={waveform} />
+      {waveform && <Transport player={player} />}
+      {duration > 0 && !failed && (
         <div className="timing">
           <span>{clock(elapsed)}</span>
           <button type="button" onClick={() => setNative(!native)}>
@@ -72,4 +167,14 @@ export function AudioPlayer({ track }: {
       )}
     </div>
   );
+}
+
+function AdditionalTrack({ track }: { track: Track }) {
+  const player = usePlayback(track, true);
+  return <TrackPlayer player={player} />;
+}
+
+export function AudioPlayer({ track }: { track: Track }) {
+  const player = useContext(PlaybackContext)!;
+  return track.file === preview.file ? <TrackPlayer player={player} /> : <AdditionalTrack track={track} />;
 }

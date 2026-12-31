@@ -5,6 +5,7 @@
   "items": [
     {
       "name": "Press kit",
+      "id": "press-kit",
       "description": "Band information, press photos, and promotional material.",
       "file": "/media/Dystekt_Presskit.zip",
       "format": "ZIP archive",
@@ -12,6 +13,8 @@
     },
     {
       "name": "Tech rider",
+      "id": "tech-rider",
+      "preview": "/media/stage-plot.png",
       "description": "Technical requirements and stage information for Dystekt live shows.",
       "file": "/media/Dystekt_Tech_Rider.pdf",
       "format": "PDF document",

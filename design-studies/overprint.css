@@ -1,0 +1,161 @@
+/* Overprint. Two inks on a warm stock, with the original monochrome photo. */
+.overprint {
+  --bg:#eee9db;--paper:#12110f;--text:#2c2a26;--subtle:#57534d;--coal:#181713;
+  --fire:#bc2514;--oxide:#c72311;--ink:#131210;--line:#b8b2a7;--red:#fa422c;
+  --serif:Anton,Impact,sans-serif
+}
+.overprint ::selection {background:#ed432c;color:#fff}
+.overprint .site-header {background:var(--ink);border:0}
+.overprint .bar {width:92%;min-height:80px}
+.overprint .bar nav a {font-size:18px;letter-spacing:.085em;color:var(--bg)}
+.overprint .bar nav [aria-current],.overprint .bar nav a:hover,.overprint .bar .social-list a:hover {color:#ff5942}
+.overprint .bar nav [aria-current]:after {background:var(--red);height:4px}
+.overprint .bar .social-list a,.overprint .toggle {color:var(--bg)}
+.overprint .bar .brand {width:92px}
+.overprint.front .bar nav {gap:clamp(34px,4vw,85px)}
+.overprint h1,.overprint h2,.overprint h3 {font-weight:400;line-height:1.04;letter-spacing:.005em}
+.overprint .hero {min-height:min(44vw,850px);display:flex;align-items:center;background:var(--bg)}
+.overprint .hero:after {display:none}
+.overprint .portrait {position:absolute;width:66%;height:100%;inset:0 0 0 auto;clip-path:polygon(21% 0,100% 0,100% 100%,2% 100%);background:var(--red)}
+.overprint .portrait img {width:100%;height:100%;object-fit:cover;object-position:35% 36%;mix-blend-mode:multiply;filter:grayscale(1) brightness(1.11) contrast(1.65)}
+.overprint .portrait:after {inset:0;background:linear-gradient(to top,#18050170,transparent 12%);mix-blend-mode:multiply}
+.overprint .portrait .zoom-icon {bottom:5%;right:5%;border:1px solid #ece7d988;color:white}
+.overprint .hero-copy {width:40%;margin:0 0 0 2.4%;padding:3vw 0 3.8vw}
+.overprint .hero h1 {margin:-1vw 0 0;width:95%;transform:rotate(-6deg);filter:drop-shadow(3px 4px 0 #f83724)}
+.overprint .hero h1 img {filter:brightness(.06)}
+.overprint .byline {font:600 clamp(14px,1.3vw,24px)/1.2 var(--narrow);text-transform:uppercase;letter-spacing:.08em;margin:4px 3.45vw 0 0}
+.overprint .hero-cta {margin:2.1vw 3.45vw 0 0;align-items:center;gap:2.1vw}
+.overprint .hero-cta .button {background:var(--ink);color:var(--bg);border:0;gap:10px}
+.overprint .hero-cta .button svg {color:var(--red)}
+.overprint .hero-cta .button:hover {background:#2c2823}
+.overprint .hero-cta .action {white-space:nowrap;gap:7px;letter-spacing:.065em;font-size:clamp(14px,1.15vw,19px)}
+.overprint .hero-cta .action svg {color:var(--ink)}
+.overprint .hero-cta .action:hover svg {color:var(--oxide)}
+.overprint .next,.overprint .follow,.overprint footer {background:var(--ink);color:var(--bg);border-block:0}
+.overprint .next {border-top:5px solid var(--ink)}
+.overprint .next .wrap {padding-block:29px 35px;width:min(92%,1540px)}
+.overprint .stamp b {font-weight:400;letter-spacing:0}
+.overprint .next .stamp b {font-size:clamp(52px,5.6vw,104px);color:var(--red)}
+.overprint .next .stamp span {font-size:22px;color:var(--bg);letter-spacing:.04em}
+.overprint .next .stamp {transform:rotate(-4deg);gap:10px}
+.overprint .next .next-info h2 {font-size:clamp(25px,3vw,52px);color:var(--bg);font-weight:400}
+.overprint .next .next-info p span {color:#c6c1b6}
+.overprint .next .next-info svg,.overprint .next .action svg,.overprint .next h2 a:hover {color:var(--red)}
+.overprint .next .action,.overprint .follow h2 {color:var(--bg)}
+.overprint .next .action:hover {color:var(--red)}
+.overprint .tickets {background:var(--red);color:#110f0d}
+.overprint .tickets:hover {background:#fff3dc}
+.overprint footer {border-top:1px solid #3c3933}
+.overprint .footer-copy div {color:#d7d1c7}
+.overprint .footer-copy p span,.overprint .follow .social-list a span+span,.overprint footer a:hover,.overprint .follow a:hover {color:var(--red)}
+.overprint .band h2,.overprint .follow h2 {font-size:clamp(44px,5.3vw,90px)}
+.overprint .intro-body p:first-child {font-weight:600}
+.overprint .members-list,.overprint .member-identity h3 {font-size:24px}
+.overprint .members-list {border-color:var(--ink)}
+.overprint .members-list li {border-color:#9c978f}
+.overprint .member-identity p {font-size:17px}
+.overprint main .mast.custom {position:relative;background:var(--red);padding-block:4.7vw 4vw;border:0}
+.overprint main .mast.custom:before {content:"";inset:0 0 0 auto;width:46%;background:url(../public/media/dystekt-band-1440.webp) 50% 43%/cover no-repeat;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%);filter:grayscale(1) brightness(1.1) contrast(1.6);mix-blend-mode:multiply}
+.overprint .mast h1 {font-size:clamp(68px,8.5vw,160px)}
+.overprint .page-lede {color:#110e0d;max-width:52%;margin-top:20px;line-height:1.2;font-weight:600}
+.overprint .mast .jump {bottom:-5px;left:124px;right:auto;gap:6px;color:black}
+.overprint .mast .jump svg {color:black}
+.overprint .mast .jump:hover {color:var(--bg)}
+.overprint .gig-body dl,.overprint .members-list {border-color:var(--line)}
+.overprint .gig-row {grid-template-columns:16% 20% minmax(0,1fr);border-top:2px solid #161511}
+.overprint .gig-row .stamp {display:block}
+.overprint .gig-row .stamp:before {display:none}
+.overprint .gig-row .stamp b {display:block;font-size:clamp(74px,8.6vw,128px);color:var(--fire)}
+.overprint .gig-row .stamp span {display:block;font:400 clamp(24px,2.4vw,38px)/1.15 Anton;letter-spacing:0;margin-top:8px}
+.overprint .stamp br {display:none}
+.overprint .stamp small {display:block;font-size:16px;letter-spacing:.05em;margin-top:10px;overflow-wrap:anywhere;line-height:1.25}
+.overprint .gig-body h3 {font-size:clamp(30px,3.2vw,58px)}
+.overprint .show h1 {font-size:clamp(48px,5vw,84px)}
+.overprint .gig-row .flyer,.overprint .show .flyer {border:1px solid var(--ink);box-shadow:6px 6px var(--ink)}
+.overprint .flyer .zoom-icon {background:var(--ink);color:var(--bg)}
+.overprint #past .stamp b {color:#342e28}
+.overprint .venue,.overprint dd {color:#25211e}
+.overprint .event:before,.overprint .music:before,.overprint .lost:before {display:none}
+.overprint .artist,.overprint .legal-content a {text-decoration-color:#a65044}
+.overprint .event-date {font:600 clamp(22px,2.2vw,36px) var(--narrow);text-transform:uppercase;letter-spacing:.05em}
+.overprint .section-title h2,.overprint .notes h2 {font-size:clamp(36px,3.6vw,68px)}
+.overprint .notes h3 {font-size:28px}
+.overprint .button,.overprint .button.outline {background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.overprint .button:hover,.overprint .button.outline:hover {background:var(--fire);border-color:var(--fire)}
+.overprint .sleeve {background:var(--red);border:0;transform:rotate(-4deg);box-shadow:10px 12px 0 var(--ink)}
+.overprint .sleeve>img:first-child {filter:grayscale(1) contrast(1.65);height:100%;mix-blend-mode:multiply;mask-image:none}
+.overprint .sleeve .logo {width:65%;left:17.5%;bottom:3%;filter:drop-shadow(1px 3px 1px #000b)}
+.overprint .track h1 {font-size:clamp(64px,7vw,114px)}
+.overprint .wave:before {background:linear-gradient(90deg,var(--red) var(--pos,0%),#1c1916 var(--pos,0%))}
+.overprint .play,.overprint .video-img span {border-radius:0}
+.overprint .record-link {font-weight:400;text-transform:uppercase;letter-spacing:.03em}
+.overprint .file-icon {background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.overprint .resources h2,.overprint .contact-card h2,.overprint .reach h2 {font-size:clamp(32px,3.6vw,56px)}
+.overprint .profile h2 {font-size:clamp(24px,3vw,50px)}
+.overprint .instagram-post {border-color:var(--ink)}
+.overprint .legal-content h3 {font-weight:600}
+.overprint .video h2 {font-size:clamp(30px,2.8vw,52px)}
+.overprint .mail a {font-weight:600}
+@media(min-width:1960px) {
+  .overprint .hero-copy {max-width:860px;margin-left:6%}
+}
+@media(max-width:1180px) {
+  .overprint .hero h1 {filter:drop-shadow(2px 3px 0 #f83724)}
+  .overprint .hero-cta {gap:1.3vw}
+  .overprint .byline {font-size:1.42vw;max-width:none;letter-spacing:.07em}
+  .overprint .next .stamp span {font-size:18px}
+}
+@media(max-width:1000px) {
+  .overprint .bar {min-height:68px}
+  .overprint .hero-cta .action {font-size:13px;letter-spacing:.05em}
+  .overprint .hero-cta .button {gap:6px;padding-inline:8px}
+  .overprint .hero-cta .action svg {display:none}
+  .overprint .byline {font-size:clamp(12px,1.56vw,15px);letter-spacing:.035em}
+  .overprint .gig-row {grid-template-columns:26% minmax(0,1fr)}
+  .overprint .gig-row .stamp {display:flex;flex-direction:row}
+  .overprint .gig-row .stamp b {font-size:60px}
+  .overprint .gig-row .stamp span {font-size:28px;margin:0}
+  .overprint .stamp small {display:none}
+  .overprint .next .stamp span {font-size:17px}
+}
+@media(max-width:760px) {
+  .overprint .bar {min-height:60px}
+  .overprint .hero {display:flex;flex-direction:column;min-height:0}
+  .overprint .portrait {position:relative;width:100%;height:auto;inset:auto;clip-path:polygon(0 0,100% 0,100% 88%,0 100%)}
+  .overprint .portrait img {height:auto}
+  .overprint .portrait .zoom-icon {bottom:14%;right:4%}
+  .overprint .hero-copy {width:100%;margin:0;padding:0 4vw 32px;pointer-events:none}
+  .overprint .hero-copy :is(a,button) {pointer-events:auto}
+  .overprint .hero h1 {width:min(72vw,330px);margin:max(-14vw,-72px) auto 0;transform:rotate(-4deg);filter:drop-shadow(2px 2px 0 #e83219)}
+  .overprint .hero h1 img {filter:brightness(.07) drop-shadow(1px 0 0 #eee9db) drop-shadow(-1px 0 0 #eee9db)}
+  .overprint .byline {font-size:clamp(14px,3.8vw,19px);margin:7px auto 0;letter-spacing:.035em}
+  .overprint .hero-cta {margin:20px 0 0;gap:5vw}
+  .overprint .hero-cta .action,.overprint .hero-cta .button {font-size:clamp(13px,3.65vw,18px);letter-spacing:.045em}
+  .overprint .hero-cta .button {gap:6px}
+  .overprint .hero-cta .action svg {display:block}
+  .overprint .next .stamp b {font-size:49px}
+  .overprint .next .stamp span {font-size:15px}
+  .overprint .next .next-info h2 {font-size:clamp(22px,6.2vw,34px)}
+  .overprint .next .wrap {width:88%;padding-block:22px}
+  .overprint main .mast.custom {padding-block:34px}
+  .overprint main .mast.custom:before {display:none}
+  .overprint .mast h1 {font-size:clamp(48px,14vw,76px)}
+  .overprint .page-lede {max-width:none;margin-top:14px}
+  .overprint .mast .jump {bottom:-8px;left:auto;right:0}
+  .overprint .gig-row {grid-template-columns:26% minmax(0,1fr);padding-block:30px}
+  .overprint .gig-row .stamp b {font-size:38px}
+  .overprint .gig-row .stamp span {font-size:20px}
+  .overprint .gig-body h3 {font-size:clamp(21px,5.75vw,28px)}
+  .overprint .show h1 {font-size:clamp(36px,9vw,54px)}
+  .overprint .section-title h2,.overprint .notes h2 {font-size:clamp(30px,8vw,44px)}
+  .overprint .record {padding-top:48px}
+  .overprint .track h1 {font-size:clamp(48px,12vw,76px)}
+  .overprint .band h2,.overprint .follow h2 {font-size:clamp(37px,9vw,55px)}
+  .overprint .contact-card h2,.overprint .resources h2,.overprint .reach h2 {font-size:29px}
+}
+@media(max-width:365px) {
+  .overprint .hero-cta {gap:11px}
+  .overprint .hero-cta .button {padding-inline:7px}
+  .overprint .hero-cta .action {gap:2px}
+  .overprint .profile h2 {font-size:21px}
+}

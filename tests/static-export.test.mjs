@@ -292,8 +292,21 @@ test("exports live video cards linking to YouTube in a new tab", async () => {
   }
 });
 
+test("keeps page titles separate from photos, profile links and show navigation", async () => {
+  for (const route of ["gigs", "videos", "instagram", "downloads", "contact", "imprint"]) {
+    const page = await html(route);
+    const mast = page.match(/<header class="mast">[\s\S]*?<\/header>/)?.[0];
+    assert.ok(mast?.includes("<h1>"), route);
+    assert.doesNotMatch(mast, /<img|<a |<button/, route);
+  }
+});
+
 test("renders captioned Instagram teasers without a load button, with matching fallback links", async () => {
   const page = await html("instagram");
+  assert.match(page, /class="profile" href="https:\/\/www\.instagram\.com\/dystektofficial\/"[^>]*>[\s\S]*?@dystektofficial/);
+  assert.match(page, /role="group" aria-label="Instagram post type"/);
+  assert.match(page, /aria-pressed="true">All/);
+  assert.match(page, /aria-pressed="false">Reels/);
   const entries = [...page.matchAll(/<article class="instagram-post">([\s\S]*?)<\/article>/g)];
   assert.ok(entries.length >= 19);
   const shortcodes = new Set();
@@ -318,11 +331,38 @@ test("exports a single responsive home portrait and the original media controls"
   assert.ok(hero.includes("dystekt-band-640.webp 640w"));
   assert.ok(hero.includes("dystekt-band-3840.webp 3840w"));
   assert.ok(hero.includes('aria-haspopup="dialog"'));
+  assert.match(hero, /<button [^>]+aria-label="Play Sneak Peek"/);
+  assert.match(hero, /<input [^>]+aria-label="Seek through Sneak Peek"/);
+  assert.match(hero, /href="\/music">Sneak Peek<\/a>/);
+  assert.match(hero, /href="\/gigs">Upcoming shows/);
   const music = await html("music");
   assert.match(music, /<audio [^>]*controls/);
   assert.match(music, /<source [^>]*dystekt-sneak-peek\.flac/);
   assert.match(music, /<a [^>]*href="\/media\/dystekt-sneak-peek\.flac"[^>]*download/);
   await access(new URL("media/dystekt-sneak-peek-waveform.svg", output));
+});
+
+test("keeps the original downloads and links recordings to their shows", async () => {
+  const [resources, contact, videos, gigs] = await Promise.all([
+    html("downloads"),
+    html("contact"),
+    readFile(new URL("../data/videos.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../data/gigs.json", import.meta.url), "utf8").then(JSON.parse),
+  ]);
+  assert.match(resources, /src="\/media\/stage-plot.png"/);
+  await access(new URL("media/stage-plot.png", output));
+  for (const page of [resources, contact]) {
+    assert.match(page, /href="\/media\/Dystekt_Presskit.zip" download/);
+    assert.match(page, /href="\/media\/Dystekt_Tech_Rider.pdf" download/);
+  }
+  for (const gig of gigs.events) {
+    const date = gig.startDate.slice(0, 10);
+    const video = videos.find(entry => entry.date === date);
+    if (video) {
+      const show = await html("gigs/" + date);
+      assert.ok(show.includes(`href="${video.url}"`));
+    }
+  }
 });
 
 test("provides flat prefetch paths for navigation from the static export", async () => {
@@ -340,6 +380,12 @@ test("past gig cards omit ticket sales and all cards omit view-flyer links", asy
   const upcomingSection = gigs.match(/<section[^>]*aria-labelledby="upcoming-gigs-title"[\s\S]*?<\/section>/)?.[0];
   if (upcomingSection) {
     assert.match(upcomingSection, /Presale tickets|Presale link coming soon|Door tickets · no presale listed/);
+  }
+  for (const [section, other, target] of [[upcomingSection, pastSection, "past"], [pastSection, upcomingSection, "upcoming"]]) {
+    if (!section) continue;
+    const count = section.match(/<article class="gig-row">/g)?.length;
+    assert.ok(section.includes(`(${count})</span>`));
+    assert.equal(section.includes(`href="#${target}"`), Boolean(other));
   }
 });
 

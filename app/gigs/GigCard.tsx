@@ -7,6 +7,7 @@ import {
 } from "../lib/gigs";
 import { BandLinks } from "./BandLinks";
 import { GigDate } from "./GigDate";
+import { videos } from "../lib/videos";
 
 type GigCardProps = {
   gig: Gig;
@@ -19,28 +20,33 @@ export function GigCard({ gig, archived, eager, detail = false }: GigCardProps) 
   const venue = getVenue(gig);
   const iso = getGigIso(gig);
   const href = `/gigs/${iso}`;
+  const date = getGigDateParts(gig);
+  const recording = detail && videos.find(video => video.date === iso);
+  const flyer = (
+    <ZoomImage variant="flyer" src={gig.flyer} alt={`flyer for ${gig.title}`}>
+      <img
+        src={gig.image}
+        srcSet={getResponsiveImageSrcSet(gig.image)}
+        sizes={detail
+          ? "(max-width: 760px) min(74vw, 320px), min(33vw, 450px)"
+          : "(max-width: 760px) 27vw, (max-width: 1180px) 26vw, min(18vw, 275px)"}
+        width={gig.imageWidth}
+        height={gig.imageHeight}
+        loading={eager ? "eager" : "lazy"}
+        alt={`${gig.title} event flyer`}
+      />
+    </ZoomImage>
+  );
 
   return (
     <article className={detail ? "show" : "gig-row"}>
-      {!detail && <GigDate gig={gig} />}
-      <ZoomImage variant="flyer" src={gig.flyer} alt={`flyer for ${gig.title}`}>
-        <img
-          src={gig.image}
-          srcSet={getResponsiveImageSrcSet(gig.image)}
-          sizes={detail
-            ? "(max-width: 760px) min(72vw, 330px), (max-width: 1360px) 32vw, 434px"
-            : "(max-width: 1000px) 24vw, (max-width: 1360px) 19vw, 248px"}
-          width={gig.imageWidth}
-          height={gig.imageHeight}
-          loading={eager ? "eager" : "lazy"}
-          alt={`${gig.title} event flyer`}
-        />
-      </ZoomImage>
+      {!detail && <GigDate gig={gig} weekday={!archived} />}
+      {!detail && flyer}
       <div className="gig-body">
         {detail ? (
           <>
             <h1>{gig.title}</h1>
-            <time className="event-date" dateTime={iso}>{getGigDateParts(gig).label}</time>
+            <time className="event-date" dateTime={iso}>{date.weekday}, {date.label}</time>
             <p className="venue"><Icon name="map-pin" />Dystekt live at {venue.name} in {venue.city}.</p>
           </>
         ) : (
@@ -60,6 +66,11 @@ export function GigCard({ gig, archived, eager, detail = false }: GigCardProps) 
           {detail && gig.organizer && <div><dt>Organizer</dt><dd>{gig.organizer}</dd></div>}
         </dl>
         <div className="gig-actions">
+          {recording && (
+            <a className="action" href={recording.url} target="_blank" rel="noopener noreferrer">
+              <Icon name="play" /> Watch on YouTube <Icon name="arrow-up-right" />
+            </a>
+          )}
           {!archived && (gig.ticket ? (
             <a className="button" href={gig.ticket} target="_blank" rel="noreferrer">
               <Icon name="ticket" />Presale tickets
@@ -76,6 +87,7 @@ export function GigCard({ gig, archived, eager, detail = false }: GigCardProps) 
           {detail && archived && <span className="archive">Past show</span>}
         </div>
       </div>
+      {detail && flyer}
     </article>
   );
 }

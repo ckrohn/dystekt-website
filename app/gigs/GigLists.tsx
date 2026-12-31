@@ -14,17 +14,18 @@ export function GigLists({ buildDay }: { buildDay: string }) {
 
   return (
     <>
-      <PageHeader title={gigs.title} intro={gigs.eyebrow.split(" / ").pop()}>
-        {past.length > 0 && upcoming.length > 0 && (
-          <a className="action jump" href="#past">Past shows <Icon name="arrow-down" /></a>
-        )}
-      </PageHeader>
+      <PageHeader title={gigs.title} intro={gigs.eyebrow.split(" / ").pop()} />
       {[
-        { id: "upcoming", title: gigs.intro, events: upcoming },
-        { id: "past", title: "Past shows", events: past },
-      ].map(({ id, title, events }) => events.length > 0 && (
+        { id: "upcoming", title: gigs.intro, events: upcoming, target: "past", link: "Past shows" },
+        { id: "past", title: "Past shows", events: past, target: "upcoming", link: "Upcoming shows" },
+      ].map(({ id, title, events, target, link }) => events.length > 0 && (
         <section key={id} id={id} className="shows wrap" aria-labelledby={`${id}-gigs-title`}>
-          <div className="section-title"><h2 id={`${id}-gigs-title`}>{title}</h2></div>
+          <div className="section-title">
+            <h2 id={`${id}-gigs-title`}>{title} <span>{`(${events.length})`}</span></h2>
+            {upcoming.length > 0 && past.length > 0 && (
+              <a className="action jump" href={`#${target}`}>{link} <Icon name="arrow-down" /></a>
+            )}
+          </div>
           {events.map((gig, index) => (
             <GigCard key={gig.startDate} gig={gig} eager={index === 0} archived={id === "past"} />
           ))}

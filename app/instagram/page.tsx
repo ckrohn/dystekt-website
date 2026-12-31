@@ -43,29 +43,7 @@ export default function InstagramPage() {
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Posts", href: "/instagram" }]} showNavigation={false} />
         <PageHeader title="Posts" intro="Posts, reels and moments from the band." />
         <section className="feed wrap" aria-labelledby="instagram-feed-title">
-          <div className="profile">
-            <img src="/favicon.png" alt="" width={192} height={192} />
-            <h2 id="instagram-feed-title">
-              <a href={instagramUrl} target="_blank" rel="noreferrer">@dystektofficial</a>
-            </h2>
-          </div>
-          <InstagramGrid>
-            {posts.map((post, index) => (
-              <article className="instagram-post" key={post}>
-                <iframe
-                  className="instagram-embed"
-                  src={post}
-                  title={`Dystekt Instagram post ${index + 1}`}
-                  loading={index === 0 ? "eager" : "lazy"}
-                  allow="encrypted-media"
-                />
-                <a className="action" href={post.replace("embed/captioned/", "")}
-                  target="_blank" rel="noreferrer" aria-label={`Open Instagram post ${index + 1} in a new tab`}>
-                  View {post.includes("/reel/") ? "reel" : "post"} on Instagram <Icon name="arrow-up-right" />
-                </a>
-              </article>
-            ))}
-          </InstagramGrid>
+          <InstagramGrid posts={posts} profileUrl={instagramUrl} />
           <p>
             <a className="action" href={instagramUrl} target="_blank" rel="noreferrer">
               View all posts on Instagram <Icon name="arrow-up-right" />

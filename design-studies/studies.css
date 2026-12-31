@@ -1,0 +1,84 @@
+@import "ember.css";
+@import "overprint.css";
+@import "blue.css";
+@font-face {font-family:Anton;src:url(anton.woff2);font-weight:400;font-display:swap}
+@font-face {font-family:Garamond;src:url(../proposal-v2/assets/eb-garamond-latin-wght-normal.woff2);font-weight:400 800;font-display:swap}
+body {background:var(--bg)}
+body:has(.site-shell) {min-height:100svh}
+.site-shell {position:relative}
+.hero .portrait {overflow:hidden}
+.bar nav a {white-space:nowrap}
+:is(.ember,.overprint).front .bar .brand {display:none}
+.home .band .byline {color:var(--subtle);margin:1.6em 0 0;font:500 17px/1.35 Source,Arial,sans-serif}
+.transport {display:flex;align-items:center;gap:22px;min-width:0}
+.transport .wave {flex:1;min-width:40px}
+.transport .clock {font:500 16px/1.2 Source,sans-serif;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.transport .play {flex:none}
+.transport .record-link {font:600 25px/1.2 var(--serif)}
+.track .record-link {display:none}
+.track .transport .wave {height:52px}
+.track .audio-player {min-height:0}
+.wave input::-webkit-slider-thumb {height:100%}
+.wave input::-moz-range-thumb {height:100%}
+.docked footer {padding-bottom:90px}
+.dock:not([hidden]) {display:flex;gap:34px;align-items:center;justify-content:center;position:fixed;inset:auto 0 0;z-index:4;padding:13px 5vw;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -16px 40px #0003}
+.dock .transport {width:min(740px,80vw)}
+.dock .play {width:46px;height:46px}
+.dock .play svg {width:19px;height:19px}
+.dock .stop {display:grid;place-items:center;min-width:36px;height:44px}
+.dock .wave {height:34px}
+.dock .record-link {font-size:20px;white-space:nowrap}
+.tickets {display:inline-flex;align-items:center;gap:14px;justify-content:center;padding:12px 24px;font:600 17px/1.15 var(--narrow);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+:where(body:not(.current)) .next .wrap {grid-template-columns:auto auto minmax(0,1fr) auto auto;gap:clamp(16px,2.1vw,38px)}
+:where(body:not(.current)) .next .next-info {border-left:0;padding:0}
+:where(body:not(.current)) .next .next-info p {gap:4px 16px}
+:where(body:not(.current)) .next .next-info p span {margin:0}
+:where(body:not(.current)) .next .bill-art,.dates .bill-art {display:block;width:60px;box-shadow:0 6px 12px #0004}
+:where(body:not(.current)) .next .bill-art img,.dates .bill-art img {max-height:92px;object-fit:contain}
+:where(body:not(.current)) .next .next-label {min-width:0}
+.gig-body dd {min-width:0}
+:is(.overprint,.blue,.ember) .mast.custom:before,:is(.overprint,.blue,.ember) .mast.custom:after {content:none}
+:is(.overprint,.blue,.ember) .mast.custom {isolation:isolate}
+:is(.overprint,.blue,.ember) .play {background:var(--oxide);border-color:transparent}
+:is(.overprint,.blue,.ember) .play:hover {filter:brightness(1.16)}
+:is(.overprint,.blue,.ember) .button {box-shadow:none}
+:is(.overprint,.blue,.ember) .flyer-lightbox {max-width:96vw}
+@media (max-width:1000px) {
+  :is(.ember,.overprint).front .bar .social-list {margin:0}
+  :where(body:not(.current)) .next .wrap {grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:2.5vw;row-gap:0}
+  :where(body:not(.current)) .next .wrap .action {grid-area:1/4;align-self:start;margin-top:3px}
+  :where(body:not(.current)) .next .wrap .tickets {grid-area:1/4;align-self:end;margin-top:48px}
+}
+@media (max-width:760px) {
+  :is(.ember,.overprint).front .bar .social-list {display:flex;gap:14px}
+  :is(.ember,.overprint).front .bar .social-list a {min-width:26px;min-height:44px}
+  .transport {gap:14px}
+  .transport .play {height:50px;width:50px}
+  .transport .play svg {width:20px;height:20px}
+  :where(body:not(.current)) .next .wrap {grid-template-columns:66px minmax(0,1fr);gap:10px 18px;position:relative}
+  :where(body:not(.current)) .next .wrap .next-label {grid-area:1/1}
+  :where(body:not(.current)) .next .wrap .stamp {margin:0}
+  :where(body:not(.current)) .next .wrap .stamp b {font-size:42px}
+  :where(body:not(.current)) .next .wrap .stamp span {font-size:14px}
+  :where(body:not(.current)) .next .wrap .bill-art {display:none}
+  :where(body:not(.current)) .next .wrap .next-info {grid-area:1/2}
+  :where(body:not(.current)) .next .wrap .action {grid-area:2/1/3/3;margin:0;font-size:15px;align-self:center}
+  :where(body:not(.current)) .next .wrap .tickets {grid-area:2/1/3/3;font-size:15px;justify-self:end;margin:0;padding:12px 16px}
+  :where(body:not(.current)) .next .next-info p {font-size:15px}
+  .dock:not([hidden]) {padding:10px 4vw;gap:7px}
+  .dock .record-link {font-size:17px}
+  .dock .transport {gap:12px;flex:1;min-width:0}
+  .dock .clock {font-size:13px}
+  .dock .play {width:40px;height:40px}
+  .track .transport .wave {height:40px}
+}
+@media (max-width:365px) {
+  .dock .clock {display:none}
+  :where(body:not(.current)) .next .wrap .action,.next .wrap .tickets {font-size:14px;gap:6px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .bill-art img,.flyer img {transition:filter .25s,transform .28s}
+  .bill-art:hover img,.flyer:hover img {filter:brightness(1.16);transform:translateY(-3px)}
+  .play {transition:transform .23s}
+  .play:hover {transform:scale(1.06)}
+}

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { JsonLd } from "./components/JsonLd";
+import { PlaybackProvider } from "./music/AudioPlayer";
 import { bandStructuredData, websiteStructuredData } from "./lib/structured-data";
 import "./globals.css";
+import "./music/player.css";
+import "./home.css";
+import "./gigs/gigs.css";
+import "./pages.css";
 
 const description =
   "Dystekt is melodic death metal from Cologne, Germany. Listen to the latest sneak peek and find upcoming live dates.";
@@ -51,7 +56,7 @@ export default function RootLayout({
       <body>
         <JsonLd data={websiteStructuredData} />
         <JsonLd data={bandStructuredData} />
-        {children}
+        <PlaybackProvider>{children}</PlaybackProvider>
       </body>
     </html>
   );

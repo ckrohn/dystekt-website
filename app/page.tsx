@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BandPhoto } from "./components/BandPhoto";
 import { Icon } from "./components/Icon";
-import { ZoomImage } from "./components/ZoomImage";
+import { CompactPlayer } from "./music/AudioPlayer";
 import { getToday } from "./lib/gigs";
 import { NextGig } from "./components/NextGig";
 import { SiteFooter } from "./components/SiteFooter";
@@ -22,18 +22,13 @@ export default function Home() {
 
       <main className="home">
         <section className="hero" aria-labelledby="hero-title">
-          <ZoomImage variant="portrait" src="/media/dystekt-band.jpg" alt="Dystekt band photograph">
-            <BandPhoto sizes="(max-width: 760px) 100vw, 73vw" />
-          </ZoomImage>
+          <BandPhoto hero sizes="(max-width: 760px) 108vw, min(100vw, 2290px)" />
           <div className="hero-copy">
             <h1 id="hero-title">
               <img className="logo" src="/media/dystekt-logo.svg" alt="Dystekt" width="2048" height="1365" />
             </h1>
-            <p className="byline">Melodic death metal from Cologne, Germany</p>
-            <div className="hero-cta">
-              <Link className="button" href="/music"><Icon name="play" /> Hear the sneak peek</Link>
-              <Link className="button outline" href="/gigs"><Icon name="calendar" /> Upcoming shows</Link>
-            </div>
+            <Link className="live-link" href="/gigs">Upcoming shows <Icon name="arrow-down" /></Link>
+            <CompactPlayer />
           </div>
         </section>
 
@@ -58,6 +53,7 @@ export default function Home() {
               </p>
               <p>Dystekt is currently working on its first EP.</p>
             </div>
+            <p className="byline">Melodic death metal from Cologne, Germany</p>
           </section>
           <section aria-labelledby="members-title">
             <h2 id="members-title">Line-up</h2>

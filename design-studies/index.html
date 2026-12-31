@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Dystekt · Website studies</title>
+  <link rel="icon" href="../public/favicon.png">
+  <style>
+    @font-face {font-family:Source;src:url(../public/fonts/source-sans-3-latin-wght-normal.woff2);font-weight:200 900}
+    * {box-sizing:border-box}
+    html {color-scheme:dark;background:#16171a}
+    body {height:100vh;height:100dvh;display:flex;flex-direction:column;margin:0;font:500 15px/1.35 Source,Arial,sans-serif;color:#d9dadd}
+    header {display:flex;align-items:center;gap:12px;padding:10px clamp(14px,2.4vw,48px);background:#222326;border-bottom:1px solid #494b50}
+    button,select,a {font:inherit;text-decoration:none;color:inherit;cursor:pointer;background:transparent;border:0;padding:8px 13px;border-radius:4px;line-height:1.2}
+    button {white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px}
+    select {max-width:210px;min-width:0;background:#292a2d;border:1px solid #525458}
+    .looks,.mode {display:flex;background:#141517;padding:3px;border-radius:6px;gap:2px}
+    button:hover,a:hover {color:white;background:#37383a}
+    :focus-visible {outline:2px solid #f6f7fa;outline-offset:3px}
+    button[aria-pressed=true] {background:#f3f0e9;color:#131416;font-weight:650}
+    .looks [data-look]:before {content:"";width:9px;height:9px;border-radius:50%;background:var(--swatch);box-shadow:0 0 0 1px #1112}
+    [data-look="current"] {--swatch:#878787}
+    [data-look="ember"] {--swatch:#df793a}
+    [data-look="overprint"] {--swatch:#f23621}
+    [data-look="blue"] {--swatch:#82b5d5}
+    .mode button {padding:7px 10px}
+    svg {display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+    #notes,.external {padding:7px 9px}
+    .spacer {margin-left:auto}
+    #description {background:#292a2d;color:#e5e3de;padding:15px clamp(20px,4vw,76px);border-bottom:1px solid #515153}
+    main {display:grid;place-items:center;flex:1;min-height:0}
+    iframe {display:block;width:100%;height:100%;border:0;background:#090909}
+    .phone {padding-block:14px}
+    .phone iframe {width:min(390px,100%);height:min(844px,100%);outline:1px solid #585a5f;box-shadow:0 10px 24px #0007}
+    @media(max-width:940px) {
+      header {gap:8px;padding:8px 12px}
+      button,select {font-size:14px;padding:8px}
+      select {max-width:166px}
+      #notes,.external {padding:7px 4px}
+    }
+    @media(max-width:780px) {
+      header {display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px}
+      .looks {grid-column:1/-1}
+      .looks button {flex:1;padding:8px 3px;gap:5px}
+      .spacer {display:none}
+      select {width:100%;max-width:none}
+      #notes,.external {padding:7px}
+      .mode {grid-column:auto}
+      .phone {padding:0}
+      #description {font-size:14px}
+    }
+    @media(max-width:445px) {
+      .looks button {font-size:13px}
+      .looks [data-look]:before {display:none}
+      .mode {display:none}
+      header {grid-template-columns:auto minmax(0,1fr) auto}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="looks" role="group" aria-label="Website style">
+      <button data-look="current">Current</button>
+      <button data-look="ember">Ember</button>
+      <button data-look="overprint">Overprint</button>
+      <button data-look="blue">Blue Hour</button>
+    </div>
+    <button id="notes" aria-controls="description" aria-expanded="false" aria-label="Show design notes" title="Design notes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg>
+    </button>
+    <span class="spacer"></span>
+    <select aria-label="Website page"></select>
+    <div class="mode" role="group" aria-label="Preview width">
+      <button data-size="full" aria-pressed="true" aria-label="Full width" title="Full width"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1"/><path d="M12 17v4M8 21h8"/></svg></button>
+      <button data-size="phone" aria-pressed="false" aria-label="Phone" title="Phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18.5h2"/></svg></button>
+    </div>
+    <a class="external" target="_blank" rel="noopener" title="Open prototype by itself" aria-label="Open prototype in a new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15M9 5H4v15h15v-5"/></svg></a>
+  </header>
+  <aside id="description" hidden></aside>
+  <main><iframe title="Dystekt website preview"></iframe></main>
+  <script src="pages.js"></script>
+  <script>
+    const descriptions = {
+      current:"The current site pairs the portrait with the white logo on a black background. This reference uses the same content snapshot as the three proposals.",
+      ember:"Ember fills the opening screen with the band portrait. Start Sneak Peek over the photo or go straight to the next gig. The restrained copper light leaves the flyers in their original colours.",
+      overprint:"Overprint takes its cues from two-colour gig posters. A red print of the photo meets an angled wordmark on warm paper. Large black titles and red dates make the gigs easy to scan.",
+      blue:"Blue Hour turns the photo into a record sleeve for the digital preview. Play Sneak Peek, then browse the dates while it continues. The sleeve is a design study. No physical release is implied."
+    };
+    const labels = {"/":"Home & band","/gigs":"Gigs","/music":"Music","/videos":"Videos","/instagram":"Posts","/downloads":"Downloads","/contact":"Contact","/imprint":"Imprint","/404":"404"};
+    const select = document.querySelector("select");
+    const frame = document.querySelector("iframe");
+    const notes = document.querySelector("#notes");
+    const description = document.querySelector("#description");
+    Object.entries(labels).forEach(([key,label])=>select.add(new Option(label,key)));
+    const dates = document.createElement("optgroup");
+    dates.label = "Individual shows";
+    window.study.shows.forEach(show=>dates.append(new Option(show.title, "/gigs/"+show.date)));
+    select.append(dates);
+    let look = "ember", route = "/";
+    function url() {return "site.html?look="+look+"#"+route}
+    function update() {
+      select.value = route;
+      document.querySelectorAll("[data-look]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.look===look));
+      description.textContent = descriptions[look];
+      document.querySelector(".external").href = url();
+    }
+    function load() {update();frame.src = url()}
+    document.querySelectorAll("[data-look]").forEach(b=>b.onclick=()=>{
+      if (look!==b.dataset.look) {look=b.dataset.look;load()}
+    });
+    document.querySelectorAll("[data-size]").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll("[data-size]").forEach(i=>i.setAttribute("aria-pressed",i===b));
+      document.querySelector("main").classList.toggle("phone",b.dataset.size==="phone");
+    });
+    select.onchange=()=>{route=select.value;load()};
+    notes.onclick=()=>{
+      description.hidden=!description.hidden;
+      notes.setAttribute("aria-expanded",!description.hidden);
+      notes.setAttribute("aria-label",description.hidden?"Show design notes":"Hide design notes");
+    };
+    window.addEventListener("message",e=>{
+      if (e.source!==frame.contentWindow || !Object.hasOwn(window.study.pages,e.data?.page))return;
+      route=e.data.page;
+      update();
+    });
+    load();
+  </script>
+</body>
+</html>

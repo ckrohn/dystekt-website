@@ -1,8 +1,13 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Icon } from "../components/Icon";
+import { SocialIcon } from "../components/SocialLinks";
 
-export function InstagramGrid({ children }: { children: ReactNode }) {
+export function InstagramGrid({ posts, profileUrl }: { posts: string[]; profileUrl: string }) {
+  const [filter, setFilter] = useState("All");
+  const reels = posts.filter(post => post.includes("/reel/")).length;
+  const counts = { All: posts.length, Posts: posts.length - reels, Reels: reels };
   const grid = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -31,5 +36,40 @@ export function InstagramGrid({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("message", resizePost);
   }, []);
 
-  return <div ref={grid} className="instagram-post-grid">{children}</div>;
+  return (
+    <>
+      <div className="feed-toolbar">
+        <div className="filters" role="group" aria-label="Instagram post type">
+          {Object.entries(counts).map(([label, count]) => (
+            <button type="button" key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>
+              {label} <span>{count}</span>
+            </button>
+          ))}
+        </div>
+        <h2 id="instagram-feed-title">
+          <a className="profile" href={profileUrl} target="_blank" rel="noreferrer">
+            <SocialIcon name="instagram" /> @dystektofficial <Icon name="arrow-up-right" />
+          </a>
+        </h2>
+      </div>
+      <div ref={grid} className="instagram-post-grid">
+        {posts.map((post, index) => (
+          <article className="instagram-post" key={post}
+            hidden={filter !== "All" && filter !== (post.includes("/reel/") ? "Reels" : "Posts")}>
+            <iframe
+              className="instagram-embed"
+              src={post}
+              title={`Dystekt Instagram post ${index + 1}`}
+              loading={index === 0 ? "eager" : "lazy"}
+              allow="encrypted-media"
+            />
+            <a className="action" href={post.replace("embed/captioned/", "")}
+              target="_blank" rel="noreferrer" aria-label={`Open Instagram post ${index + 1} in a new tab`}>
+              View {post.includes("/reel/") ? "reel" : "post"} on Instagram <Icon name="arrow-up-right" />
+            </a>
+          </article>
+        ))}
+      </div>
+    </>
+  );
 }

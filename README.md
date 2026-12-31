@@ -7,6 +7,8 @@ Official website for Dystekt, a melodic death metal band from Cologne, Germany.
 - `/` — band introduction and social links
 - `/gigs` — upcoming dates, details, and flyers
 - `/music` — the current sneak peek player and lossless download
+- `/videos` — live recordings and links back to gig details
+- `/instagram` — captioned Instagram posts and reels, with filters and direct links
 - `/downloads` — press kit, tech rider, and future downloadable resources
 - `/contact` — booking, press contact, and production resources
 - `/imprint` — contact, legal notice, and privacy information
@@ -26,6 +28,12 @@ Music and audio-player entries live in
 `data/music.json`; downloadable resources live in `data/downloads.json`. Add
 the referenced source files under `public/media/`. `npm run build` regenerates responsive
 WebP variants for the band photo and every event flyer before exporting the site.
+
+The first entry in `data/music.json` supplies the homepage player and keeps playing
+while visitors browse. The press kit and technical rider use the IDs `press-kit`
+and `tech-rider` to pair the files with their contact options. If the stage layout
+changes, update `public/media/stage-plot.png` from the rider's stage diagram.
+Add captioned embed URLs to `app/instagram/page.tsx` to update the Posts page.
 
 ## Local development
 

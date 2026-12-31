@@ -1,0 +1,389 @@
+/* Silver • an untinted portrait and copper accents on the type and controls. */
+.silver {
+  --bg:#0e0e0e;--coal:#181818;--paper:#f6f2e9;--text:#d2cec7;--subtle:#b3ada4;
+  --line:#393734;--fire:#ed9d69;--oxide:#d87946;--rule:#504039;
+  --wide:min(90%,1440px);
+}
+.silver .site-header,.silver.front .site-header {background:#0b0b0b;border-color:#393836}
+.silver.front:not(.framed) .site-header {background:transparent}
+.silver .bar {width:var(--wide);min-height:80px}
+.silver.front .bar {max-width:1800px;width:90%;border-color:#ffffff38}
+.silver .bar nav a {color:#f4f3f1;text-shadow:0 2px 6px #000}
+.silver .bar nav a:hover,.silver .bar nav a[aria-current] {color:var(--fire)}
+.silver .logo,.silver .hero h1 img {filter:none}
+.silver .wrap {width:var(--wide)}
+.silver :is(.next,.follow) {background:#171615;border-color:#393633}
+.silver .next .stamp b,.silver .next .next-info svg {color:var(--fire)}
+.silver .tickets,.silver .button,.silver .button.outline {color:#ffd4b5;background:transparent;border:1px solid #c68457;min-height:46px}
+.silver .tickets:hover,.silver .button:hover,.silver .button.outline:hover {color:#0a0a0a;background:var(--fire);border-color:var(--fire)}
+.silver .band {width:min(90%,1240px)}
+.silver .band h2,.silver .section-title h2,.silver .notes h2 {color:var(--paper)}
+.silver .band h2,.silver .follow h2 {font-size:clamp(31px,3vw,49px)}
+.silver .follow .wrap {display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;padding-block:44px}
+.silver .follow h2 {margin:0}
+.silver .home+footer {border:0}
+.silver .wave:before {background:linear-gradient(to right,var(--fire) var(--pos,0%),#dbd8d1 var(--pos,0%))}
+.silver .play,.silver .hero .play {background:var(--oxide);color:#110e0c;border:1px solid var(--fire);box-shadow:none}
+.silver .hero .clock {color:#e4e0d9}
+.silver .hero,.silver .portrait {background:#080808}
+.silver .hero:after {background:linear-gradient(#050505dc,transparent 23%)}
+.silver .hero .portrait:before {content:none}
+.silver .hero .portrait img {filter:grayscale(1) contrast(1.09)}
+.silver .hero .portrait:after {
+  background:linear-gradient(0deg,#080808 0%,#080808ed 11%,#08080894 28%,transparent 48%),
+             radial-gradient(ellipse at 50% 32%,transparent 35%,#07070751 67%,#080808c7 98%)}
+.silver .portrait .zoom-icon {color:#eee;background:#1119}
+.silver .portrait:hover .zoom-icon {background:#121212;color:var(--fire)}
+.silver .hero .transport {bottom:5.2%}
+.silver .live-link {bottom:calc(5.2% + 13px)}
+.silver .hero h1 {top:48.6%;filter:drop-shadow(0 3px 8px #000)}
+.silver .hero .live-link:hover {color:var(--fire)}
+
+/* An optional framed print with an unbroken photograph and an overlapping wordmark. */
+.silver.framed.front .site-header {position:relative;background:#080808}
+.silver.framed.front .bar {border:0}
+.silver.framed .hero {height:min(50vw,980px)}
+.silver.framed .hero:after {content:none}
+.silver.framed .hero .portrait {display:block;inset:0 5% auto;margin-inline:auto;width:min(90%,1800px);height:70%;border:1px solid #bfb9ab75}
+.silver.framed .hero .portrait img {inset:0;transform:none;width:100%;height:100%;object-fit:cover;object-position:50% 41%;mask:none}
+.silver.framed .hero .portrait:after {background:linear-gradient(0deg,#0009,transparent 40%);inset:8px;border:1px solid #ffffff47}
+.silver.framed .hero .zoom-icon {bottom:20px;right:20px}
+.silver.framed .hero h1 {width:min(30%,560px);top:48%}
+.silver.framed .hero .live-link {left:max(5%,50% - 900px)}
+
+/* Shared interior pages. A crop of Dystekt's vector mark sits in the black paper. */
+.silver .mast.custom {position:relative;padding:0;background:#101010;border:0;text-align:left}
+.silver .mast.custom .wrap {padding-block:clamp(40px,4.7vw,80px) clamp(30px,3.8vw,60px);display:flex;align-items:baseline;gap:clamp(18px,2.4vw,48px);border-bottom:1px solid var(--line)}
+.silver main .mast.custom:before {content:"";inset:0;background:linear-gradient(90deg,#0e0e0e 22%,#0f0f0fd1 65%,#0e0e0eab),url(../public/media/dystekt-logo.svg) right 49% / min(55vw,980px) auto no-repeat;filter:none;opacity:.22}
+.silver main .mast.custom:after {content:none}
+.silver .mast.custom h1 {font-size:clamp(52px,5.6vw,92px);line-height:1;letter-spacing:-.03em}
+.silver .mast.custom .page-lede {margin:0;color:#d0cbc4;font-size:clamp(18px,1.42vw,23px);line-height:1.35;max-width:38ch;text-wrap:pretty}
+.silver .mast .jump {position:relative;margin-left:auto;align-self:center}
+.silver .gig-body h3,.silver .video h2,.silver .resources h2,.silver .contact-card h2 {font-size:clamp(24px,2vw,34px);line-height:1.16;letter-spacing:-.015em}
+.silver .action,.silver .button {letter-spacing:.085em}
+.silver .legal-content a,.silver .artist {text-decoration-color:#865938}
+.silver .legal-content a:hover,.silver .artist:hover {text-decoration-color:var(--fire)}
+.silver .music:before,.silver .event:before,.silver .lost:before {background:none}
+.silver .flyer .zoom-icon,.silver .preview .zoom-icon {background:#0b0b0bef;inset:auto 10px 10px auto;color:var(--paper);border-color:#aaa8;width:34px;height:34px}
+.silver .flyer:hover .zoom-icon,.silver .preview:hover .zoom-icon {color:var(--fire)}
+@media(max-width:1180px) {
+  .silver .bar {min-height:70px}
+  .silver .bar nav {gap:2.1vw}
+  .silver .bar nav a {font-size:16px;letter-spacing:.11em}
+  .silver .bar .social-list {gap:18px}
+  .silver .live-link {bottom:calc(5.2% + 10px)}
+  .silver.framed .hero {height:55vw}
+  .silver.framed .hero h1 {top:48%;width:32%}
+}
+@media(min-width:761px) and (max-width:1000px) {
+  .silver .hero h1 {top:47.6%}
+  .silver.framed .hero {height:59vw}
+  .silver.framed .hero h1 {width:34%}
+}
+@media(max-width:760px) {
+  .silver .bar {min-height:60px}
+  .silver.front:not(.framed) .site-header {background:#090909}
+  .silver .hero .portrait:after {background:linear-gradient(0deg,#080808 0%,#080808aa 16%,transparent 49%)}
+  .silver .hero h1 {top:auto}
+  .silver .hero .transport {bottom:auto}
+  .silver .bar .social-list {gap:13px}
+  .silver.framed .hero {height:auto}
+  .silver.framed .hero .portrait {inset:auto;height:auto;aspect-ratio:1.55}
+  .silver.framed .hero .portrait:after {inset:5px}
+  .silver.framed .hero h1 {top:auto;width:min(73vw,370px);margin-top:max(-23vw,-112px)}
+  .silver.framed .hero .zoom-icon {right:10px;bottom:10px;width:31px;height:31px}
+  .silver .mast.custom .wrap {display:block;padding-block:30px 24px}
+  .silver .mast.custom h1 {font-size:clamp(34px,10.15vw,56px)}
+  .silver .mast.custom .page-lede {font-size:17px;margin-top:12px}
+  .silver main .mast.custom:before {background-size:cover,95vw auto;background-position:0,26vw 50%}
+  .silver .mast .jump {position:absolute;bottom:25px;right:0;font-size:14px;gap:6px}
+  .silver .next .wrap {padding-block:22px}
+  .silver .band {padding-block:44px}
+  .silver .band .byline {font-size:16px}
+}
+@media(max-width:420px) {
+  .silver .bar .social-list {gap:7px}
+}
+
+/* Tour dates. Compare the next two bills side by side, then browse the archive. */
+.silver .gigs .mast.custom .wrap {padding-bottom:20px;border:0}
+.silver .gigs .page-lede {font:500 clamp(20px,1.9vw,30px) var(--serif);color:var(--subtle)}
+.silver .shows {margin-block:18px 78px}
+.silver .section-title {margin-bottom:0}
+.silver .section-title h2 {font:500 clamp(22px,1.9vw,32px) var(--serif);text-transform:uppercase;letter-spacing:0}
+.silver .section-title:after {content:"";height:1px;flex:1;background:var(--line)}
+.silver .gig-row .stamp:before {display:none}
+.silver .gig-row {border:0}
+.silver .gig-row .stamp {padding:0;gap:14px}
+.silver .gig-row .stamp b {color:var(--fire);font-size:clamp(52px,4.8vw,82px);font-weight:500;line-height:1}
+.silver .gig-row .stamp span {font-size:17px}
+.silver .gig-row .stamp em {font:400 clamp(16px,1.3vw,18px) Source,Arial,sans-serif;letter-spacing:0;text-transform:none;color:var(--subtle);padding-left:13px;border-left:1px solid var(--line)}
+.silver .gig-body dl {border-color:var(--line)}
+.silver .gig-row dl {margin:19px 0 0;padding:14px 0 0;border-bottom:0}
+.silver .gig-row dl div {grid-template-columns:112px minmax(0,1fr);padding-block:3px}
+.silver .gig-actions {align-self:end}
+.silver #upcoming .gig-row .flyer {width:100%;margin:0}
+.silver .gig-row .gig-actions {margin-top:22px}
+.silver #past .gig-row+.gig-row {border-top:1px solid var(--line)}
+.silver #past .stamp b {color:#bcb6af;font-size:clamp(46px,4vw,70px)}
+.silver #past .gig-actions {margin-top:12px}
+.silver #past .gig-row {padding:34px 0}
+.silver #past .gig-body h3 {font-size:clamp(23px,1.9vw,32px)}
+.silver .gig-body .venue {color:var(--text);font-size:19px}
+@media(min-width:1001px) {
+  .silver #past .gig-row {grid-template-columns:14% 16% minmax(0,1fr);gap:5%}
+  .silver #past .flyer {width:min(100%,180px)}
+}
+@media(min-width:1181px) {
+  .silver #upcoming {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5%;margin-bottom:72px}
+  .silver #upcoming .section-title {grid-column:1/-1}
+  .silver #upcoming .gig-row {grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:18px 5%;position:relative;padding:30px 0 0}
+  .silver #upcoming .gig-row:nth-of-type(even):before {position:absolute;content:"";inset:38px auto 0 -5.3%;width:1px;background:var(--line)}
+  .silver #upcoming .gig-row .stamp {grid-area:1/1;gap:10px}
+  .silver #upcoming .gig-row .venue {grid-area:1/2;align-self:center;justify-self:start;margin:0;gap:5px;font-size:clamp(16px,1.22vw,20px)}
+  .silver #upcoming .gig-row .flyer {grid-area:2/1/4/2}
+  .silver #upcoming .gig-row .gig-body {display:contents}
+  .silver #upcoming .gig-row h3 {grid-area:2/2;align-self:start;font-size:clamp(25px,2.1vw,36px);min-height:2.4em}
+  .silver #upcoming .gig-row dl {grid-area:3/2;margin-top:0;width:100%}
+  .silver #upcoming .gig-row dl div {display:block;padding:0 0 12px}
+  .silver #upcoming .gig-row dt {font-size:14px;letter-spacing:.1em;color:var(--subtle)}
+  .silver #upcoming .gig-row dd {font-size:17px;line-height:1.28}
+  .silver #upcoming .gig-actions {grid-area:4/2;margin:0;gap:8px 16px}
+  .silver #upcoming .gig-actions :is(.button,.action) {font-size:15px;letter-spacing:.055em;gap:7px;padding-inline:0}
+  .silver #upcoming .gig-actions .button {padding-inline:13px}
+}
+@media(min-width:1181px) and (max-width:1340px) {
+  .silver #upcoming .gig-actions :is(.button,.action) {font-size:14px;gap:5px}
+  .silver #upcoming .gig-actions .button {padding-inline:10px}
+}
+@media(min-width:761px) and (max-width:1180px) {
+  .silver #upcoming .gig-row {padding-block:36px;grid-template-columns:28% minmax(0,1fr);grid-template-rows:auto 1fr;gap:18px 6%}
+  .silver #upcoming .gig-row .gig-body {grid-area:1/2/3/3}
+  .silver #upcoming .gig-row .flyer {grid-area:2/1;max-width:240px}
+  .silver #upcoming .gig-row+.gig-row {border-top:1px solid var(--line)}
+  .silver #upcoming .stamp {flex-direction:row;align-items:center}
+  .silver #upcoming .stamp br {display:block}
+  .silver #upcoming .stamp em {display:none}
+}
+/* Event pages keep the organiser's artwork in its original colours. */
+.silver .event .wrap {width:min(90%,1250px)}
+.silver .event .breadcrumb ol {padding-block:30px;border-bottom:1px solid var(--line)}
+.silver .event .show {padding-block:clamp(40px,4vw,74px);grid-template-columns:minmax(0,1fr) 36%;gap:8%;align-items:center}
+.silver .show h1 {font-size:clamp(38px,4vw,70px);letter-spacing:-.03em;line-height:1.06;text-wrap:pretty}
+.silver .show .flyer {align-self:center;box-shadow:0 1px 0 8px #111,0 1px 0 9px #45423d,0 18px 42px #000b}
+.silver .show .event-date {font:500 clamp(20px,1.85vw,32px) var(--serif);color:var(--fire)}
+.silver .show .venue {margin-top:9px}
+.silver .show dl div {padding-block:8px}
+.silver .show dl {margin-top:26px}
+.silver .show .gig-actions {gap:12px 30px}
+.silver .notes {grid-template-columns:29% minmax(0,1fr);gap:7%;padding-block:54px}
+.silver .notes h2 {font-size:clamp(30px,3vw,48px)}
+.silver .notes h3 {color:var(--fire)}
+.silver .notes p {max-width:75ch}
+@media(max-width:760px) {
+  .silver .gigs .page-lede {font-size:18px}
+  .silver .gigs .mast.custom .wrap {display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .silver .gigs .mast .jump {inset:auto;margin:0 0 0 auto;position:relative}
+  .silver .shows {margin-block:14px 40px}
+  .silver .section-title h2 {font-size:clamp(19px,5vw,25px)}
+  .silver .gig-row,.silver #past .gig-row {grid-template-columns:30% minmax(0,1fr);gap:14px 6%;padding-block:28px}
+  .silver .gig-row+.gig-row {border-top:1px solid var(--line)}
+  .silver .gig-row .stamp {gap:10px}
+  .silver .gig-row .stamp b,.silver #past .stamp b {font-size:clamp(39px,10.5vw,56px)}
+  .silver .gig-row .stamp span {font-size:14px}
+  .silver .gig-row .stamp em {font-size:15px;padding-left:9px}
+  .silver .gig-row .gig-body h3,.silver #past .gig-body h3 {font-size:clamp(18px,4.8vw,26px)}
+  .silver .gig-row .venue {font-size:17px;margin-top:-6px}
+  .silver .gig-row .zoom-icon {inset:auto 3px 3px auto;width:26px;height:26px}
+  .silver .gig-row dl {margin:6px 0 0;padding-top:12px}
+  .silver .gig-row dl div,.silver .show dl div {grid-template-columns:92px minmax(0,1fr);padding-block:5px}
+  .silver .gig-row .gig-actions,.silver #past .gig-actions {margin:0;gap:6px 20px}
+  .silver .gig-actions .button {font-size:14px;min-height:44px}
+  .silver .event .show {padding-block:28px 42px;grid-template-columns:minmax(0,1fr);gap:38px}
+  .silver .breadcrumb li:last-child {overflow-wrap:anywhere}
+  .silver .event .breadcrumb ol {padding-block:18px}
+  .silver .show h1 {font-size:clamp(30px,8.4vw,48px)}
+  .silver .show dl {margin-block:22px;padding-block:12px}
+  .silver .show .flyer {width:min(74vw,320px)}
+  .silver .notes {grid-template-columns:minmax(0,1fr);gap:24px;padding-block:36px}
+}
+@media(max-width:390px) {
+  .silver .gig-row .stamp em {display:none}
+  .silver .gigs .mast.custom .wrap {gap:9px}
+  .silver .gigs .mast.custom .page-lede {font-size:15px}
+}
+
+/* Music. The player and portrait share a single black background. */
+.silver .preview {position:relative;display:block;width:100%;isolation:isolate;overflow:hidden}
+.silver button.preview {cursor:zoom-in}
+.silver .preview>img:first-child {height:100%;object-fit:cover;filter:grayscale(1) contrast(1.09)}
+.silver .music {background:#080808}
+.silver .music .record {grid-template-columns:55% minmax(0,1fr);gap:0;padding:0;width:min(100%,1820px)}
+.silver .music .view-photo {aspect-ratio:1.04;background:#080808}
+.silver .music .view-photo img:first-child {position:absolute;inset:0;object-fit:cover;height:auto;mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 55%,transparent 100%)}
+.silver .music .view-photo:after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 71%,#080808 100%),linear-gradient(0deg,#080808 3%,transparent 70%,#08080845 90%,#080808)}
+.silver .music .view-photo img:first-child {width:118%;left:-11%;top:7%}
+.silver .music .logo {position:absolute;width:58%;left:18%;top:46%;z-index:1;filter:drop-shadow(0 3px 8px #000b)}
+.silver .music .zoom-icon {left:9%;bottom:16%;border-radius:50%;border:0}
+.silver .music .track {padding:56px 10% 56px 3%}
+.silver .music .track h1 {font-size:clamp(50px,5.6vw,102px);letter-spacing:-.045em;line-height:1.12;margin:0 0 16px}
+.silver .audio-player {padding-top:28px;margin-top:32px}
+.silver .audio-player .clock,.silver .audio-player .transport[hidden] {display:none}
+.silver .audio-player .wave {height:72px}
+.silver .audio-player .timing {margin-top:8px}
+.silver .timing button {padding:6px 12px;color:var(--text);font-size:15px}
+.silver .timing button:hover {color:var(--fire)}
+.silver .save {margin-top:14px;padding-block:12px;border-top:1px solid var(--line)}
+.silver .save .action {color:var(--fire)}
+.silver .track .note {max-width:45ch;font-size:clamp(18px,1.35vw,22px)}
+/* Videos, posts and reels. */
+.silver .video-grid {padding-block:52px 72px}
+.silver .video-img {border-color:#464443}
+.silver .video-img img {filter:grayscale(.4) brightness(.66)}
+.silver .video-img>span {background:#090909c4;border-color:#eeeeeedb;color:white;width:70px;height:70px}
+.silver .video a:hover .video-img>span {background:var(--fire);border-color:var(--fire);color:#080808}
+.silver .video {display:flex;flex-direction:column}
+.silver .video .video-baseline {margin:24px 0 10px}
+.silver .video time {font:500 clamp(17px,1.4vw,24px) var(--serif);letter-spacing:.015em;text-transform:none}
+.silver .video .venue {font-size:18px;margin-bottom:24px}
+.silver .video-actions {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;border-top:1px solid var(--line);padding-top:10px}
+.silver .video-actions .action span svg {margin-left:7px}
+.silver .feed {padding-block:16px 70px}
+.silver .instagram .mast.custom:before {content:none}
+.silver .instagram .mast.custom .wrap {display:grid;grid-template-columns:52% 44%;padding-block:36px;gap:12px 4%;grid-template-rows:1fr auto 1fr}
+.silver .instagram .mast h1 {align-self:end}
+.silver .instagram .mast .preview {grid-area:1/2/4/3;align-self:center;aspect-ratio:2.55}
+.silver .instagram .mast .preview img {object-position:center 38%}
+.silver .instagram .profile {align-self:start;margin-top:8px}
+.silver .profile {gap:18px}
+.silver .profile h2 {font:500 clamp(20px,1.55vw,26px) Source,sans-serif}
+.silver .profile img {width:46px}
+.silver .filters {display:flex;align-items:center;gap:clamp(22px,2.4vw,40px);margin-left:auto}
+.silver .filters button {font:600 17px var(--narrow);min-height:44px;text-transform:uppercase;letter-spacing:.1em;border-bottom:2px solid transparent}
+.silver .filters button span {color:var(--subtle);margin-left:4px;font-size:.95em}
+.silver .filters button[aria-pressed=true] {color:var(--fire);border-color:var(--fire)}
+.silver .instagram-post-grid {gap:38px 2.5%;margin-top:24px}
+@media(min-width:761px) and (max-width:1000px) {
+  .silver .instagram .mast .preview {aspect-ratio:1.75}
+}
+.silver .instagram-post {border-bottom:1px solid var(--line);background:#121212}
+.silver .instagram-post .action {width:100%;padding:14px 18px;font-size:15px;justify-content:space-between}
+/* The previews reference the band's full-resolution portrait and the actual stage plot. */
+.silver .downloads .mast.custom .wrap,.silver .contact .mast.custom .wrap {align-items:center}
+.silver .resources {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;padding-block:54px 84px}
+.silver .resources article {display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0}
+.silver .resources .preview {aspect-ratio:2.26;margin:0 0 28px;border:1px solid #494644}
+.silver .resources .preview>img:first-child {position:absolute;inset:0;object-position:50% 35%}
+.silver .resources .diagram {background:#101014}
+.silver .resources .diagram>img:first-child {object-fit:contain;filter:none}
+.silver .resources .diagram .zoom-icon {inset:4px 4px auto auto;border:0}
+.silver .resources .preview:hover {border-color:var(--fire)}
+.silver .resources h2 {margin:0 0 12px;font-size:clamp(30px,2.55vw,48px)}
+.silver .resources p {padding-bottom:26px}
+.silver .file-actions {margin-top:auto;border-top:1px solid var(--line);padding-top:22px;display:flex;gap:12px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.silver .file-actions .format {margin:0;letter-spacing:.07em}
+.silver .resources .button {min-width:0}
+/* Booking and press */
+.silver .contact .mast.custom {background:var(--bg)}
+.silver .contact .mast.custom:before {content:none}
+.silver .contact .mast.custom .wrap {display:grid;grid-template-columns:1fr 47%;gap:0 7%;align-content:center;grid-template-rows:1fr auto 1fr;padding-block:clamp(42px,4vw,70px)}
+.silver .contact .mast h1 {align-self:end}
+.silver .contact .mast.custom .page-lede {max-width:45ch;margin:22px 0 26px;line-height:1.48}
+.silver .contact .preview {grid-area:1/2/4/3;align-self:center;aspect-ratio:1.6;border:1px solid #57514b}
+.silver .reach {display:flex;flex-direction:column-reverse;align-items:flex-start;align-self:start;gap:12px;width:100%;padding:0;border:0}
+.silver .reach h2 {font:400 18px Source,Arial,sans-serif;color:var(--subtle);text-transform:none;letter-spacing:0}
+.silver .mail {margin:0}
+.silver .mail a {font-size:clamp(23px,2.3vw,40px);color:var(--fire);line-height:1.2}
+.silver .mail a:hover {color:white}
+.silver .contact-list {padding-block:54px 72px}
+.silver .contact .contact-card {padding-right:7%}
+.silver .contact .contact-card+.contact-card {padding:0 0 0 9%}
+.silver .contact-card h2+p {margin-bottom:26px}
+.silver .enquire {display:flex;gap:12px 28px;align-items:center;flex-wrap:wrap;margin-top:auto}
+.silver .enquire a {margin-top:0}
+/* Imprint and return page */
+.silver .legal {grid-template-columns:minmax(210px,23%) minmax(0,1fr);gap:9%;padding-top:48px}
+.silver .legal nav a {font:500 19px Source,sans-serif;gap:12px}
+.silver .legal nav a:focus-visible,.silver .legal nav a:hover,.silver .legal nav a[aria-current] {color:var(--fire)}
+.silver .legal-section h2 {font-size:clamp(25px,2.3vw,40px);letter-spacing:-.01em}
+.silver .legal-section h3 {color:var(--fire)}
+.silver .legal-content {overflow-wrap:anywhere}
+.silver .lost:before {background:url(../public/media/dystekt-logo.svg) center / min(110%,1280px) auto no-repeat;opacity:.06}
+.silver .missing {text-align:center;padding-block:50px}
+.silver .missing h1 {margin:0 0 16px;font-size:clamp(110px,13vw,252px);color:var(--fire);line-height:1.05;letter-spacing:-.06em}
+.silver .missing h2 {margin-bottom:16px}
+@media(min-width:761px) and (max-width:1100px) {
+  .silver .music .record {grid-template-columns:49% minmax(0,1fr)}
+  .silver .music .track {padding-left:0}
+  .silver .music .track h1 {font-size:5.7vw}
+  .silver .music .view-photo {aspect-ratio:.86}
+  .silver .music .view-photo img:first-child {top:14%}
+  .silver .music .logo {top:49%}
+  .silver .music .meta {font-size:14px}
+  .silver .contact .mast.custom .wrap {grid-template-rows:auto auto 1fr;gap:0 5%}
+  .silver .contact .preview {aspect-ratio:1.25}
+  .silver .contact .mast.custom .page-lede {font-size:18px}
+  .silver .contact .mast h1 {font-size:5.4vw}
+  .silver .enquire {gap:12px 17px}
+  .silver .file-actions .button {padding-inline:14px;font-size:15px}
+  .silver .file-actions .format {font-size:14px}
+  .silver .resources .preview {aspect-ratio:2}
+  .silver .save .action {font-size:15px}
+}
+@media(max-width:760px) {
+  .silver .music .record {grid-template-columns:minmax(0,1fr)}
+  .silver .music .view-photo {aspect-ratio:1.52}
+  .silver .music .view-photo img:first-child {width:105%;top:0;left:-2.5%;mask-image:none}
+  .silver .music .view-photo:after {background:linear-gradient(0deg,#080808 0%,transparent 50%)}
+  .silver .music .view-photo .logo {top:47%;width:52%;left:24%}
+  .silver .music .zoom-icon {inset:auto 5% 10% auto}
+  .silver .music .track {padding:20px 5% 42px}
+  .silver .music .track h1 {font-size:clamp(40px,11vw,62px);margin:0 0 9px}
+  .silver .audio-player {margin-top:22px;padding-top:22px}
+  .silver .audio-player .wave {height:48px}
+  .silver .save {margin-top:5px}
+  .silver .save .action {font-size:14px;letter-spacing:.05em;gap:6px}
+  .silver .save span {font-size:13px;letter-spacing:.07em}
+  .silver .track .note {font-size:17px}
+  .silver .video-grid {padding-block:28px 48px;gap:34px}
+  .silver .video-img>span {width:54px;height:54px}
+  .silver .video h2 {font-size:clamp(22px,6.4vw,32px)}
+  .silver .video .video-baseline {margin:20px 0 6px}
+  .silver .video .venue {font-size:17px;margin:6px 0 16px}
+  .silver .video-actions .action {font-size:14px;gap:7px;letter-spacing:.045em}
+  .silver .video-actions {padding-top:4px}
+  .silver .feed {width:min(540px,100% - 24px);padding-top:10px}
+  .silver .instagram .mast.custom .wrap {display:block;padding-block:28px 18px}
+  .silver .instagram .profile {padding:0;margin-top:16px}
+  .silver .instagram .mast .preview {margin-top:20px;aspect-ratio:2.2}
+  .silver .filters {padding-inline:6px}
+  .silver .profile {gap:12px 16px;flex-wrap:wrap}
+  .silver .profile img {width:38px}
+  .silver .filters {margin:0;gap:28px;width:100%}
+  .silver .filters button {font-size:16px}
+  .silver .instagram-post-grid {margin-top:20px}
+  .silver .resources {grid-template-columns:minmax(0,1fr);gap:50px;padding-block:30px 60px}
+  .silver .resources .preview {margin-bottom:20px;aspect-ratio:2.04}
+  .silver .resources p {padding-bottom:18px}
+  .silver .resources h2 {margin-bottom:9px}
+  .silver .file-actions {gap:12px;padding-top:18px}
+  .silver .file-actions .format {font-size:14px}
+  .silver .file-actions .button {font-size:14px;padding-inline:12px;gap:7px;letter-spacing:.05em}
+  .silver .resources .diagram .zoom-icon {inset:0 0 auto auto;width:25px;height:25px}
+  .silver .resources .diagram .zoom-icon svg {width:16px}
+  .silver .contact .mast.custom .wrap {display:block;padding-block:30px}
+  .silver .contact .mast.custom .page-lede {margin:14px 0;max-width:none}
+  .silver .contact .preview {aspect-ratio:2.2;margin:24px auto 0}
+  .silver .contact .preview img {object-position:center 34%}
+  .silver .reach {gap:4px}
+  .silver .mail a {font-size:clamp(20px,5.8vw,27px)}
+  .silver .contact-list {gap:30px;padding-block:32px 48px}
+  .silver .contact .contact-card {padding:0}
+  .silver .contact .contact-card+.contact-card {padding:30px 0 0;border-top:1px solid var(--line)}
+  .silver .contact-card h2+p {margin:14px 0 20px}
+  .silver .enquire {gap:8px 18px}
+  .silver .enquire :is(.button,.action) {font-size:14px;gap:7px;letter-spacing:.05em}
+  .silver .enquire .button {padding-inline:14px}
+  .silver .legal {grid-template-columns:minmax(0,1fr);gap:32px;padding-top:10px}
+  .silver .legal nav a {font-size:17px;padding-block:12px}
+}
