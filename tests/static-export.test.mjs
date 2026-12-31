@@ -323,19 +323,21 @@ test("renders captioned Instagram teasers without a load button, with matching f
   }
 });
 
-test("exports a single responsive home portrait and the original media controls", async () => {
+test("exports a non-interactive home portrait and the original media controls", async () => {
   const home = await html();
   const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
   assert.ok(hero);
   assert.equal(hero.match(/<img [^>]*dystekt-band-/g)?.length, 1);
   assert.ok(hero.includes("dystekt-band-640.webp 640w"));
   assert.ok(hero.includes("dystekt-band-3840.webp 3840w"));
-  assert.ok(hero.includes('aria-haspopup="dialog"'));
+  assert.match(hero, /<div class="portrait"><img /);
+  assert.doesNotMatch(hero, /aria-haspopup="dialog"|zoom-icon|<dialog/);
   assert.match(hero, /<button [^>]+aria-label="Play Sneak Peek"/);
   assert.match(hero, /<input [^>]+aria-label="Seek through Sneak Peek"/);
   assert.match(hero, /href="\/music">Sneak Peek<\/a>/);
   assert.match(hero, /href="\/gigs">Upcoming shows/);
   const music = await html("music");
+  assert.match(music, /class="preview" aria-haspopup="dialog"/);
   assert.match(music, /<audio [^>]*controls/);
   assert.match(music, /<source [^>]*dystekt-sneak-peek\.flac/);
   assert.match(music, /<a [^>]*href="\/media\/dystekt-sneak-peek\.flac"[^>]*download/);

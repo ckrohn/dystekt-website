@@ -4,7 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
 
 export function ZoomImage({ variant, src, alt, children }: {
-  variant: "portrait" | "flyer" | "preview";
+  variant: "flyer" | "preview";
   src: string;
   alt: string;
   children: ReactNode;

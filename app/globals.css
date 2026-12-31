@@ -26,9 +26,9 @@
   --paper: #f6f2e9;
   --text: #d2cec7;
   --subtle: #b3ada4;
-  --fire: #ed9d69;
-  --oxide: #d87946;
-  --line: #393734;
+  --fire: #ffae61;
+  --play-gradient: linear-gradient(170deg, #ffda94 8%, #ffad52 55%, #c55720);
+  --line: #4a372c;
   --serif: Cinzel, Georgia, serif;
   --narrow: Barlow, 'Arial Narrow', sans-serif;
   --bar-height: 80px;
@@ -83,7 +83,7 @@ a:hover, button:hover {
 }
 
 :focus-visible {
-  outline: 2px solid #ff967a;
+  outline: 2px solid var(--fire);
   outline-offset: 5px;
 }
 
@@ -203,8 +203,9 @@ main {
   align-items: center;
   justify-content: center;
   gap: 11px;
-  color: #ffd4b5;
-  border: 1px solid #c68457;
+  color: var(--fire);
+  border: 1px solid #d2894b;
+  background-image: linear-gradient(0deg, #ed79252b, #e8852600);
   padding: 0 24px;
   min-height: 46px;
   font: 600 16px/1.2 var(--narrow);
@@ -218,8 +219,8 @@ main {
 }
 
 .button:hover, .tickets:hover {
-  color: #0a0a0a;
-  background: var(--fire);
+  color: #090909;
+  background-color: var(--fire);
   border-color: var(--fire);
 }
 
@@ -244,8 +245,8 @@ main {
 /* Navigation */
 .site-header {
   position: relative;
-  background: #0b0b0b;
-  border-bottom: 1px solid #393836;
+  background: linear-gradient(#171311, #0c0b0a);
+  border-bottom: 1px solid var(--line);
   z-index: 5;
 }
 
@@ -297,7 +298,7 @@ main {
   left: 0;
   right: 0;
   height: 2px;
-  background: var(--fire);
+  background: linear-gradient(90deg, #c44e18, #ffe4a1, #c45b1f);
 }
 
 .social-list {
@@ -382,13 +383,24 @@ footer .social-list {
   border: 0;
 }
 
+/* Furnace lighting for the full-width show, social and player bars. */
+.next, .follow, .dock {
+  background:
+    radial-gradient(ellipse 65% 80% at 28% 119%, #bb541f, #4a2211 44%, transparent),
+    linear-gradient(#110f0d, #211711);
+  border-image: linear-gradient(90deg, #6a361c, #e18f4d 24%, #61311e 67%, #3e2c23) 1;
+}
+
 /* Shared page titles */
 .mast {
   isolation: isolate;
   position: relative;
-  background: #101010;
+  background:
+    radial-gradient(ellipse 65% 85% at 70% 108%, #ffad52, #bd501d 11%, #602812 25%, #2c1710 50%, transparent 85%),
+    linear-gradient(#0a0a0a, #1b1411 71%, #472012);
   overflow: hidden;
   border-bottom: 1px solid var(--line);
+  border-image: linear-gradient(90deg, #684127, #b4612c 30%, #ffd595 68%, #7f421d) 1;
 }
 
 .mast .wrap {
@@ -404,14 +416,26 @@ footer .social-list {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  background: linear-gradient(90deg, #0e0e0e 22%, #0f0f0fd1 65%, #0e0e0eab), url(/media/dystekt-logo.svg) right 49% / min(55vw, 980px) auto no-repeat;
-  opacity: .22;
+  background: url(/media/dystekt-logo.svg) right 49% / min(55vw, 980px) auto no-repeat;
+  mask-image: linear-gradient(15deg, transparent 21%, #000b 62%, #0006);
+  opacity: .18;
 }
 
 .mast h1 {
   font-size: clamp(52px, 5.6vw, 92px);
   line-height: 1;
   letter-spacing: -.03em;
+}
+
+/* Use the solid heading color for print and high-contrast modes. */
+@media screen and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .mast h1, .track h1, .show h1 {
+      background: var(--paper) linear-gradient(#fff6e6 12%, #f8e9d8 42%, #ffc089 81%, #cb6a32);
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }
 
 .page-lede {
@@ -437,7 +461,7 @@ footer .social-list {
   overflow: hidden;
 }
 
-button.preview, .portrait {
+button.preview {
   cursor: zoom-in;
 }
 
@@ -697,8 +721,8 @@ button:hover > .zoom-icon, .diagram:hover .zoom-icon {
   }
 
   .mast::before {
-    background-size: cover, 95vw auto;
-    background-position: 0, 26vw 50%;
+    background-size: 95vw auto;
+    background-position: 26vw 50%;
   }
 }
 

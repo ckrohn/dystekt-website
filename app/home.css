@@ -46,17 +46,6 @@
   background: linear-gradient(0deg, #080808 0%, #080808ed 11%, #08080894 28%, transparent 48%), radial-gradient(ellipse at 50% 32%, transparent 35%, #07070751 67%, #080808c7 98%);
 }
 
-.portrait .zoom-icon {
-  bottom: 11%;
-  right: 5%;
-  width: 39px;
-  height: 39px;
-  border: 0;
-  border-radius: 50%;
-  background: #1119;
-  color: #eee;
-}
-
 .hero-copy {
   position: absolute;
   inset: 0;
@@ -129,8 +118,7 @@
 
 /* Next show */
 .next, .follow {
-  border-block: 1px solid #393633;
-  background: #171615;
+  border-block: 1px solid var(--line);
 }
 
 .next .wrap {
@@ -433,11 +421,6 @@
 
   .portrait:after {
     background: linear-gradient(0deg, #080808 0%, #080808aa 16%, transparent 49%);
-  }
-
-  .portrait .zoom-icon {
-    bottom: 10%;
-    right: 2%;
   }
 
   .hero-copy {

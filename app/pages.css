@@ -65,7 +65,7 @@
 }
 
 .video a:hover .video-img > span {
-  background: var(--fire);
+  background: var(--play-gradient);
   border-color: var(--fire);
   color: #080808;
 }

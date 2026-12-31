@@ -30,7 +30,7 @@
   display: grid;
   place-items: center;
   color: #110e0c;
-  background: var(--oxide);
+  background: var(--play-gradient);
   border-radius: 50%;
   border: 1px solid var(--fire);
 }
@@ -156,7 +156,6 @@ body:has(.dock) footer {
   inset: auto 0 0;
   z-index: 4;
   padding: 13px 5vw calc(13px + env(safe-area-inset-bottom));
-  background: var(--bg);
   border-top: 1px solid var(--line);
   box-shadow: 0 -16px 40px #0003;
 }

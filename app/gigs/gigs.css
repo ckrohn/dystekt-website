@@ -81,7 +81,7 @@ dd {
 .artist, .legal-content a {
   text-decoration: underline;
   text-underline-offset: 4px;
-  text-decoration-color: #865938;
+  text-decoration-color: color-mix(in srgb, var(--fire) 56%, transparent);
   text-decoration-thickness: 1px;
 }
 
