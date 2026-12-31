@@ -5,10 +5,12 @@ import { Breadcrumbs } from "../../components/Breadcrumbs";
 import { JsonLd } from "../../components/JsonLd";
 import { SiteFooter } from "../../components/SiteFooter";
 import { SiteHeader } from "../../components/SiteHeader";
-import { getGigDateParts, getGigIso, getVenue } from "../../lib/gigs";
+import { getGigDateParts, getGigIso, getToday, getVenue, sortGigsByDate } from "../../lib/gigs";
 import { getEventStructuredData } from "../../lib/structured-data";
 import { BandLinks } from "../BandLinks";
-import { GigCard } from "../GigCard";
+import Link from "next/link";
+import { Icon } from "../../components/Icon";
+import { GigDetail } from "../GigDetail";
 
 type EventPageProps = {
   params: Promise<{ iso: string }>;
@@ -65,13 +67,15 @@ export default async function EventPage({ params }: EventPageProps) {
     notFound();
   }
 
-  const date = getGigDateParts(gig);
-  const venue = getVenue(gig);
+  const events = sortGigsByDate(gigs.events);
+  const index = events.findIndex((event) => getGigIso(event) === iso);
+  const earlier = events[index - 1];
+  const later = events[index + 1];
 
   return (
-    <div className="site-shell inner-page">
+    <div className="site-shell">
       <SiteHeader />
-      <main>
+      <main className="event">
         <JsonLd data={getEventStructuredData(gig)} />
         <Breadcrumbs
           items={[
@@ -80,22 +84,12 @@ export default async function EventPage({ params }: EventPageProps) {
             { name: gig.title, href: `/gigs/${iso}` },
           ]}
         />
-        <header className="page-header event-header wrap">
-          <p className="eyebrow red">Live / {date.label}</p>
-          <h1>{gig.title}</h1>
-          <p className="page-lede">Dystekt live at {venue.name} in {venue.city}.</p>
-        </header>
-
-        <section className="gig-list event-gig-list wrap" aria-label={`${gig.title} details`}>
-          <GigCard gig={gig} index={0} showDetailLink={false} />
-        </section>
-
-        {gig.info ? (
-          <section className="event-info wrap" aria-labelledby="event-info-title">
-            <p className="eyebrow red">Event info</p>
-            <div className="event-info-grid">
+        <div className="wrap">
+          <GigDetail gig={gig} buildDay={getToday()} />
+          {gig.info && (
+            <section className="notes" aria-labelledby="event-info-title">
               <h2 id="event-info-title">About the show</h2>
-              <div className="event-info-sections">
+              <div>
                 {gig.info.map((section) => (
                   <section key={section.heading}>
                     <h3>{section.heading}</h3>
@@ -103,14 +97,27 @@ export default async function EventPage({ params }: EventPageProps) {
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                     {"bands" in section && section.bands ? (
-                      <p className="gig-bands"><BandLinks bands={section.bands} /></p>
+                      <BandLinks bands={section.bands} />
                     ) : null}
                   </section>
                 ))}
               </div>
-            </div>
-          </section>
-        ) : null}
+            </section>
+          )}
+          <nav className="adjacent" aria-label="More gigs">
+            {earlier ? (
+              <Link className="action" href={`/gigs/${getGigIso(earlier)}`} title={earlier.title}>
+                <Icon name="arrow-left" />Earlier show
+              </Link>
+            ) : <span />}
+            <Link className="action" href="/gigs">All gigs</Link>
+            {later ? (
+              <Link className="action" href={`/gigs/${getGigIso(later)}`} title={later.title}>
+                Later show<Icon name="arrow-right" />
+              </Link>
+            ) : <span />}
+          </nav>
+        </div>
       </main>
       <SiteFooter />
     </div>

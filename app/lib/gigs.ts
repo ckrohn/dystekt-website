@@ -23,14 +23,19 @@ export function getGigIso(gig: Gig) {
   return gig.startDate.slice(0, 10);
 }
 
-function getLocalDate(iso: string) {
+export function getLocalDate(iso: string) {
   const [year, month, day] = iso.split("-").map(Number);
   return new Date(year, month - 1, day);
 }
 
-/**
- * A gig remains upcoming for its full calendar day in the visitor's timezone.
- */
+// Local calendar dates keep a show upcoming through the entire day.
+export function getToday() {
+  const now = new Date();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${now.getFullYear()}-${month}-${day}`;
+}
+
 export function isPastGig(gig: Gig, now = new Date()) {
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
@@ -52,6 +57,7 @@ export function getGigDateParts(gig: Gig) {
     month,
     year,
     shortYear: year.slice(-2),
+    shortMonth: monthNames[Number(month) - 1].slice(0, 3),
     label: `${Number(day)} ${monthNames[Number(month) - 1]} ${year}`,
   };
 }

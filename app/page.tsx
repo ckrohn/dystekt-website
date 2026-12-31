@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BandPhoto } from "./components/BandPhoto";
+import { Icon } from "./components/Icon";
+import { ZoomImage } from "./components/ZoomImage";
+import { getToday } from "./lib/gigs";
 import { NextGig } from "./components/NextGig";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
@@ -16,42 +20,28 @@ export default function Home() {
     <div className="site-shell">
       <SiteHeader />
 
-      <main>
+      <main className="home">
         <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-photo" aria-hidden="true" />
-          <div className="hero-shade" aria-hidden="true" />
-
-          <div className="hero-content wrap">
-            <h1 id="hero-title" className="visually-hidden">
-              Dystekt
+          <ZoomImage variant="portrait" src="/media/dystekt-band.jpg" alt="Dystekt band photograph">
+            <BandPhoto sizes="(max-width: 760px) 100vw, 73vw" />
+          </ZoomImage>
+          <div className="hero-copy">
+            <h1 id="hero-title">
+              <img className="logo" src="/media/dystekt-logo.svg" alt="Dystekt" width="2048" height="1365" />
             </h1>
-            <img
-              className="hero-logo"
-              src="/media/dystekt-logo.svg"
-              alt="Dystekt"
-            />
-            <div className="hero-actions">
-              <Link className="button button-solid" href="/music">
-                Hear the sneak peek
-              </Link>
-              <Link className="text-link" href="/gigs">
-                Upcoming shows <span aria-hidden="true">↗</span>
-              </Link>
+            <p className="byline">Melodic death metal from Cologne, Germany</p>
+            <div className="hero-cta">
+              <Link className="button" href="/music"><Icon name="play" /> Hear the sneak peek</Link>
+              <Link className="button outline" href="/gigs"><Icon name="calendar" /> Upcoming shows</Link>
             </div>
           </div>
-
-          <p className="hero-index" aria-hidden="true">
-            01 / DYSTEKT
-          </p>
         </section>
 
-        <section className="intro section wrap" aria-labelledby="intro-title">
-          <div className="section-mark">
-            <span>02</span>
-            <span>ABOUT</span>
-          </div>
-          <div className="intro-copy">
-            <h2 id="intro-title" className="visually-hidden">About Dystekt</h2>
+        <NextGig buildDay={getToday()} />
+
+        <div className="wrap band">
+          <section aria-labelledby="intro-title">
+            <h2 id="intro-title">The band</h2>
             <div className="intro-body">
               <p>
                 Dystekt is a five-piece melodic death metal band founded in July
@@ -68,13 +58,9 @@ export default function Home() {
               </p>
               <p>Dystekt is currently working on its first EP.</p>
             </div>
-          </div>
-        </section>
-
-        <section className="members section wrap" aria-labelledby="members-title">
-          <div className="section-mark"><span>03</span><span>LINE-UP</span></div>
-          <div className="members-content">
-            <h2 id="members-title" className="visually-hidden">Line-up</h2>
+          </section>
+          <section aria-labelledby="members-title">
+            <h2 id="members-title">Line-up</h2>
             <ul className="members-list">
               {[
                 { name: "Thomas", role: "Vocals", handle: "ulebambule" },
@@ -82,9 +68,8 @@ export default function Home() {
                 { name: "Felix", role: "Guitar", handle: null },
                 { name: "Dominik", role: "Drums", handle: "druminik_dystekt" },
                 { name: "TBA", role: "Bass", handle: null },
-              ].map((member, index) => (
+              ].map((member) => (
                 <li key={member.role + member.name}>
-                  <span className="member-number" aria-hidden="true">0{index + 1}</span>
                   <div className="member-identity">
                     <h3>{member.name}</h3>
                     <p>{member.role}</p>
@@ -97,17 +82,11 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-          </div>
-        </section>
+          </section>
+        </div>
 
-        <NextGig />
-
-        <section className="section connect wrap" aria-labelledby="connect-title">
-          <div className="section-mark">
-            <span>04</span>
-            <span>FOLLOW</span>
-          </div>
-          <div>
+        <section className="follow" aria-labelledby="connect-title">
+          <div className="wrap">
             <h2 id="connect-title">Stay up to date.</h2>
             <SocialLinks />
           </div>

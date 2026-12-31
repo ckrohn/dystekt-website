@@ -10,6 +10,7 @@
     "deploy": "gh-pages -d out",
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/normalize-export-paths.mjs",
     "test": "npm run build && node --test tests/static-export.test.mjs",
     "lint": "eslint . --ignore-pattern out --ignore-pattern .next",
     "images": "node scripts/generate-responsive-images.mjs",

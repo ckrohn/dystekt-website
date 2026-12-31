@@ -18,20 +18,18 @@ const redirectScript = `
 
 export default function NotFound() {
   return (
-    <div className="site-shell inner-page not-found-page">
+    <div className="site-shell">
       <SiteHeader />
-      <main className="not-found-main wrap">
-        <p className="eyebrow red">404 / Signal lost</p>
-        <h1>Page not found.</h1>
-        <p className="not-found-copy">
-          The page you were looking for does not exist or has moved.
-        </p>
-        <p className="not-found-countdown" aria-live="polite">
-          Returning home in <strong id="redirect-countdown">5</strong> seconds.
-        </p>
-        <Link className="button button-solid" href="/">
-          Go home now
-        </Link>
+      <main className="lost">
+        <div className="missing wrap">
+          <h1>404</h1>
+          <h2>Page not found.</h2>
+          <p>Signal lost. The page you were looking for does not exist or has moved.</p>
+          <p aria-live="polite">
+            Returning home in <strong id="redirect-countdown">5</strong> seconds.
+          </p>
+          <Link className="button" href="/">Go home now</Link>
+        </div>
       </main>
       <SiteFooter />
       <script dangerouslySetInnerHTML={{ __html: redirectScript }} />

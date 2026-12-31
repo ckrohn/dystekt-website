@@ -1,4 +1,9 @@
 import type { Metadata } from "next";
+import { Icon } from "../components/Icon";
+import { BandPhoto } from "../components/BandPhoto";
+import { DownloadLink } from "../components/DownloadLink";
+import { fileSize } from "../lib/files";
+import { AudioPlayer } from "./AudioPlayer";
 import music from "../../data/music.json";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
@@ -14,48 +19,33 @@ export const metadata: Metadata = {
 
 export default function MusicPage() {
   return (
-    <div className="site-shell music-page">
+    <div className="site-shell">
       <SiteHeader />
-      <main>
+      <main className="music">
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Music", href: "/music" }]} showNavigation={false} />
-        <section className="music-hero">
-          <div className="music-photo" aria-hidden="true" />
-          <div className="wrap music-layout">
-            <div className="music-title-block">
-              <p className="eyebrow">{music.eyebrow}</p>
-              <h1>{music.title[0]}<br />{music.title[1]}</h1>
-              <p>{music.release}</p>
-            </div>
-
-            {music.tracks.map((track, index) => (
-              <div className="player-card" key={track.file}>
-                <div className="player-topline">
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <span>{track.format}</span>
+        <section className="record wrap">
+          <div className="sleeve">
+            <BandPhoto sizes="(max-width: 760px) min(78vw, 375px), min(39vw, 550px)" />
+            <img className="logo" src="/media/dystekt-logo.svg" alt="Dystekt" />
+          </div>
+          <div className="track">
+            <h1>{music.title.join(" ")}</h1>
+            {music.tracks.map((track) => (
+              <div key={track.file}>
+                {track.name !== music.title.join(" ") && <h2>{track.name}</h2>}
+                <p className="meta">{track.artist} <i /> {music.release} <i /> {track.format}</p>
+                <AudioPlayer track={track} />
+                <div className="save">
+                  <DownloadLink item={track} />
+                  <span>{track.format.split("/").pop()?.trim()} · {fileSize(track.file)}</span>
                 </div>
-                <img src="/media/dystekt-logo.svg" alt="Dystekt" />
-                <div className="track-title">
-                  <span>{track.artist}</span>
-                  <strong>{track.name}</strong>
-                </div>
-                <audio controls preload="metadata">
-                  <source src={track.file} type={track.mimeType} />
-                  Your browser does not support this audio format.
-                </audio>
-                <a className="download-link" href={track.file} download>
-                  {track.downloadLabel} <span aria-hidden="true">↓</span>
-                </a>
               </div>
             ))}
+            <p className="note">{music.note}</p>
+            <a className="action" href={music.followUrl} target="_blank" rel="noreferrer">
+              {music.followLabel} <Icon name="arrow-up-right" />
+            </a>
           </div>
-        </section>
-
-        <section className="music-note wrap">
-          <span className="section-mark"><span>NOTE</span></span>
-          <p>{music.note}</p>
-          <a className="text-link dark-link" href={music.followUrl} target="_blank" rel="noreferrer">
-            {music.followLabel} <span aria-hidden="true">↗</span>
-          </a>
         </section>
       </main>
       <SiteFooter />

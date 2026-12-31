@@ -2,9 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { SocialIcon } from "./SocialLinks";
+import { usePathname } from "next/navigation";
+import { Icon } from "./Icon";
+import { SocialLinks } from "./SocialLinks";
+
+const pages = [
+  ["/", "Band"],
+  ["/gigs", "Gigs"],
+  ["/music", "Music"],
+  ["/videos", "Videos"],
+  ["/instagram", "Posts"],
+  ["/downloads", "Downloads"],
+  ["/contact", "Contact"],
+];
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -18,34 +31,27 @@ export function SiteHeader() {
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [menuOpen]);
+
   return (
     <header className="site-header">
-      <Link className="header-brand" href="/" aria-label="Dystekt home">
-        <img src="/media/dystekt-logo.svg" alt="" />
-      </Link>
-      <button ref={menuButton} className="menu-toggle" type="button" aria-expanded={menuOpen} aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
-        <span aria-hidden="true">{menuOpen ? "✕" : "☰"}</span>
-        {menuOpen ? "Close" : "Menu"}
-      </button>
-      <nav id="primary-navigation" className={`primary-nav${menuOpen ? " is-open" : ""}`} aria-label="Primary navigation">
-        <Link onClick={() => setMenuOpen(false)} href="/">Band</Link>
-        <Link onClick={() => setMenuOpen(false)} href="/gigs">Gigs</Link>
-        <Link onClick={() => setMenuOpen(false)} href="/music">Music</Link>
-        <Link onClick={() => setMenuOpen(false)} href="/videos">Videos</Link>
-        <Link onClick={() => setMenuOpen(false)} href="/instagram">Posts</Link>
-        <Link onClick={() => setMenuOpen(false)} href="/downloads">Downloads</Link>
-        <Link onClick={() => setMenuOpen(false)} href="/contact">Contact</Link>
-      </nav>
-      <a
-        className="header-social"
-        href="https://www.instagram.com/dystektofficial"
-        target="_blank"
-        rel="noreferrer"
-      >
-        <SocialIcon name="instagram" />
-        <span>Instagram</span>
-        <span aria-hidden="true">↗</span>
-      </a>
+      <div className={menuOpen ? "bar open" : "bar"}>
+        <Link className="brand" href="/" aria-label="Dystekt home" onClick={() => setMenuOpen(false)}>
+          <img className="logo" src="/media/dystekt-logo.svg" alt="" width="2048" height="1365" />
+        </Link>
+        <button ref={menuButton} className="toggle" type="button" aria-expanded={menuOpen}
+          aria-controls="primary-navigation" onClick={() => setMenuOpen(!menuOpen)}>
+          {menuOpen ? "Close" : "Menu"}
+          <Icon name={menuOpen ? "x" : "menu"} />
+        </button>
+        <nav id="primary-navigation" aria-label="Primary navigation">
+          {pages.map(([href, label]) => (
+            <Link key={href} onClick={() => setMenuOpen(false)}
+              aria-current={pathname === href ? "page" : pathname.startsWith(href + "/") ? "location" : undefined}
+              href={href}>{label}</Link>
+          ))}
+        </nav>
+        <SocialLinks />
+      </div>
     </header>
   );
 }

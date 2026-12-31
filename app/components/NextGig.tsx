@@ -1,40 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import gigs from "../../data/gigs.json";
-import { getGigDateParts, getVenue, isPastGig, sortGigsByDate } from "../lib/gigs";
+import { getGigIso, getVenue, isPastGig, sortGigsByDate } from "../lib/gigs";
+import { useToday } from "../lib/useToday";
+import { GigDate } from "../gigs/GigDate";
+import { Icon } from "./Icon";
 
-export function NextGig() {
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    const updateNow = () => setNow(new Date());
-    const interval = window.setInterval(updateNow, 60_000);
-    return () => window.clearInterval(interval);
-  }, []);
-
-  const nextGig = sortGigsByDate(gigs.events.filter((gig) => !isPastGig(gig, now)))[0];
+export function NextGig({ buildDay }: { buildDay: string }) {
+  const today = useToday(buildDay);
+  const nextGig = sortGigsByDate(gigs.events).find((gig) => !isPastGig(gig, today));
   if (!nextGig) return null;
 
-  const date = getGigDateParts(nextGig);
   const venue = getVenue(nextGig);
+  const href = `/gigs/${getGigIso(nextGig)}`;
 
   return (
-    <section className="next-show" aria-labelledby="next-show-title">
-      <div className="wrap next-show-grid">
-        <div>
-          <p className="eyebrow red">Next live impact</p>
-          <h2 id="next-show-title">{nextGig.title}</h2>
-          <p className="show-location">{venue.name} · {venue.city}</p>
+    <section className="next" aria-labelledby="next-show-title">
+      <div className="wrap">
+        <div className="next-label"><GigDate gig={nextGig} /></div>
+        <div className="next-info">
+          <h2 id="next-show-title"><Link href={href}>{nextGig.title}</Link></h2>
+          <p>
+            <span><Icon name="map-pin" /> {venue.name}, {venue.city}</span>
+            <span><Icon name="clock" /> Doors {nextGig.doors} &nbsp; / &nbsp; Start {nextGig.start}</span>
+          </p>
         </div>
-        <div className="show-date" aria-label={date.label}>
-          <span>{date.day}</span>
-          <span>{date.month} / {date.shortYear}</span>
-        </div>
-        <Link className="button button-outline" href="/gigs">
-          Full gig details
-        </Link>
+        <Link className="action" href={href}>Next show details <Icon name="arrow-right" /></Link>
       </div>
     </section>
   );

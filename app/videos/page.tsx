@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "../components/PageHeader";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -12,15 +13,11 @@ export const metadata: Metadata = {
 
 export default function VideosPage() {
   return (
-    <div className="site-shell inner-page videos-page">
+    <div className="site-shell">
       <SiteHeader />
-      <main>
+      <main className="videos">
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Videos", href: "/videos" }]} showNavigation={false} />
-        <header className="page-header wrap">
-          <p className="eyebrow red">Live / Dystekt</p>
-          <h1>Videos</h1>
-          <p className="page-lede">From the stage. Watch our live gigs.</p>
-        </header>
+        <PageHeader title="Videos" intro="From the stage. Watch our live gigs." />
         <VideoGallery />
       </main>
       <SiteFooter />

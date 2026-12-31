@@ -1,126 +1,81 @@
-"use client";
-
 import Link from "next/link";
-import { useRef } from "react";
-import { formatGigPrice, formatVenueAddress, getGigDateParts, getGigIso, getResponsiveImageSrcSet, getVenue, isPastGig, type Gig } from "../lib/gigs";
+import { Icon } from "../components/Icon";
+import { ZoomImage } from "../components/ZoomImage";
+import {
+  formatGigPrice, formatVenueAddress, getGigDateParts, getGigIso,
+  getResponsiveImageSrcSet, getVenue, type Gig,
+} from "../lib/gigs";
 import { BandLinks } from "./BandLinks";
+import { GigDate } from "./GigDate";
 
-export function GigCard({
-  gig,
-  index,
-  showDetailLink = true,
-  archived = isPastGig(gig),
-}: {
+type GigCardProps = {
   gig: Gig;
-  index: number;
-  showDetailLink?: boolean;
-  archived?: boolean;
-}) {
-  const lightbox = useRef<HTMLDialogElement>(null);
-  const date = getGigDateParts(gig);
+  archived: boolean;
+  eager: boolean;
+  detail?: boolean;
+};
+
+export function GigCard({ gig, archived, eager, detail = false }: GigCardProps) {
   const venue = getVenue(gig);
-
-  function openFlyer() {
-    if (window.matchMedia("(max-width: 760px)").matches) return;
-    lightbox.current?.showModal();
-  }
-
-  function closeFlyer() {
-    lightbox.current?.close();
-  }
+  const iso = getGigIso(gig);
+  const href = `/gigs/${iso}`;
 
   return (
-    <article className="gig-card">
-      <div className="gig-number" aria-hidden="true">
-        {String(index + 1).padStart(2, "0")}
-      </div>
-      <button
-        type="button"
-        className="flyer-frame"
-        aria-label={`Enlarge flyer for ${gig.title}`}
-        onClick={openFlyer}
-      >
+    <article className={detail ? "show" : "gig-row"}>
+      {!detail && <GigDate gig={gig} />}
+      <ZoomImage variant="flyer" src={gig.flyer} alt={`flyer for ${gig.title}`}>
         <img
           src={gig.image}
           srcSet={getResponsiveImageSrcSet(gig.image)}
-          sizes="(max-width: 760px) calc(100vw - 48px), (max-width: 1100px) 35vw, 430px"
+          sizes={detail
+            ? "(max-width: 760px) min(72vw, 330px), (max-width: 1360px) 32vw, 434px"
+            : "(max-width: 1000px) 24vw, (max-width: 1360px) 19vw, 248px"}
           width={gig.imageWidth}
           height={gig.imageHeight}
-          loading={index === 0 ? "eager" : "lazy"}
+          loading={eager ? "eager" : "lazy"}
           alt={`${gig.title} event flyer`}
         />
-      </button>
-      <div className="gig-info">
-        <time dateTime={getGigIso(gig)} className="gig-date">
-          <strong>{date.day}</strong>
-          <span>{date.month} / {date.year}</span>
-        </time>
-        <div>
-          <h2>
-            {showDetailLink ? (
-              <Link href={`/gigs/${getGigIso(gig)}`}>{gig.title}</Link>
-            ) : gig.title}
-          </h2>
-          <p className="gig-venue">{venue.name}</p>
-        </div>
-        <dl className="gig-details">
-          <div><dt>Address</dt><dd>{formatVenueAddress(venue)}</dd></div>
+      </ZoomImage>
+      <div className="gig-body">
+        {detail ? (
+          <>
+            <h1>{gig.title}</h1>
+            <time className="event-date" dateTime={iso}>{getGigDateParts(gig).label}</time>
+            <p className="venue"><Icon name="map-pin" />Dystekt live at {venue.name} in {venue.city}.</p>
+          </>
+        ) : (
+          <>
+            <h3><Link href={href}>{gig.title}</Link></h3>
+            <p className="venue"><Icon name="map-pin" />{venue.name} <span>·</span> {venue.city}</p>
+          </>
+        )}
+        <dl>
+          <div><dt>Address</dt><dd>{formatVenueAddress(venue)}, {venue.country}</dd></div>
+          <div><dt>Line-up</dt><dd><BandLinks bands={gig.bands} /></dd></div>
           <div>
-            <dt>Line-up</dt>
-            <dd className="gig-bands"><BandLinks bands={gig.bands} /></dd>
+            <dt>Doors / Start</dt>
+            <dd>{gig.doors} / {gig.start}{gig.endDate && ` · End ${gig.endDate.slice(11, 16)}`}</dd>
           </div>
-          <div><dt>Doors / Start</dt><dd>{gig.doors} / {gig.start}</dd></div>
           <div><dt>{gig.ticketType ?? "Entry"}</dt><dd>{formatGigPrice(gig)}</dd></div>
+          {detail && gig.organizer && <div><dt>Organizer</dt><dd>{gig.organizer}</dd></div>}
         </dl>
         <div className="gig-actions">
-          {archived ? null : gig.ticket ? (
-            <a className="button button-solid" href={gig.ticket} target="_blank" rel="noreferrer">
-              Presale tickets
+          {!archived && (gig.ticket ? (
+            <a className="button" href={gig.ticket} target="_blank" rel="noreferrer">
+              <Icon name="ticket" />Presale tickets
             </a>
           ) : (
-            <span className="door-note">
-              {gig.presalePrice !== null ? "Presale link coming soon" : "Door tickets · no presale listed"}
-            </span>
-          )}
-          {gig.website ? (
-            <a className="text-link dark-link" href={gig.website} target="_blank" rel="noreferrer">
-              Event website <span aria-hidden="true">↗</span>
+            <span>{gig.presalePrice !== null ? "Presale link coming soon" : "Door tickets · no presale listed"}</span>
+          ))}
+          {gig.website && (
+            <a className="action" href={gig.website} target="_blank" rel="noreferrer">
+              Event website <Icon name="arrow-up-right" />
             </a>
-          ) : null}
-          {showDetailLink && gig.info ? (
-            <Link className="text-link dark-link" href={`/gigs/${getGigIso(gig)}`}>
-              Event details <span aria-hidden="true">→</span>
-            </Link>
-          ) : null}
+          )}
+          {!detail && <Link className="action" href={href}>Event details <Icon name="arrow-right" /></Link>}
+          {detail && archived && <span className="archive">Past show</span>}
         </div>
       </div>
-      <dialog
-        ref={lightbox}
-        className="flyer-lightbox"
-        aria-label={`${gig.title} flyer`}
-      >
-        <button
-          type="button"
-          className="flyer-lightbox-backdrop"
-          aria-label="Close flyer"
-          onClick={closeFlyer}
-        />
-        <div className="flyer-lightbox-content">
-          <button type="button" className="flyer-lightbox-close" aria-label="Close flyer" onClick={closeFlyer}>
-            <span aria-hidden="true">×</span>
-          </button>
-          <img
-            src={gig.image}
-            srcSet={getResponsiveImageSrcSet(gig.image)}
-            sizes="86vw"
-            width={gig.imageWidth}
-            height={gig.imageHeight}
-            loading="lazy"
-            decoding="async"
-            alt={`${gig.title} event flyer, enlarged`}
-          />
-        </div>
-      </dialog>
     </article>
   );
 }

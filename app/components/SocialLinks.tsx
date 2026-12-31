@@ -48,7 +48,7 @@ export function SocialLinks() {
   return (
     <div className="social-list">
       {links.map(({ label, href, icon }) => (
-        <a key={label} href={href} target="_blank" rel="noreferrer">
+        <a key={label} aria-label={label} title={label} href={href} target="_blank" rel="noreferrer">
           <SocialIcon name={icon} />
           <span>{label}</span>
           <span aria-hidden="true">↗</span>

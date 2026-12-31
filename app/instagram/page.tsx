@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { Icon } from "../components/Icon";
+import { PageHeader } from "../components/PageHeader";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
+import { InstagramGrid } from "./InstagramGrid";
 
 const instagramUrl = "https://www.instagram.com/dystektofficial/";
 const posts = [
@@ -30,18 +33,19 @@ export const metadata: Metadata = {
 
 export default function InstagramPage() {
   return (
-    <div className="site-shell inner-page instagram-page">
+    <div className="site-shell">
       <SiteHeader />
-      <main>
+      <main className="instagram">
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Posts", href: "/instagram" }]} showNavigation={false} />
-        <header className="page-header wrap">
-          <p className="eyebrow red">Social / Dystekt</p>
-          <h1>Posts</h1>
-          <p className="page-lede">Posts, reels and moments from the band.</p>
-        </header>
-        <section className="instagram-feed wrap" aria-labelledby="instagram-feed-title">
-          <h2 id="instagram-feed-title" className="visually-hidden">Latest Instagram posts</h2>
-          <div className="instagram-post-grid">
+        <PageHeader title="Posts" intro="Posts, reels and moments from the band." />
+        <section className="feed wrap" aria-labelledby="instagram-feed-title">
+          <div className="profile">
+            <img src="/favicon.png" alt="" width={192} height={192} />
+            <h2 id="instagram-feed-title">
+              <a href={instagramUrl} target="_blank" rel="noreferrer">@dystektofficial</a>
+            </h2>
+          </div>
+          <InstagramGrid>
             {posts.map((post, index) => (
               <article className="instagram-post" key={post}>
                 <iframe
@@ -51,12 +55,16 @@ export default function InstagramPage() {
                   loading={index === 0 ? "eager" : "lazy"}
                   allow="encrypted-media"
                 />
+                <a className="action" href={post.replace("embed/captioned/", "")}
+                  target="_blank" rel="noreferrer" aria-label={`Open Instagram post ${index + 1} in a new tab`}>
+                  View {post.includes("/reel/") ? "reel" : "post"} on Instagram <Icon name="arrow-up-right" />
+                </a>
               </article>
             ))}
-          </div>
+          </InstagramGrid>
           <p>
-            <a className="text-link dark-link" href={instagramUrl} target="_blank" rel="noreferrer">
-              View all posts on Instagram <span aria-hidden="true">↗</span>
+            <a className="action" href={instagramUrl} target="_blank" rel="noreferrer">
+              View all posts on Instagram <Icon name="arrow-up-right" />
             </a>
           </p>
         </section>

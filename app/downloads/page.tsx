@@ -1,5 +1,9 @@
 import type { Metadata } from "next";
+import { DownloadLink } from "../components/DownloadLink";
+import { fileSize } from "../lib/files";
 import downloads from "../../data/downloads.json";
+import { Icon } from "../components/Icon";
+import { PageHeader } from "../components/PageHeader";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -14,30 +18,21 @@ export const metadata: Metadata = {
 
 export default function DownloadsPage() {
   return (
-    <div className="site-shell inner-page downloads-page">
+    <div className="site-shell">
       <SiteHeader />
-      <main>
+      <main className="downloads">
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Downloads", href: "/downloads" }]} showNavigation={false} />
-        <header className="page-header downloads-header wrap">
-          <p className="eyebrow red">{downloads.eyebrow}</p>
-          <h1>{downloads.title}</h1>
-          <p className="page-lede">{downloads.intro}</p>
-        </header>
-
-        <section className="download-list wrap" aria-label="Available downloads">
-          {downloads.items.map((item, index) => (
-            <article className="download-card" key={item.file}>
-              <span className="download-number" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <div className="download-info">
-                <span className="download-format">{item.format}</span>
+        <PageHeader title={downloads.title} intro={downloads.intro} />
+        <section className="resources wrap" aria-label="Available downloads">
+          {downloads.items.map((item) => (
+            <article key={item.file}>
+              <div className="file-icon"><Icon name={item.file.endsWith(".zip") ? "file-archive" : "file-text"} /></div>
+              <div>
                 <h2>{item.name}</h2>
                 <p>{item.description}</p>
+                <span className="format">{item.format} &nbsp; · &nbsp; {fileSize(item.file)}</span>
               </div>
-              <a className="button button-solid" href={item.file} download>
-                {item.downloadLabel} <span aria-hidden="true">↓</span>
-              </a>
+              <DownloadLink item={item} className="button outline" />
             </article>
           ))}
         </section>

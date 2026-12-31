@@ -291,6 +291,41 @@ test("exports live video cards linking to YouTube in a new tab", async () => {
   }
 });
 
+test("renders captioned Instagram teasers without a load button, with matching fallback links", async () => {
+  const page = await html("instagram");
+  const entries = [...page.matchAll(/<article class="instagram-post">([\s\S]*?)<\/article>/g)];
+  assert.ok(entries.length >= 15);
+  const urls = new Set();
+  for (const [index, [, entry]] of entries.entries()) {
+    const url = entry.match(/<iframe [^>]*src="(https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/)embed\/captioned\/"/)?.[1];
+    assert.ok(url, `Missing teaser ${index + 1}`);
+    assert.ok(entry.includes(`href="${url}"`));
+    assert.ok(entry.includes(`loading="${index === 0 ? "eager" : "lazy"}"`));
+    urls.add(url);
+  }
+  assert.equal(urls.size, entries.length);
+});
+
+test("exports a single responsive home portrait and the original media controls", async () => {
+  const home = await html();
+  const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];
+  assert.ok(hero);
+  assert.equal(hero.match(/<img [^>]*dystekt-band-/g)?.length, 1);
+  assert.ok(hero.includes("dystekt-band-640.webp 640w"));
+  assert.ok(hero.includes("dystekt-band-3840.webp 3840w"));
+  assert.ok(hero.includes('aria-haspopup="dialog"'));
+  const music = await html("music");
+  assert.match(music, /<audio [^>]*controls/);
+  assert.match(music, /<source [^>]*dystekt-sneak-peek\.flac/);
+  assert.match(music, /<a [^>]*href="\/media\/dystekt-sneak-peek\.flac"[^>]*download/);
+  await access(new URL("media/dystekt-sneak-peek-waveform.svg", output));
+});
+
+test("provides flat prefetch paths for navigation from the static export", async () => {
+  await access(new URL("music/__next.music.__PAGE__.txt", output));
+  await access(new URL("gigs/2027-03-12/__next.gigs.$d$iso.__PAGE__.txt", output));
+});
+
 test("past gig cards omit ticket sales and all cards omit view-flyer links", async () => {
   const gigs = await html("gigs");
   assert.doesNotMatch(gigs, /View flyer/);

@@ -1,18 +1,22 @@
 import Link from "next/link";
+import { SocialLinks } from "./SocialLinks";
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer">
-      <div className="wrap footer-grid">
-        <Link className="footer-brand" href="/" aria-label="Dystekt home">
-          <img src="/media/dystekt-logo.svg" alt="" />
+    <footer>
+      <div className="wrap">
+        <Link className="brand" href="/" aria-label="Dystekt home">
+          <img className="logo" src="/media/dystekt-logo.svg" alt="" width="2048" height="1365" />
         </Link>
-        <p className="footer-tagline">Melodic death metal · Cologne, Germany</p>
-        <div className="footer-meta">
-          <Link href="/contact">Contact</Link>
-          <Link href="/imprint">Imprint</Link>
-          <span>© {new Date().getFullYear()} Dystekt</span>
+        <div className="footer-copy">
+          <p>Melodic death metal <span>·</span> Cologne, Germany</p>
+          <div>
+            © {new Date().getFullYear()} Dystekt
+            <Link href="/contact">Contact</Link>
+            <Link href="/imprint">Imprint</Link>
+          </div>
         </div>
+        <SocialLinks />
       </div>
     </footer>
   );

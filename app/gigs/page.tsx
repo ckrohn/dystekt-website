@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import gigs from "../../data/gigs.json";
+import { getToday } from "../lib/gigs";
 import { Breadcrumbs } from "../components/Breadcrumbs";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -15,17 +15,11 @@ export const metadata: Metadata = {
 
 export default function GigsPage() {
   return (
-    <div className="site-shell inner-page">
+    <div className="site-shell">
       <SiteHeader />
-      <main>
+      <main className="gigs">
         <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Gigs", href: "/gigs" }]} showNavigation={false} />
-        <header className="page-header wrap">
-          <p className="eyebrow red">{gigs.eyebrow}</p>
-          <h1>{gigs.title}</h1>
-          <p className="page-lede">{gigs.intro}</p>
-        </header>
-
-        <GigLists />
+        <GigLists buildDay={getToday()} />
       </main>
       <SiteFooter />
     </div>
