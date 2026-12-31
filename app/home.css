@@ -352,7 +352,11 @@
 
   .portrait img {
     top: 0;
-    width: 108%;
+    left: 0;
+    transform: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .portrait:after {

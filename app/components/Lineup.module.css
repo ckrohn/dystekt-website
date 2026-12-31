@@ -33,18 +33,19 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: clamp(360px, 32vw, 840px);
+  column-gap: 2px;
   list-style: none;
   padding: 0;
   border-top: 1px solid #554237;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   background: black;
 }
 
-/* Overlap adjacent shots by one diagonal cut, leaving a 4px seam. */
+/* Overlap only interior edges so focusing an outer portrait cannot scroll the strip. */
 .strip li {
   position: relative;
-  --start: calc(var(--cut) + 4px);
+  --start: var(--cut);
   --end: var(--cut);
 }
 
@@ -59,8 +60,8 @@
 .shot {
   position: absolute;
   top: 0;
-  left: calc(var(--cut) * -.5);
-  width: calc(100% + var(--cut));
+  left: calc(var(--start) / -2);
+  width: calc(100% + (var(--start) + var(--end)) / 2);
   height: 100%;
   clip-path: polygon(var(--start) 0, 100% 0, calc(100% - var(--end)) 100%, 0 100%);
   background: #080808;
@@ -85,7 +86,7 @@
 
 .label {
   position: absolute;
-  left: calc(var(--cut) / 2 + var(--inset));
+  left: calc(var(--start) / 2 + var(--inset));
   bottom: var(--bottom);
   color: var(--paper);
 }

@@ -584,6 +584,11 @@ button:hover > .zoom-icon, .diagram:hover .zoom-icon {
 }
 
 @media (max-width: 1000px) {
+  html {
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
   .bar {
     gap: 32px;
   }

@@ -404,9 +404,10 @@ body:has(.dock) footer {
   }
 
   .music .preview img:first-child {
-    width: 105%;
+    width: 100%;
+    height: 100%;
     top: 0;
-    left: -2.5%;
+    left: 0;
     mask-image: none;
   }
 
