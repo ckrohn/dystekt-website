@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BandPhoto } from "./components/BandPhoto";
 import { Icon } from "./components/Icon";
+import { Lineup } from "./components/Lineup";
 import { CompactPlayer } from "./music/AudioPlayer";
 import { getToday } from "./lib/gigs";
 import { NextGig } from "./components/NextGig";
@@ -34,52 +35,30 @@ export default function Home() {
 
         <NextGig buildDay={getToday()} />
 
-        <div className="wrap band">
-          <section aria-labelledby="intro-title">
+        <section className="wrap band" aria-labelledby="intro-title">
+          <div>
             <h2 id="intro-title">The band</h2>
-            <div className="intro-body">
-              <p>
-                Dystekt is a five-piece melodic death metal band founded in July
-                2025. Musically, the band combines hard-hitting riffs, melodic
-                guitars and driving rhythms with brutal vocals.
-              </p>
-              <p>
-                The songs deliberately move between different styles of modern
-                metal. Alongside intense, full-force passages, there are
-                influences from metalcore and thrash metal as well as more
-                atmospheric, melody-driven sections. The result is a varied
-                sound that refuses to be tied to a single direction, while
-                keeping its focus firmly rooted in melodic death metal.
-              </p>
-              <p>Dystekt is currently working on its first EP.</p>
-            </div>
+            <p className="intro-lead">
+              Dystekt is a five-piece melodic death metal band founded in July
+              2025. Musically, the band combines hard-hitting riffs, melodic
+              guitars and driving rhythms with brutal vocals.
+            </p>
             <p className="byline">Melodic death metal from Cologne, Germany</p>
-          </section>
-          <section aria-labelledby="members-title">
-            <h2 id="members-title">Line-up</h2>
-            <ul className="members-list">
-              {[
-                { name: "Thomas", role: "Vocals", handle: "ulebambule" },
-                { name: "Chris", role: "Guitar", handle: "christekt" },
-                { name: "Felix", role: "Guitar", handle: null },
-                { name: "Dominik", role: "Drums", handle: "druminik_dystekt" },
-                { name: "TBA", role: "Bass", handle: null },
-              ].map((member) => (
-                <li key={member.role + member.name}>
-                  <div className="member-identity">
-                    <h3>{member.name}</h3>
-                    <p>{member.role}</p>
-                  </div>
-                  {member.handle && (
-                    <a href={`https://www.instagram.com/${member.handle}`} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} on Instagram (opens in a new tab)`}>
-                      <span>@{member.handle}</span><span aria-hidden="true">↗</span>
-                    </a>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
+          </div>
+          <div className="intro-body">
+            <p>
+              The songs deliberately move between different styles of modern
+              metal. Alongside intense, full-force passages, there are
+              influences from metalcore and thrash metal as well as more
+              atmospheric, melody-driven sections. The result is a varied
+              sound that refuses to be tied to a single direction, while
+              keeping its focus firmly rooted in melodic death metal.
+            </p>
+            <p>Dystekt is currently working on its first EP.</p>
+          </div>
+        </section>
+
+        <Lineup />
 
         <section className="follow" aria-labelledby="connect-title">
           <div className="wrap">

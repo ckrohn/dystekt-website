@@ -1,0 +1,37 @@
+{
+  "widths": [480, 800, 1280],
+  "members": [
+    {
+      "name": "Thomas",
+      "role": "Vocals",
+      "handle": "ulebambule",
+      "photo": "dystekt-thomas",
+      "position": "63%",
+      "alt": "Thomas singing into a handheld microphone"
+    },
+    {
+      "name": "Chris",
+      "role": "Guitar",
+      "handle": "christekt",
+      "photo": "dystekt-chris",
+      "position": "39%",
+      "alt": "Chris playing a white electric guitar under purple stage lights"
+    },
+    {
+      "name": "Felix",
+      "role": "Guitar",
+      "handle": null,
+      "photo": "dystekt-felix",
+      "position": "62%",
+      "alt": "Felix playing a dark electric guitar, seen along the fretboard"
+    },
+    {
+      "name": "Dominik",
+      "role": "Drums",
+      "handle": "druminik_dystekt",
+      "photo": "dystekt-dominik",
+      "position": "47%",
+      "alt": "Dominik at the drum kit, seen across the cymbals"
+    }
+  ]
+}

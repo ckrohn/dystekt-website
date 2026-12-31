@@ -4,6 +4,7 @@ import sharp from "sharp";
 
 const mediaDirectory = path.resolve("public/media");
 const gigs = JSON.parse(await readFile("data/gigs.json", "utf8"));
+const lineup = JSON.parse(await readFile("data/lineup.json", "utf8"));
 
 // Trim the wide SVG's empty margins before centering the complete logo in a
 // square. An opaque background keeps its white strokes visible in search UIs.
@@ -47,6 +48,10 @@ await generateWebpVariants(
   [640, 960, 1440, 1920, 2560, 2880, 3840],
   82,
 );
+
+for (const { photo } of lineup.members) {
+  await generateWebpVariants(`${photo}.webp`, photo, lineup.widths, 83);
+}
 
 await Promise.all(
   gigs.events.map((gig) => {

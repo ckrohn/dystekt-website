@@ -323,6 +323,39 @@ test("renders captioned Instagram teasers without a load button, with matching f
   }
 });
 
+test("exports the live line-up with responsive portraits and separate member profiles", async () => {
+  const home = await html();
+  const lineup = home.match(/<section id="line-up"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(lineup);
+  assert.match(lineup, /<b>Bass<\/b> TBA/);
+  assert.ok(home.indexOf('id="intro-title"') < home.indexOf('id="line-up"'));
+  assert.ok(home.indexOf('id="line-up"') < home.indexOf('id="connect-title"'));
+  const portraits = [...lineup.matchAll(/<li>([\s\S]*?)<\/li>/g)];
+  const expected = [
+    ["Thomas", "Vocals", "ulebambule"],
+    ["Chris", "Guitar", "christekt"],
+    ["Felix", "Guitar", null],
+    ["Dominik", "Drums", "druminik_dystekt"],
+  ];
+  assert.equal(portraits.length, expected.length);
+  for (const [i, [, portrait]] of portraits.entries()) {
+    const [name, role, handle] = expected[i];
+    assert.ok(portrait.includes(`>${name}</span>`));
+    assert.ok(portrait.includes(`>${role}</span>`));
+    assert.match(portrait, /<button [^>]*aria-haspopup="dialog"/);
+    assert.match(portrait, /<img [^>]*loading="lazy"/);
+    assert.doesNotMatch(portrait, /<button [^>]*>[\s\S]*<a [^>]*>[\s\S]*<\/button>/);
+    if (handle) assert.ok(portrait.includes(`href="https://www.instagram.com/${handle}"`));
+    else assert.doesNotMatch(portrait, /<a /);
+    for (const width of [480, 800, 1280, 2160]) {
+      const path = `media/dystekt-${name.toLowerCase()}${width === 2160 ? "" : `-${width}`}.webp`;
+      assert.ok(portrait.includes(`/${path} ${width}w`));
+      await access(new URL(path, output));
+    }
+  }
+  assert.doesNotMatch(lineup.match(/<dialog[\s\S]*?<\/dialog>/)[0], /<img /);
+});
+
 test("exports a non-interactive home portrait and the original media controls", async () => {
   const home = await html();
   const hero = home.match(/<section class="hero"[\s\S]*?<\/section>/)?.[0];

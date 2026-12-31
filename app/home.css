@@ -204,69 +204,38 @@
 }
 
 .band {
-  width: min(90%, 1240px);
   display: grid;
-  grid-template-columns: 1.07fr 1fr;
-  gap: 9%;
-  padding-block: clamp(66px, 7vw, 115px);
+  grid-template-columns: 1fr 1.06fr;
+  gap: 8%;
+  align-items: center;
+  padding-block: clamp(54px, 5.3vw, 96px);
 }
 
-.band h2, .follow h2 {
-  font-size: clamp(31px, 3vw, 49px);
+.band h2 {
+  font-size: clamp(32px, 3vw, 49px);
+}
+
+.intro-lead {
+  margin-top: 22px;
+  max-width: 48ch;
+  font-size: clamp(20px, 1.58vw, 26px);
+  line-height: 1.42;
+  text-wrap: pretty;
+  color: var(--paper);
+}
+
+.intro-body {
+  max-width: 66ch;
 }
 
 .byline {
   color: var(--subtle);
-  margin: 1.6em 0 0;
+  margin-top: 1.2em;
   font: 500 17px/1.35 Source, Arial, sans-serif;
 }
 
-.intro-body, .members-list {
-  margin-top: 32px;
-}
-
-.intro-body p:first-child {
-  font-size: 1.2em;
-  line-height: 1.42;
-  color: var(--paper);
-}
-
-.members-list {
-  list-style: none;
-  padding: 0;
-  border-top: 1px solid var(--line);
-}
-
-.members-list li {
-  display: flex;
-  gap: 20px;
-  align-items: center;
-  min-height: 68px;
-  border-bottom: 1px solid var(--line);
-}
-
-.member-identity {
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-}
-
-.member-identity h3 {
-  font-size: 21px;
-}
-
-.member-identity p {
-  color: var(--subtle);
-}
-
-.members-list a {
-  font-size: 15px;
-  margin-left: auto;
-}
-
-.members-list a span + span {
-  margin-left: 7px;
-  color: var(--fire);
+.follow h2 {
+  font-size: clamp(31px, 3vw, 49px);
 }
 
 .follow .wrap {
@@ -316,22 +285,6 @@
     bottom: calc(5.2% + 10px);
     font-size: 14px;
   }
-
-  .band {
-    gap: 6%;
-  }
-
-  .members-list li {
-    gap: 14px;
-  }
-
-  .member-identity {
-    gap: 10px;
-  }
-
-  .member-identity h3 {
-    font-size: 19px;
-  }
 }
 
 @media (max-width: 1000px) {
@@ -377,23 +330,6 @@
 
   .band {
     gap: 5%;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .member-identity {
-    display: block;
-  }
-
-  .member-identity p {
-    font-size: 16px;
-  }
-
-  .intro-body p:first-child {
-    font-size: 20px;
-  }
-
-  .members-list li {
-    min-height: 76px;
   }
 }
 
@@ -528,30 +464,24 @@
   }
 
   .band {
-    padding-block: 44px;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding-block: 38px;
+  }
+
+  .band > div:first-child {
+    display: contents;
+  }
+
+  .intro-lead, .intro-body {
+    margin-top: 18px;
   }
 
   .byline {
+    order: 1;
     font-size: 16px;
-  }
-
-  .members-list, .intro-body {
-    margin-top: 22px;
-  }
-
-  .member-identity h3 {
-    font-size: 18px;
-  }
-
-  .members-list a {
-    font-size: 14px;
-  }
-
-  .members-list li {
-    gap: 12px;
-    min-height: 68px;
   }
 
   .follow .social-list {
@@ -582,9 +512,5 @@
 
   .follow .social-list a {
     gap: 6px;
-  }
-
-  .members-list a {
-    font-size: 13px;
   }
 }
