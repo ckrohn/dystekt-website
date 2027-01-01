@@ -22,7 +22,7 @@ export function EmailAddress({ email }: { email: string }) {
       <a ref={address} href={`mailto:${email}`}><Icon name="mail" />{email}</a>
       <button type="button" aria-label="Copy email address" title="Copy email address"
         onClick={copy} onBlur={() => setMessage("")}>
-        <Icon name="copy" />
+        <Icon name={message === "Copied" ? "check" : "copy"} />
       </button>
       <span id="copy-status" role="status">{message}</span>
     </div>

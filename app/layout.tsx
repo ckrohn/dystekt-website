@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { SiteHeader } from "./components/SiteHeader";
+import { SiteFooter } from "./components/SiteFooter";
 import { JsonLd } from "./components/JsonLd";
 import { PlaybackProvider } from "./music/AudioPlayer";
 import { siteUrl } from "./lib/metadata";
@@ -29,7 +31,13 @@ export default function RootLayout({
       <body>
         <JsonLd data={websiteStructuredData} />
         <JsonLd data={bandStructuredData} />
-        <PlaybackProvider>{children}</PlaybackProvider>
+        <PlaybackProvider>
+          <div className="site-shell">
+            <SiteHeader />
+            {children}
+            <SiteFooter />
+          </div>
+        </PlaybackProvider>
       </body>
     </html>
   );

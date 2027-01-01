@@ -6,8 +6,6 @@ import { Icon } from "../components/Icon";
 import { BandPhoto } from "../components/BandPhoto";
 import { PageHeader } from "../components/PageHeader";
 import { Breadcrumbs } from "../components/Breadcrumbs";
-import { SiteFooter } from "../components/SiteFooter";
-import { SiteHeader } from "../components/SiteHeader";
 
 export const metadata = pageMetadata({
   path: "/downloads",
@@ -17,14 +15,13 @@ export const metadata = pageMetadata({
 
 export default function DownloadsPage() {
   return (
-    <div className="site-shell">
-      <SiteHeader />
-      <main className="downloads">
-        <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Downloads", href: "/downloads" }]} showNavigation={false} />
-        <PageHeader title={downloads.title} intro={downloads.intro} />
-        <section className="resources wrap" aria-label="Available downloads">
-          {downloads.items.map((item) => (
-            <article key={item.file}>
+    <main className="downloads">
+      <Breadcrumbs items={[{ name: "Dystekt", href: "/" }, { name: "Downloads", href: "/downloads" }]} showNavigation={false} />
+      <PageHeader title={downloads.title} intro={downloads.intro} />
+      <section className="resources wrap" aria-label="Available downloads">
+        {downloads.items.map((item) => (
+          <article key={item.file}>
+            <div className={item.id === "press-kit" ? "prints" : "document-preview"}>
               {item.id === "press-kit" ? (
                 <BandPhoto sizes="(max-width: 760px) 90vw, min(43vw, 684px)" />
               ) : item.preview && (
@@ -34,19 +31,18 @@ export default function DownloadsPage() {
                   <span className="zoom-icon"><Icon name="arrow-up-right" /></span>
                 </a>
               )}
-              <div>
-                <h2>{item.name}</h2>
-                <p>{item.description}</p>
-              </div>
-              <div className="file-actions">
-                <DownloadLink item={item} className="button outline" />
-                <span className="format">{item.format} &nbsp; · &nbsp; {fileSize(item.file)}</span>
-              </div>
-            </article>
-          ))}
-        </section>
-      </main>
-      <SiteFooter />
-    </div>
+            </div>
+            <div>
+              <h2>{item.name}</h2>
+              <p>{item.description}</p>
+            </div>
+            <div className="file-actions">
+              <DownloadLink item={item} className="button outline" />
+              <span className="format">{item.format} &nbsp; · &nbsp; {fileSize(item.file)}</span>
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
   );
 }

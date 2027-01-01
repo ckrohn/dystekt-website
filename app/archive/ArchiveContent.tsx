@@ -27,7 +27,7 @@ export function ArchiveContent({ section, buildDay, photoCount, videoCount, chil
 
   return (
     <>
-      <header className="mast">
+      <header className={`mast scene-mast ${styles.concert}`}>
         <div className={`wrap ${styles.mast}`}>
           <h1>Live archive</h1>
           <nav aria-label="Live archive" className={styles.tabs}>
@@ -67,6 +67,7 @@ function Posters({ gigs }: { gigs: Gig[] }) {
         <ImageViewer initial={selected} onClose={() => setSelected(null)}
           images={gigs.map(gig => ({
             src: gig.flyer,
+            thumbnail: gig.image.replace(".webp", "-320.webp"),
             alt: `${gig.title} poster`,
             caption: `${gig.title} · ${getVenue(gig).city} · ${getGigDateParts(gig).label}`,
           }))} />

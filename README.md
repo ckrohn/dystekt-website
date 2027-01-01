@@ -10,14 +10,15 @@ Official website for Dystekt, a melodic death metal band from Cologne, Germany.
 - `/photos` — Media opens the live archive with photos grouped by show and photographer credits
 - `/videos` — live recordings and links back to gig details
 - `/posters` — full-size flyers for past shows, newest first
-- `/instagram` — captioned Instagram posts and reels, with filters and direct links
+- `/instagram` — locally illustrated Instagram posts and reels, with filters and direct links
 - `/downloads` — press kit, tech rider, and future downloadable resources
 - `/contact` — booking, press contact, and production resources
 - `/imprint` — contact, legal notice, and privacy information
 
 Gig entries and reusable venues live in `data/gigs.json`. An event's `startDate`
 supplies its URL date and every displayed date format, while `venueId` references an
-entry in `venues`. Venue display addresses and structured data are derived from its
+entry in `venues`. An event's optional `glow` is a translucent CSS color
+matching its artwork, used on hover. Venue display addresses and structured data are derived from its
 `name`, `street`, `postalCode`, `city`, and `country`. Event structured data also uses
 `endDate`, `presalePrice`, `doorPrice`, `organizer`, `website`, and `ticket`.
 Use `ticketType` to label a pass and `earlyBirdPrice` while the reduced price is available.
@@ -49,14 +50,19 @@ Production builds also generate them. The original `live-pics` folders are
 not required to build the site.
 
 The first entry in `data/music.json` supplies the homepage player and keeps playing
-while visitors browse. The press kit and technical rider use the IDs `press-kit`
+while visitors browse. Set `artwork` to a local cover image path such as
+`/media/cover.webp` to replace the guitar photo and show a small cover in the
+player dock. Leave it `null` for the preview. The press kit and technical rider use the IDs `press-kit`
 and `tech-rider` to pair the files with their contact options. If the stage layout
 changes, update `public/media/stage-plot.png` from the rider's stage diagram.
 Add Instagram posts to `data/instagram.json` in newest-first order. Use the public
-post or reel URL ending in `/` and a brief descriptive `title`. Set `gig` to the
+post or reel URL ending in `/`, a brief descriptive `title`, and a local
+`cover` path relative to `public/media/`. Live archive images use the
+`live/YYYY-MM-DD/<id>-480.webp` format and pick up the album credit.
+Use a show flyer or `dystekt-logo.svg` for announcements. Set `gig` to the
 show date (YYYY-MM-DD) when a post covers a gig. Posts link to the event, and
-the event links back to its newest related post. The site builds captioned
-embeds locally from these URLs without fetching Instagram at build time.
+the event links back to its newest related post. The photo and caption open the
+original on Instagram. No Instagram frames load on the site.
 
 ## Local development
 

@@ -81,13 +81,23 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
   const attach = useCallback((host: HTMLDivElement | null) => {
     if (host) host.append(getAudio());
   }, [getAudio]);
-  const docked = !inline && (player.playing || player.elapsed > 0);
+  const [outside, setOutside] = useState(false);
+  useEffect(() => {
+    if (!inline || !("IntersectionObserver" in window)) return;
+    const target = document.querySelector(".hero .transport, .track .audio-player");
+    if (!target) return;
+    const observer = new IntersectionObserver(([entry]) => setOutside(!entry.isIntersecting));
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [inline, path]);
+  const docked = (!inline || outside) && (player.playing || player.elapsed > 0);
   return (
     <PlaybackContext.Provider value={player}>
       <div hidden ref={attach} />
       {children}
       {docked && (
         <aside className="dock" aria-label="Now playing">
+          {music.artwork && <img className="dock-art" src={music.artwork} alt="" width="44" height="44" />}
           <CompactPlayer />
           <button type="button" className="stop" aria-label="Stop and close player"
             onClick={() => { player.getAudio().pause(); player.seek(0); }}>
@@ -101,11 +111,12 @@ export function PlaybackProvider({ children }: { children: ReactNode }) {
 
 function Transport({ player, compact = false }: { player: Playback; compact?: boolean }) {
   const { track, playing, elapsed, duration, seek, toggle } = player;
+  const [previewPosition, setPreviewPosition] = useState<number | null>(null);
   return (
     <div className="transport">
       <button type="button" className="play" onClick={toggle}
         aria-label={`${playing ? "Pause" : "Play"} ${track.name}`}>
-        <Icon name={playing ? "pause" : "play"} />
+        <Icon key={playing ? "pause" : "play"} name={playing ? "pause" : "play"} />
       </button>
       {compact && <Link className="record-link" aria-label={`Hear the ${track.name}`} href="/music">{track.name}</Link>}
       <div className="wave" style={{ "--pos": `${duration ? elapsed / duration * 100 : 0}%` } as CSSProperties}>
@@ -113,7 +124,18 @@ function Transport({ player, compact = false }: { player: Playback; compact?: bo
         {duration > 0 && (
           <input type="range" min={0} max={duration} step={0.1} value={elapsed}
             aria-label={`Seek through ${track.name}`} aria-valuetext={clock(elapsed)}
+            onPointerMove={event => {
+              if (event.pointerType === "touch") return;
+              const bounds = event.currentTarget.getBoundingClientRect();
+              setPreviewPosition(Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width)));
+            }}
+            onPointerLeave={() => setPreviewPosition(null)}
             onChange={event => seek(event.currentTarget.valueAsNumber)} />
+        )}
+        {previewPosition !== null && (
+          <span className="seek-time" aria-hidden="true" style={{ left: `${previewPosition * 100}%` }}>
+            {clock(previewPosition * duration)}
+          </span>
         )}
       </div>
       {compact && <span className="clock">{duration ? clock(elapsed || duration) : "–:––"}</span>}
@@ -163,7 +185,7 @@ function TrackPlayer({ player }: { player: Playback }) {
         <div className="timing">
           <span>{clock(elapsed)}</span>
           <button type="button" onClick={() => setNative(!native)}>
-            {native ? "Use waveform" : "Use browser controls"}
+            <Icon name="sliders" /> {native ? "Use waveform" : "Browser controls"}
           </button>
           <span>{clock(duration)}</span>
         </div>

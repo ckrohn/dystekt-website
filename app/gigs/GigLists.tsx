@@ -14,7 +14,7 @@ export function GigLists({ buildDay }: { buildDay: string }) {
 
   return (
     <>
-      <PageHeader title={gigs.title} intro={gigs.eyebrow.split(" / ").pop()} />
+      <PageHeader scene title={gigs.title} intro={gigs.eyebrow.split(" / ").pop()} />
       {[
         { id: "upcoming", title: gigs.intro, events: upcoming, target: "past", link: "Past shows" },
         { id: "past", title: "Past shows", events: past, target: "upcoming", link: "Upcoming shows" },

@@ -14,9 +14,10 @@ type AlbumProps = {
   title: string;
   venue: string;
   first: boolean;
+  reverse: boolean;
 };
 
-export function ShowAlbum({ album, date, title, venue, dateLabel, first }: AlbumProps) {
+export function ShowAlbum({ album, date, title, venue, dateLabel, first, reverse }: AlbumProps) {
   const { photos, credit } = album;
   const [selected, setSelected] = useState<number | null>(null);
   const count = photos.length;
@@ -34,7 +35,9 @@ export function ShowAlbum({ album, date, title, venue, dateLabel, first }: Album
         <img src={photoPath(date, photo)} srcSet={photoSources(date, photo)} sizes={sizes}
           width={photo.width} height={photo.height} alt={photo.alt} style={{ objectPosition: photo.position }}
           loading={first && index === 0 ? "eager" : "lazy"} />
-        <span className={styles.expand}><Icon name="expand" /></span>
+        {index === 3 && count > 4
+          ? <span className={styles.more}>+ {count - 4} photos</span>
+          : <span className={styles.expand}><Icon name="expand" /></span>}
       </button>
     );
   }
@@ -45,10 +48,10 @@ export function ShowAlbum({ album, date, title, venue, dateLabel, first }: Album
         <h2 id={`album-${date}`}>
           <Link href={`/gigs/${date}`}>{title} <Icon name="arrow-right" /></Link>
         </h2>
-        <p><time dateTime={date}>{dateLabel}</time> · {venue}</p>
+        <p><time dateTime={date}>{dateLabel}</time> <i /> {venue}</p>
         <Link className="action" href={`/gigs/${date}`}>Event details <Icon name="arrow-right" /></Link>
       </div>
-      <div className={count >= 4 ? styles.mosaic : single ? styles.single : styles.grid}>
+      <div className={count >= 4 ? `${styles.mosaic} ${reverse ? styles.reverse : ""}` : single ? styles.single : styles.grid}>
         {photos.slice(0, 4).map(thumbnail)}
       </div>
       <div className={styles.caption}>
@@ -68,6 +71,7 @@ export function ShowAlbum({ album, date, title, venue, dateLabel, first }: Album
         <ImageViewer initial={selected} onClose={() => setSelected(null)} credit={credit}
           images={photos.map(photo => ({
             src: photoPath(date, photo),
+            thumbnail: photoPath(date, photo, photo.width > 480 ? 480 : undefined),
             alt: photo.alt,
             caption: `${title} · ${dateLabel}`,
           }))} />

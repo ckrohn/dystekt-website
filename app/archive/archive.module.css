@@ -1,3 +1,13 @@
+.concert {
+  --scene: url(/media/live/2026-12-17/cymbals-960.webp);
+  --focus: 49%;
+}
+
+header.concert::before {
+  left: 37%;
+  mask-image: linear-gradient(90deg, transparent 3%, #0001 11%, black 37%, #0003 55%, #0001);
+}
+
 .mast {
   justify-content: space-between;
 }
@@ -17,7 +27,8 @@
   gap: .4em;
   position: relative;
   min-height: 46px;
-  font: 600 19px var(--narrow);
+  font: 600 18px var(--narrow);
+  text-shadow: 0 2px 6px black;
   text-transform: uppercase;
   letter-spacing: .085em;
 }
@@ -37,7 +48,8 @@
   position: absolute;
   inset: auto 0 0;
   height: 2px;
-  background: linear-gradient(90deg, #c44e18, #ffe4a1, #c45b1f);
+  background: var(--shine);
+  box-shadow: 0 -2px 10px #fb832950;
 }
 
 .links {
@@ -49,7 +61,7 @@
 }
 
 .album {
-  --gap: clamp(8px, 1vw, 18px);
+  --gap: clamp(5px, .5vw, 9px);
   padding-block: clamp(20px, 2vw, 34px);
 }
 
@@ -58,18 +70,34 @@
 }
 
 .heading {
-  gap: 22px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 16px;
+  margin-bottom: 20px;
 }
 
 .heading h2 {
-  font: 600 clamp(28px, 2.25vw, 38px)/1.1 var(--narrow);
-  letter-spacing: .045em;
+  grid-area: 2/1;
+  font: 500 clamp(23px, 2.45vw, 38px)/1.18 var(--serif);
+  letter-spacing: -.01em;
 }
 
 .heading p {
-  color: var(--text);
+  grid-area: 1/1;
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  font: 600 16px/1.26 var(--narrow);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.heading i {
+  width: 4px;
+  height: 4px;
+  background: var(--fire);
+  transform: rotate(45deg);
 }
 
 .heading time {
@@ -81,6 +109,8 @@
 }
 
 .heading > a {
+  grid-area: 1/2/3/3;
+  align-self: end;
   margin-left: auto;
   min-height: 44px;
 }
@@ -98,6 +128,14 @@
 
 .mosaic button:first-child, .mosaic button:nth-child(3) {
   grid-row: span 2;
+}
+
+@media (min-width: 761px) {
+  .reverse {
+    direction: rtl;
+  }
+
+  .reverse button { direction: ltr; }
 }
 
 .single button {
@@ -130,7 +168,7 @@
 }
 
 .album img {
-  filter: saturate(.8);
+  filter: saturate(.89);
 }
 
 .expand {
@@ -144,6 +182,33 @@
   border: 1px solid #fff5;
   background: #0a0909af;
   color: var(--paper);
+}
+
+.album:has(details[open]) .more {
+  display: none;
+}
+
+.more {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #080706e6;
+  color: var(--paper);
+  border-left: 2px solid var(--fire);
+  padding: 8px 13px;
+  font: 600 15px var(--narrow);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .album button:not(:hover, :focus-visible) .expand {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .expand { transition: opacity .18s ease, color .18s ease; }
 }
 
 .album button:hover .expand {
@@ -266,7 +331,7 @@
   padding: 16px calc(66px + var(--inset)) var(--bottom);
 }
 
-.viewer img {
+.viewer > img {
   width: auto;
   max-width: 100%;
   max-height: 100%;
@@ -274,7 +339,7 @@
   object-fit: contain;
 }
 
-.viewer button {
+.viewer > button {
   position: absolute;
   display: grid;
   place-items: center;
@@ -314,23 +379,44 @@
   margin: auto;
 }
 
-@media (max-width: 1000px) {
-  .heading {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 7px 16px;
+.filmstrip { display: none; }
+
+@media (min-width: 761px) and (min-height: 580px) {
+  .filmstrip {
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+    margin: 0 auto 12px;
   }
 
-  .heading p {
-    grid-area: 2/1;
+  .filmstrip button {
+    border: 1px solid transparent;
+    opacity: .58;
   }
 
-  .heading > a {
-    grid-area: 1/2/3/3;
+  .filmstrip img {
+    width: clamp(60px, 6vw, 88px);
+    height: clamp(44px, 4vw, 58px);
+    object-fit: cover;
+  }
+
+  .filmstrip button:is([aria-current], :hover, :focus-visible) {
+    opacity: 1;
+    border-color: var(--fire);
   }
 }
 
 @media (max-width: 760px) {
+  header.concert::before {
+    left: 52%;
+    opacity: .4;
+    mask-image: linear-gradient(90deg, transparent, black);
+  }
+
+  .heading p { font-size: 14px; letter-spacing: .065em; gap: 5px 8px; }
+  .heading h2 { font-size: clamp(19px, 5.45vw, 26px); }
+  .more { font-size: 14px; padding: 5px 8px; }
+
   .tabs {
     margin-top: 12px;
     max-width: 390px;
@@ -346,7 +432,7 @@
 
   .mosaic {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: 55vw 48vw 56vw;
+    grid-template-rows: 51vw 40vw 46vw;
     height: auto;
   }
 
@@ -423,9 +509,6 @@
     margin-bottom: 13px;
   }
 
-  .heading p {
-    font-size: 16px;
-  }
 
   .heading > a {
     display: none;

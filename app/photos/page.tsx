@@ -13,6 +13,7 @@ export const metadata = pageMetadata({
 
 export default function PhotosPage() {
   const shows = sortGigsByDate(gigs.events, "descending").filter(gig => photoAlbums[getGigIso(gig)]);
+  const mosaics = shows.filter(gig => photoAlbums[getGigIso(gig)].photos.length >= 4);
   return (
     <LiveArchive section="Photos">
       {shows.map((gig, index) => {
@@ -20,7 +21,8 @@ export default function PhotosPage() {
         const venue = getVenue(gig);
         return (
           <ShowAlbum key={date} date={date} title={gig.title} dateLabel={getGigDateParts(gig).label}
-            venue={`${venue.name}, ${venue.city}`} album={photoAlbums[date]} first={index === 0} />
+            venue={`${venue.name}, ${venue.city}`} album={photoAlbums[date]} first={index === 0}
+            reverse={mosaics.indexOf(gig) % 2 === 1} />
         );
       })}
     </LiveArchive>

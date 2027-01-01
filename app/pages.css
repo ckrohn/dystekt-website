@@ -104,7 +104,7 @@
 /* Instagram posts and reels */
 .instagram-post-grid {
   display: grid;
-  align-items: start;
+  align-items: stretch;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin-bottom: 32px;
   gap: 38px 2.5%;
@@ -117,13 +117,65 @@
   background: #121212;
 }
 
-.instagram-embed {
-  border: 0;
+.post-cover {
+  position: relative;
   display: block;
-  width: 100%;
-  height: 720px;
-  color-scheme: light;
-  background: white;
+  background: #080808;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.post-cover img {
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(.8);
+}
+
+.post-cover.poster img, .post-cover.logo img {
+  object-fit: contain;
+  padding: 10px;
+  filter: drop-shadow(0 8px 14px #000b);
+}
+
+.post-cover.logo img {
+  padding: 12%;
+}
+
+.post-cover.poster, .post-cover.logo {
+  background: radial-gradient(ellipse at 50% 125%, #6a331c, transparent 70%), linear-gradient(130deg, #121211, #25221f);
+}
+
+.post-cover span, .post-cover small {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  bottom: 0;
+  background: #080706dc;
+  padding: 7px 12px;
+}
+
+.post-cover span {
+  left: 0;
+  border-left: 2px solid var(--fire);
+  font: 600 15px var(--narrow);
+  color: var(--paper);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+
+.post-cover svg { color: var(--fire); }
+
+.post-cover small {
+  right: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .post-cover img { transition: transform .24s, filter .24s; }
+  .post-cover.photo:hover img { filter: saturate(1); transform: scale(1.025); }
+  .post-cover:is(.poster, .logo):hover img { translate: 0 -3px; transition: translate .22s; }
 }
 
 .feed > p {
@@ -179,20 +231,12 @@
 
 .filters button[aria-pressed=true] {
   color: var(--fire);
-  border-color: var(--fire);
-}
-
-.instagram-post .action {
-  width: 100%;
-  padding: 14px 18px;
-  font-size: 15px;
-  justify-content: space-between;
+  border-image: var(--shine) 1;
 }
 
 .post-caption {
   margin: 0 18px;
-  padding: 16px 0;
-  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
 }
 
 .post-caption h3 {
@@ -202,7 +246,7 @@
   overflow-wrap: anywhere;
 }
 
-.post-caption a {
+.post-caption > a {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -238,10 +282,43 @@
   border: 0;
 }
 
+.prints, .document-preview {
+  position: relative;
+  isolation: isolate;
+  margin: 12px 3% 35px;
+}
+
+.prints::before, .prints::after, .document-preview::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #736258;
+  box-shadow: 0 10px 24px #000a;
+  z-index: -1;
+}
+
+.prints::before {
+  background: #282520 url(/media/live/2026-12-17/guitar-480.webp) center / cover;
+  transform: rotate(-4deg);
+  filter: grayscale(1) brightness(.66);
+}
+
+.prints::after {
+  background: #282520 url(/media/live/2026-12-17/stage-480.webp) center / cover;
+  transform: rotate(3deg);
+  filter: grayscale(1) brightness(.8);
+}
+
+.document-preview::before {
+  background: #282624;
+  transform: translate(6px, -6px);
+  box-shadow: 5px -5px #181613, 6px -6px #594d44;
+}
+
 .resources .preview {
   aspect-ratio: 2.26;
-  margin: 0 0 28px;
-  border: 1px solid #494644;
+  border: 1px solid #625950;
+  box-shadow: 0 10px 24px #000a;
 }
 
 .resources .preview > img:first-child {
@@ -300,27 +377,36 @@
 /* Booking and press */
 .mail {
   position: relative;
+  width: fit-content;
+  max-width: 100%;
   gap: 14px;
   margin: 0;
 }
 
 .mail a {
   gap: 14px;
-  font-size: clamp(23px, 2.3vw, 40px);
+  font-size: clamp(28px, 4vw, 68px);
+  letter-spacing: -.025em;
   color: var(--fire);
   line-height: 1.2;
 }
 
 .mail a svg {
-  width: 25px;
+  width: .82em;
 }
 
 .mail button {
+  flex: none;
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
+}
+
+.mail button:has(.lucide-check) {
+  color: var(--fire);
+  border-color: var(--fire);
 }
 
 #copy-status {
@@ -352,33 +438,19 @@
   margin-bottom: 26px;
 }
 
-.contact-card span {
-  font: 24px Source, sans-serif;
-}
-
 .reach {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 47%;
-  gap: 7%;
+  grid-template-columns: minmax(0, 1fr) 36%;
+  gap: 5%;
   align-items: center;
-  padding-block: clamp(32px, 3.5vw, 56px);
+  padding-block: clamp(42px, 5vw, 80px);
   border-bottom: 1px solid var(--line);
 }
 
 .reach p {
-  margin-top: 24px;
-  max-width: 45ch;
+  max-width: 40ch;
   font-size: clamp(18px, 1.42vw, 23px);
   text-wrap: pretty;
-}
-
-.reach .preview {
-  aspect-ratio: 2.2;
-  border: 1px solid #57514b;
-}
-
-.reach .preview img {
-  object-position: center 34%;
 }
 
 .mail a:hover {
@@ -531,9 +603,6 @@ address {
     gap: 5%;
   }
 
-  .reach .preview {
-    aspect-ratio: 1.6;
-  }
 
   .enquire {
     gap: 12px 17px;
@@ -558,10 +627,6 @@ address {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .instagram-embed {
-    height: 680px;
-  }
-
   .legal nav {
     position: static;
   }
@@ -582,7 +647,7 @@ address {
 
   .mail a {
     gap: 10px;
-    font-size: clamp(20px, 5.8vw, 27px);
+    font-size: clamp(20px, 6.55vw, 40px);
   }
 
   .mail a svg {
@@ -651,7 +716,6 @@ address {
   }
 
   .resources .preview {
-    margin-bottom: 20px;
     aspect-ratio: 2.04;
   }
 
@@ -664,7 +728,9 @@ address {
   }
 
   .file-actions {
-    gap: 12px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
     padding-top: 18px;
   }
 
@@ -696,7 +762,7 @@ address {
   }
 
   .reach p {
-    margin-top: 16px;
+    margin-top: 0;
     max-width: none;
     font-size: 17px;
   }
@@ -715,7 +781,7 @@ address {
   }
 
   .enquire {
-    gap: 8px 18px;
+    gap: 8px 14px;
   }
 
   .enquire :is(.button, .action) {
@@ -725,7 +791,7 @@ address {
   }
 
   .enquire .button {
-    padding-inline: 14px;
+    padding-inline: 12px;
   }
 
   .legal {

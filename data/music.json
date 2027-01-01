@@ -1,7 +1,8 @@
 {
-  "eyebrow": "First signal / new material",
+  "eyebrow": "First EP preview",
   "title": ["Sneak", "Peek"],
   "release": "Unreleased · 2026",
+  "artwork": null,
   "tracks": [
     {
       "artist": "Dystekt",
@@ -12,7 +13,7 @@
       "downloadLabel": "Download lossless audio"
     }
   ],
-  "note": "This is a work-in-progress glimpse at what we are building. More music is coming. Follow Dystekt to hear it first.",
+  "note": "We’re working on our first EP. Follow Dystekt to hear the next track.",
   "followLabel": "Follow Dystekt",
   "followUrl": "https://linktr.ee/dystekt"
 }

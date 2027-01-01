@@ -113,6 +113,8 @@ const icons = {
       <line x1="8" x2="14" y1="11" y2="11" />
     </>
   ),
+  "check": <path d="M20 6 9 17l-5-5" />,
+  "sliders": <path d="M3 6H21 M3 12H21 M3 18H21 M8 3V9 M16 9V15 M10 15V21" />,
   "copy": (
     <>
       <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />

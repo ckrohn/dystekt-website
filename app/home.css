@@ -149,6 +149,15 @@
   padding-top: 2px;
 }
 
+.next-kicker {
+  display: block;
+  font: 600 14px/1.2 var(--narrow);
+  color: var(--paper);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
 .next .stamp b {
   color: var(--fire);
   font-size: clamp(50px, 4.7vw, 80px);
@@ -212,26 +221,22 @@
 }
 
 .band h2 {
-  font-size: clamp(32px, 3vw, 49px);
+  font-size: clamp(32px, 4vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  margin-top: 16px;
 }
 
-.intro-lead {
-  margin-top: 22px;
-  max-width: 48ch;
-  font-size: clamp(20px, 1.58vw, 26px);
-  line-height: 1.42;
-  text-wrap: pretty;
-  color: var(--paper);
+.band h2 span {
+  display: block;
+  color: #ffb978;
 }
 
 .intro-body {
-  max-width: 66ch;
-}
-
-.byline {
-  color: var(--subtle);
-  margin-top: 1.2em;
-  font: 500 17px/1.35 Source, Arial, sans-serif;
+  max-width: 49ch;
+  font-size: clamp(18px, 1.48vw, 22px);
+  color: #ded8ce;
+  text-wrap: pretty;
 }
 
 .follow h2 {
@@ -321,7 +326,7 @@
   .next .tickets {
     grid-area: 1/4;
     align-self: end;
-    margin-top: 42px;
+    margin-top: 52px;
   }
 
   .next-info p {
@@ -365,7 +370,7 @@
 
   .hero-copy {
     position: relative;
-    padding: 0 6vw 30px;
+    padding: 0 5vw 30px;
   }
 
   .hero h1 {
@@ -468,24 +473,22 @@
   }
 
   .band {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding-block: 38px;
+    display: block;
+    padding-block: 36px;
   }
 
-  .band > div:first-child {
-    display: contents;
+  .band h2 {
+    font-size: clamp(28px, 8.2vw, 45px);
+    margin-block: 13px 20px;
   }
 
-  .intro-lead, .intro-body {
-    margin-top: 18px;
+  .intro-body {
+    font-size: 17px;
   }
 
-  .byline {
-    order: 1;
-    font-size: 16px;
+  .next-kicker {
+    font-size: 13px;
+    letter-spacing: .07em;
   }
 
   .follow .social-list {
@@ -503,6 +506,11 @@
   .hero .record-link {
     font-size: 15px;
   }
+
+  .next .wrap { column-gap: 10px; }
+  .next-info p { font-size: 14px; }
+  .next h2 { text-wrap: balance; }
+  .follow h2 { font-size: 25px; }
 
   .next .action, .next .tickets {
     font-size: 14px;

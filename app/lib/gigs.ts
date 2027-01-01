@@ -87,9 +87,10 @@ export function formatGigPrice(gig: Gig) {
   const prices = [];
   if (gig.earlyBirdPrice != null) prices.push(`${gig.earlyBirdPrice} € early bird`);
   if (gig.presalePrice !== null) prices.push(`${gig.presalePrice} € advance`);
-  if (!prices.length) return `${getOfferPrice(gig)} € at the door`;
+  if (!prices.length) return `${getOfferPrice(gig)}\u00a0€ at the door`;
   if (gig.doorPrice !== null) prices.push(`${gig.doorPrice} € door`);
-  return prices.join(" · ");
+  // Let mobile listings wrap between ticket types without splitting a price from its label.
+  return prices.map(price => price.replaceAll(" ", "\u00a0")).join("\u00a0· ");
 }
 
 export function formatVenueAddress(venue: Venue) {

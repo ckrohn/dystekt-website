@@ -3,8 +3,6 @@ import { notFound } from "next/navigation";
 import gigs from "../../../data/gigs.json";
 import { Breadcrumbs } from "../../components/Breadcrumbs";
 import { JsonLd } from "../../components/JsonLd";
-import { SiteFooter } from "../../components/SiteFooter";
-import { SiteHeader } from "../../components/SiteHeader";
 import { getGigDateParts, getGigIso, getToday, getVenue, sortGigsByDate } from "../../lib/gigs";
 import { instagramPosts } from "../../lib/instagram";
 import { pageMetadata } from "../../lib/metadata";
@@ -62,53 +60,49 @@ export default async function EventPage({ params }: EventPageProps) {
   const post = instagramPosts.find(entry => entry.gig === iso);
 
   return (
-    <div className="site-shell">
-      <SiteHeader />
-      <main className="event">
-        <JsonLd data={getEventStructuredData(gig)} />
-        <Breadcrumbs
-          items={[
-            { name: "Dystekt", href: "/" },
-            { name: "Gigs", href: "/gigs" },
-            { name: gig.title, href: `/gigs/${iso}` },
-          ]}
-        />
-        <div className="wrap">
-          <GigDetail gig={gig} buildDay={getToday()} postId={post?.id} />
-          {gig.info && (
-            <section className="notes" aria-labelledby="event-info-title">
-              <h2 id="event-info-title">About the show</h2>
-              <div>
-                {gig.info.map((section) => (
-                  <section key={section.heading}>
-                    <h3>{section.heading}</h3>
-                    {section.paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                    {"bands" in section && section.bands ? (
-                      <BandLinks bands={section.bands} />
-                    ) : null}
-                  </section>
-                ))}
-              </div>
-            </section>
-          )}
-          <nav className="adjacent" aria-label="More gigs">
-            {earlier ? (
-              <Link className="action" href={`/gigs/${getGigIso(earlier)}`} title={earlier.title}>
-                <Icon name="arrow-left" />Earlier show
-              </Link>
-            ) : <span />}
-            <Link className="action" href="/gigs">All gigs</Link>
-            {later ? (
-              <Link className="action" href={`/gigs/${getGigIso(later)}`} title={later.title}>
-                Later show<Icon name="arrow-right" />
-              </Link>
-            ) : <span />}
-          </nav>
-        </div>
-      </main>
-      <SiteFooter />
-    </div>
+    <main className="event">
+      <JsonLd data={getEventStructuredData(gig)} />
+      <Breadcrumbs
+        items={[
+          { name: "Dystekt", href: "/" },
+          { name: "Gigs", href: "/gigs" },
+          { name: gig.title, href: `/gigs/${iso}` },
+        ]}
+      />
+      <div className="wrap">
+        <GigDetail gig={gig} buildDay={getToday()} postId={post?.id} />
+        {gig.info && (
+          <section className="notes" aria-labelledby="event-info-title">
+            <h2 id="event-info-title">About the show</h2>
+            <div>
+              {gig.info.map((section) => (
+                <section key={section.heading}>
+                  <h3>{section.heading}</h3>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {"bands" in section && section.bands ? (
+                    <BandLinks bands={section.bands} />
+                  ) : null}
+                </section>
+              ))}
+            </div>
+          </section>
+        )}
+        <nav className="adjacent" aria-label="More gigs">
+          {earlier ? (
+            <Link className="action" href={`/gigs/${getGigIso(earlier)}`} title={earlier.title}>
+              <Icon name="arrow-left" />Earlier show
+            </Link>
+          ) : <span />}
+          <Link className="action" href="/gigs">All gigs</Link>
+          {later ? (
+            <Link className="action" href={`/gigs/${getGigIso(later)}`} title={later.title}>
+              Later show<Icon name="arrow-right" />
+            </Link>
+          ) : <span />}
+        </nav>
+      </div>
+    </main>
   );
 }

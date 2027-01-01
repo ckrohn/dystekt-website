@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { SiteFooter } from "./components/SiteFooter";
-import { SiteHeader } from "./components/SiteHeader";
 
 const redirectScript = `
   (() => {
@@ -18,8 +16,7 @@ const redirectScript = `
 
 export default function NotFound() {
   return (
-    <div className="site-shell">
-      <SiteHeader />
+    <>
       <main className="lost">
         <div className="missing wrap">
           <h1>404</h1>
@@ -31,8 +28,7 @@ export default function NotFound() {
           <Link className="button" href="/">Go home now</Link>
         </div>
       </main>
-      <SiteFooter />
       <script dangerouslySetInnerHTML={{ __html: redirectScript }} />
-    </div>
+    </>
   );
 }

@@ -4,10 +4,9 @@ const srcSet = [640, 960, 1440, 1920, 2560, 2880, 3840]
   .map((width) => `/media/dystekt-band-${width}.webp ${width}w`)
   .join(", ");
 
-export function BandPhoto({ sizes, hero = false, logo = false }: {
+export function BandPhoto({ sizes, hero = false }: {
   sizes: string;
   hero?: boolean;
-  logo?: boolean;
 }) {
   const photo = (
     <img src="/media/dystekt-band-1920.webp" srcSet={srcSet} sizes={sizes}
@@ -20,7 +19,6 @@ export function BandPhoto({ sizes, hero = false, logo = false }: {
   return (
     <ZoomImage variant="preview" src="/media/dystekt-band.jpg" alt="Dystekt band photograph">
       {photo}
-      {logo && <img className="logo" src="/media/dystekt-logo.svg" alt="Dystekt" width="2048" height="1365" />}
     </ZoomImage>
   );
 }

@@ -32,8 +32,9 @@ test("exports every public page as static HTML", async () => {
     readFile(new URL("../data/downloads.json", import.meta.url), "utf8").then(JSON.parse),
   ]);
 
-  assert.match(home, /five-piece melodic death metal band founded in July/);
-  assert.match(home, /Stay up to date\./);
+  assert.match(home, /Dystekt formed in July 2025/);
+  assert.match(home, /death metal <span>from Cologne\.<\/span>/);
+  assert.match(home, /Follow the noise\./);
   assert.match(home, /social-icon/);
   assert.match(home, /rel="canonical" href="https:\/\/dystekt\.band"/);
   assert.match(home, /dystekt-social-preview\.jpg/);
@@ -48,13 +49,13 @@ test("exports every public page as static HTML", async () => {
   });
   assert.ok(jsonLd(home).some((entry) => entry["@type"] === "WebSite" && entry.name === "Dystekt"));
   assert.match(gigsHtml, /Past shows/);
-  assert.match(instagramHtml, /instagram\.com\/p\/De4JL2ENBMu\/embed\/captioned/);
-  assert.match(instagramHtml, /instagram\.com\/reel\/DeSFrtUI5iS\/embed\/captioned/);
-  assert.match(instagramHtml, /instagram\.com\/p\/DeH9NkIxbas\/embed\/captioned/);
+  assert.match(instagramHtml, /instagram\.com\/p\/De4JL2ENBMu/);
+  assert.match(instagramHtml, /instagram\.com\/reel\/DeSFrtUI5iS/);
+  assert.match(instagramHtml, /instagram\.com\/p\/DeH9NkIxbas/);
   assert.doesNotMatch(instagramHtml, /DeASgHbiH7W/);
   assert.doesNotMatch(instagramHtml, /DfXNiYgsX4v/);
-  assert.match(instagramHtml, /instagram\.com\/p\/DdzeMXURUfB\/embed\/captioned/);
-  assert.match(instagramHtml, /instagram\.com\/p\/DdOYBLVjSrL\/embed\/captioned/);
+  assert.match(instagramHtml, /instagram\.com\/p\/DdzeMXURUfB/);
+  assert.match(instagramHtml, /instagram\.com\/p\/DdOYBLVjSrL/);
   for (const platform of ["Instagram", "Bandcamp", "Linktree", "YouTube"]) {
     assert.ok(home.includes(platform));
   }
@@ -95,15 +96,13 @@ test("exports every public page as static HTML", async () => {
     assert.equal(eventData.offers.price, gig.earlyBirdPrice ?? gig.presalePrice ?? gig.doorPrice);
     assert.equal(eventData.offers.name, gig.ticketType);
     if (gig.earlyBirdPrice != null) {
-      for (const page of [gigsHtml, eventHtml]) {
-        assert.ok(page.includes(`${gig.earlyBirdPrice} € early bird · ${gig.presalePrice} € advance`));
-      }
+      assert.ok(eventHtml.replaceAll("\u00a0", " ").includes(`${gig.earlyBirdPrice} € early bird · ${gig.presalePrice} € advance`));
     }
     assert.equal(eventData.offers.priceCurrency, "EUR");
     assert.ok(!("validFrom" in eventData.offers));
     assert.equal(eventData.offers.url, gig.ticket ?? `https://dystekt.band/gigs/${iso}`);
     assert.equal(eventData.sameAs, gig.website ?? undefined);
-    if (gig.website) assert.ok(gigsHtml.includes(gig.website));
+    if (gig.website) assert.ok(eventHtml.includes(gig.website));
     assert.equal(eventData.organizer?.name, gig.organizer ?? undefined);
     assert.equal(eventData.location.name, venue.name);
     assert.equal(eventData.location.address.addressCountry, venue.country);
@@ -113,8 +112,8 @@ test("exports every public page as static HTML", async () => {
       "mailto:contact@dystekt.band",
     );
     for (const band of gig.bands) {
-      assert.ok(gigsHtml.includes(band.name));
-      if (band.instagram) assert.ok(gigsHtml.includes(`href="${band.instagram}"`));
+      assert.ok(eventHtml.includes(band.name));
+      if (band.instagram) assert.ok(eventHtml.includes(`href="${band.instagram}"`));
       const performer = eventData.performer.find((entry) => entry.name === band.name);
       assert.equal(performer.sameAs, band.instagram ?? undefined);
       if (!band.instagram) {
@@ -165,10 +164,13 @@ test("shows the Shadow weekend pass and keeps Saturday separate from Dystekt's F
   assert.deepEqual(data.performer.map((band) => band.name), [
     "Acrid Death", "Denomination", "DYSTEKT", "Luzidity",
   ]);
-  for (const page of [listing, event]) {
+  const upcoming = listing.match(/<section [^>]*id="upcoming"[^>]*>(.*?)<\/section>/s)?.[1];
+  for (const page of upcoming?.includes("/gigs/2027-03-12") ? [event, upcoming] : [event]) {
     assert.ok(page.includes("Friedrich-Ebert-Platz 5, 51373 Leverkusen-Wiesdorf"));
     assert.ok(page.includes("<dt>Two-day pass</dt>"));
-    assert.ok(page.includes("35 € advance · 40 € door"));
+    const prices = page.replaceAll("\u00a0", " ");
+    assert.ok(prices.includes("29 € early bird · 35 € advance"));
+    assert.ok(prices.includes("35 € advance · 40 € door"));
     for (const handle of ["acrid.death/", "denominationmetal/", "dystektofficial", "luzidity_metal/"]) {
       assert.ok(page.includes(`href="https://www.instagram.com/${handle}"`));
     }
@@ -360,7 +362,7 @@ test("exports live video cards linking to YouTube in a new tab", async () => {
     assert.ok(overview.includes(video.url));
     assert.ok(overview.includes(video.date.split("-").reverse().join(".")));
     assert.ok(overview.includes(`href="${video.url}" target="_blank" rel="noopener noreferrer"`));
-    assert.doesNotMatch(overview, /<dialog/);
+    assert.doesNotMatch(overview, /<dialog[^>]*class="(?!mobile-menu)/);
     assert.match(overview, /Watch on YouTube/);
     assert.ok(sitemap.includes("/videos<"));
   }
@@ -369,7 +371,7 @@ test("exports live video cards linking to YouTube in a new tab", async () => {
 test("keeps page titles separate from photos, profile links and show navigation", async () => {
   for (const route of ["gigs", "photos", "videos", "posters", "instagram", "downloads", "contact", "imprint"]) {
     const page = await html(route);
-    const mast = page.match(/<header class="mast">[\s\S]*?<\/header>/)?.[0];
+    const mast = page.match(/<header class="mast[^"]*">[\s\S]*?<\/header>/)?.[0];
     assert.ok(mast?.includes("<h1>"), route);
     const archiveTabs = mast.match(/<nav aria-label="Live archive"[^>]*>.*?<\/nav>/)?.[0];
     if (["photos", "videos", "posters"].includes(route)) {
@@ -422,23 +424,26 @@ test("the poster collection matches the past gigs and links back to event detail
   const shows = content => [...new Set(internalPageLinks(content).filter(url => url.startsWith("/gigs/")))];
   const expected = shows(past);
   assert.deepEqual(shows(posters), expected);
-  assert.equal((posters.match(/aria-haspopup="dialog"/g) ?? []).length, expected.length);
+  assert.equal((posters.split("<main>")[1].match(/aria-haspopup="dialog"/g) ?? []).length, expected.length);
   assert.ok(posters.replaceAll("<!-- -->", "").includes(`Posters <span>${expected.length}</span>`));
 });
 
-test("renders captioned Instagram teasers without a load button, with matching fallback links", async () => {
+test("renders local Instagram previews with captions, filters and original post links", async () => {
   const page = await html("instagram");
   assert.match(page, /class="profile" href="https:\/\/www\.instagram\.com\/dystektofficial\/"[^>]*>[\s\S]*?@dystektofficial/);
   assert.match(page, /role="group" aria-label="Instagram post type"/);
   assert.match(page, /aria-pressed="true">All/);
   assert.match(page, /aria-pressed="false">Reels/);
+  assert.doesNotMatch(page, /<iframe|\/embed\/captioned/);
   const entries = [...page.matchAll(/<article id="post-[\w-]+" class="instagram-post">([\s\S]*?)<\/article>/g)];
   assert.ok(entries.length >= 19);
   const shortcodes = new Set();
   for (const [index, [, entry]] of entries.entries()) {
-    assert.match(entry, /<h3>[^<]+<\/h3>/);
-    const url = entry.match(/<iframe [^>]*src="(https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/)embed\/captioned\/"/)?.[1];
-    assert.ok(url, `Missing teaser ${index + 1}`);
+    assert.match(entry, /<h3><a [^>]+>[^<]+<\/a><\/h3>/);
+    const url = entry.match(/<a class="post-cover [^"]+" href="(https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/)"/)?.[1];
+    const image = entry.match(/<img [^>]*src="(\/media\/[^"]+)"/)?.[1];
+    assert.ok(image && url, `Missing teaser ${index + 1}`);
+    await access(new URL(image.slice(1), output));
     assert.ok(entry.includes(`href="${url}"`));
     assert.ok(entry.includes(`loading="${index === 0 ? "eager" : "lazy"}"`));
     shortcodes.add(new URL(url).pathname.split("/")[2]);
@@ -453,6 +458,7 @@ test("renders captioned Instagram teasers without a load button, with matching f
   for (const [i, post] of posts.entries()) {
     assert.match(post.url, /^https:\/\/www\.instagram\.com\/(?:p|reel)\/[\w-]+\/$/);
     assert.ok(entries[i][1].includes(`href="${post.url}"`));
+    assert.ok(entries[i][1].includes(`src="/media/${post.cover}"`));
     if (post.gig) assert.ok(entries[i][1].includes(`href="/gigs/${post.gig}"`));
   }
   for (const date of new Set(posts.map(post => post.gig).filter(Boolean))) {
@@ -513,7 +519,11 @@ test("exports a non-interactive home portrait and the original media controls", 
   assert.match(hero, /<div class="wave"[^>]*><\/div>/);
   assert.doesNotMatch(hero, /<input [^>]*type="range"/);
   assert.match(hero, /href="\/music">Sneak Peek<\/a>/);
-  assert.match(hero, /href="\/gigs">Upcoming shows/);
+  if (home.includes('id="next-show"')) {
+    assert.match(hero, /href="#next-show">Upcoming shows/);
+  } else {
+    assert.match(hero, /href="\/gigs">All shows/);
+  }
   const music = await html("music");
   assert.match(music, /class="preview" aria-haspopup="dialog"/);
   assert.match(music, /<audio [^>]*controls/);
@@ -555,15 +565,41 @@ test("past gig cards omit ticket sales and all cards omit view-flyer links", asy
   assert.doesNotMatch(gigs, /View flyer/);
   const pastSection = gigs.match(/<section[^>]*aria-labelledby="past-gigs-title"[\s\S]*?<\/section>/)?.[0];
   if (pastSection) {
-    assert.doesNotMatch(pastSection, /Presale tickets|Presale link coming soon|Door tickets · no presale listed/);
+    assert.doesNotMatch(pastSection, /Presale tickets|Presale link coming soon|Door tickets · no presale listed|<dl>/);
+    const albums = JSON.parse(await readFile(new URL("../data/live-photos.json", import.meta.url), "utf8"));
+    const videos = JSON.parse(await readFile(new URL("../data/videos.json", import.meta.url), "utf8"));
+    for (const [, card] of pastSection.matchAll(/<article [^>]*>(.*?)<\/article>/gs)) {
+      const date = card.match(/href="\/gigs\/([\d-]+)"/)?.[1];
+      assert.ok(date);
+      const count = albums[date]?.photos.length;
+      if (count) {
+        assert.ok(card.includes(`href="/photos#show-${date}"`));
+        assert.ok(card.replaceAll("<!-- -->", "").includes(`${count} ${count === 1 ? "photo" : "photos"}`));
+      }
+      const recording = videos.find(video => video.date === date);
+      if (recording) assert.ok(card.includes(`href="${recording.url}"`));
+    }
   }
   const upcomingSection = gigs.match(/<section[^>]*aria-labelledby="upcoming-gigs-title"[\s\S]*?<\/section>/)?.[0];
   if (upcomingSection) {
-    assert.match(upcomingSection, /Presale tickets|Presale link coming soon|Door tickets · no presale listed/);
+    const config = JSON.parse(await readFile(new URL("../data/gigs.json", import.meta.url), "utf8"));
+    for (const [, card] of upcomingSection.matchAll(/<article [^>]*>(.*?)<\/article>/gs)) {
+      const date = card.match(/href="\/gigs\/([\d-]+)"/)?.[1];
+      const gig = config.events.find(item => item.startDate.slice(0, 10) === date);
+      assert.ok(gig);
+      const venue = config.venues.find(item => item.id === gig.venueId);
+      assert.match(card, /Presale tickets|Presale link coming soon|Door tickets · no presale listed/);
+      assert.match(card, /<dt>Address<\/dt>.*<dt>Line-up<\/dt>/s);
+      assert.ok(card.includes(`${venue.street}, ${venue.postalCode} ${venue.city}`));
+      for (const band of gig.bands) {
+        assert.ok(card.includes(band.name));
+        if (band.instagram) assert.ok(card.includes(`href="${band.instagram}"`));
+      }
+    }
   }
   for (const [section, other, target] of [[upcomingSection, pastSection, "past"], [pastSection, upcomingSection, "upcoming"]]) {
     if (!section) continue;
-    const count = section.match(/<article class="gig-row">/g)?.length;
+    const count = section.match(/<article class="gig-row"[^>]*>/g)?.length;
     assert.ok(section.includes(`(${count})</span>`));
     assert.equal(section.includes(`href="#${target}"`), Boolean(other));
   }

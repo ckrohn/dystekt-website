@@ -17,6 +17,7 @@
   list-style: none;
   padding: 0;
   border-top: 1px solid #554237;
+  border-image: var(--lit-rule) 1;
   isolation: isolate;
   overflow: clip;
   background: black;
@@ -56,6 +57,10 @@
   height: 100%;
   object-fit: cover;
   z-index: -2;
+}
+
+.shot img {
+  filter: saturate(.78) contrast(1.04);
 }
 
 .shot::after {
@@ -116,7 +121,7 @@
 
 @media (hover: hover) {
   .shot:is(:hover, :focus-visible) img {
-    filter: grayscale(1) contrast(1.1) brightness(1.08);
+    filter: saturate(1) contrast(1.08) brightness(1.05);
   }
 
   a.shot:hover .profile {

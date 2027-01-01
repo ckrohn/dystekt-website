@@ -19,7 +19,7 @@ export const bandStructuredData = {
     availableLanguage: ["English", "German"],
   },
   description:
-    "Dystekt is a five-piece melodic death metal band from Cologne, Germany.",
+    "Dystekt is a melodic death metal band from Cologne, Germany.",
   genre: ["Melodic death metal", "Metalcore", "Thrash metal"],
   foundingDate: "2025-07",
   foundingLocation: {

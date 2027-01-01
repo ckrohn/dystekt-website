@@ -13,7 +13,7 @@ export function PhotoCredit({ handle }: { handle: string }) {
 }
 
 type ViewerProps = {
-  images: { src: string; alt: string; caption: string }[];
+  images: { src: string; thumbnail: string; alt: string; caption: string }[];
   initial: number;
   credit?: string;
   onClose: () => void;
@@ -24,6 +24,7 @@ export function ImageViewer({ images, initial, credit, onClose }: ViewerProps) {
   const start = useRef<{ x: number; y: number } | null>(null);
   const [index, setIndex] = useState(initial);
   const image = images[index];
+  const stripStart = Math.max(0, Math.min(index - 3, images.length - 7));
 
   const step = useCallback((delta: number) => {
     setIndex(value => (value + delta + images.length) % images.length);
@@ -84,6 +85,17 @@ export function ImageViewer({ images, initial, credit, onClose }: ViewerProps) {
         </>
       )}
       <div className={styles.description}>
+        {images.length > 1 && (
+          <div className={styles.filmstrip} role="group" aria-label="Image previews">
+            {images.slice(stripStart, stripStart + 7).map((item, offset) => (
+              <button type="button" key={item.src} onClick={() => setIndex(stripStart + offset)}
+                aria-current={index === stripStart + offset ? "true" : undefined}
+                aria-label={`View image ${stripStart + offset + 1} of ${images.length}`}>
+                <img src={item.thumbnail} alt="" />
+              </button>
+            ))}
+          </div>
+        )}
         <p aria-live="polite">
           {images.length > 1 && <span>{index + 1} / {images.length}</span>}
           {image.caption}
