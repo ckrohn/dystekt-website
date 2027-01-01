@@ -466,7 +466,8 @@ test("links line-up portraits to Instagram only for members with a handle", asyn
   const home = await html();
   const lineup = home.match(/<section id="line-up"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(lineup);
-  assert.match(lineup, /<b>Bass<\/b> TBA/);
+  assert.match(lineup, /^\s*<ul\b/);
+  assert.doesNotMatch(lineup, /\bTBA\b/);
   assert.doesNotMatch(lineup, /<dialog|<button|aria-haspopup/);
   assert.ok(home.indexOf('id="intro-title"') < home.indexOf('id="line-up"'));
   assert.ok(home.indexOf('id="line-up"') < home.indexOf('id="connect-title"'));

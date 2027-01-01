@@ -38,11 +38,7 @@ function MemberPortrait({ member }: { member: Member }) {
 
 export function Lineup() {
   return (
-    <section id="line-up" aria-labelledby="members-title">
-      <div className={`wrap ${styles.heading}`}>
-        <h2 id="members-title">Line-up</h2>
-        <p><b>Bass</b> TBA</p>
-      </div>
+    <section id="line-up" aria-label="Band members">
       <ul className={styles.strip}>
         {members.map(member => (
           <li key={member.name}>

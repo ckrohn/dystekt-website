@@ -1,24 +1,4 @@
-.heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  padding-block: clamp(30px, 3vw, 54px) clamp(20px, 2.1vw, 38px);
-  border-top: 1px solid var(--line);
-}
-
-.heading h2 {
-  font-size: clamp(32px, 3vw, 49px);
-}
-
-.heading p {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  color: #c7c3bb;
-  font: 500 clamp(18px, 1.4vw, 25px)/1 var(--serif);
-}
-
-.heading b, .role {
+.role {
   color: var(--fire);
   font: 600 clamp(16px, 1.2vw, 21px)/1.2 var(--narrow);
   letter-spacing: .13em;
@@ -135,6 +115,10 @@
 }
 
 @media (hover: hover) {
+  .shot:is(:hover, :focus-visible) img {
+    filter: grayscale(1) contrast(1.1) brightness(1.08);
+  }
+
   a.shot:hover .profile {
     color: var(--fire);
   }
@@ -145,12 +129,8 @@
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  a.shot img {
-    transition: transform .55s cubic-bezier(.15, .55, .3, 1);
-  }
-
-  a.shot:hover img {
-    transform: scale(1.05);
+  .shot img {
+    transition: filter .35s ease;
   }
 }
 
@@ -206,17 +186,6 @@
   .label .role {
     margin-top: 5px;
     font-size: clamp(14px, 2.7vw, 18px);
-  }
-}
-
-@media (max-width: 760px) {
-  .heading p {
-    font-size: 17px;
-    gap: 9px;
-  }
-
-  .heading b {
-    font-size: 14px;
   }
 }
 
